@@ -41,10 +41,11 @@ class Conditional_Display {
 		$element->add_control(
 			'eael_cl_notice',
 			[
-				'raw'             => esc_html__( 'Conditional Display will take effect only on preview or live page, and not while editing in Elementor.', 'essential-addons-elementor' ),
-				'type'            => Controls_Manager::RAW_HTML,
-				'content_classes' => 'elementor-descriptor',
-				'condition'       => [
+				'type'        => Controls_Manager::NOTICE,
+				'notice_type' => 'info',
+				'dismissible' => false,
+				'content'      => esc_html__( 'Conditional Display will take effect only on preview or live page, and not while editing in Elementor.', 'essential-addons-elementor' ),
+				'condition'   => [
 					'eael_cl_enable' => 'yes'
 				]
 			]
@@ -125,19 +126,22 @@ class Conditional_Display {
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'login_status',
 				'options' => [
-					'login_status'  => __( 'User Status', 'essential-addons-elementor' ),
-					'post_type'     => __( 'Post Type', 'essential-addons-elementor' ),
-					'browser'       => __( 'Browser', 'essential-addons-elementor' ),
-					'date_time'     => __( 'Date & Time', 'essential-addons-elementor' ),
-					'recurring_day' => __( 'Recurring Day', 'essential-addons-elementor' ),
-					'dynamic'       => __( 'Dynamic Field', 'essential-addons-elementor' ),
-					'query_string'  => __( 'Query String', 'essential-addons-elementor' ),
-					'visit_count'   => __( 'Visit Count', 'essential-addons-elementor' ),
-					'url_contains'  => __( 'URL Contains', 'essential-addons-elementor' ),
-					'archive'       => __( 'Archive', 'essential-addons-elementor' ),
-					'woo_products'  => __( 'Woo Products', 'essential-addons-elementor' ),
-					'woo_cart'      => __( 'Woo Cart', 'essential-addons-elementor' ),
-					'woo_orders'    => __( 'Woo Orders', 'essential-addons-elementor' ),
+					'login_status'     => __( 'User Status', 'essential-addons-elementor' ),
+					'post_type'        => __( 'Post Type', 'essential-addons-elementor' ),
+					'browser'          => __( 'Browser', 'essential-addons-elementor' ),
+					'operating_system' => __( 'Operating System', 'essential-addons-elementor' ),
+					'date_time'        => __( 'Date & Time', 'essential-addons-elementor' ),
+					'recurring_day'    => __( 'Recurring Day', 'essential-addons-elementor' ),
+					'dynamic'          => __( 'Dynamic Field', 'essential-addons-elementor' ),
+					'query_string'     => __( 'Query String', 'essential-addons-elementor' ),
+					'visit_count'      => __( 'Visit Count', 'essential-addons-elementor' ),
+					'url_contains'     => __( 'URL Contains', 'essential-addons-elementor' ),
+					'archive'          => __( 'Archive', 'essential-addons-elementor' ),
+					'country'          => __( 'Country', 'essential-addons-elementor' ),
+					'city'             => __( 'City', 'essential-addons-elementor' ),
+					'woo_products'     => __( 'Woo Products', 'essential-addons-elementor' ),
+					'woo_cart'         => __( 'Woo Cart', 'essential-addons-elementor' ),
+					'woo_orders'       => __( 'Woo Orders', 'essential-addons-elementor' ),
 				],
 			]
 		);
@@ -182,6 +186,16 @@ class Conditional_Display {
 							'name'     => 'logic_type',
 							'operator' => '===',
 							'value'    => 'archive',
+						],
+						[
+							'name'     => 'logic_type',
+							'operator' => '===',
+							'value'    => 'country',
+						],
+						[
+							'name'     => 'logic_type',
+							'operator' => '===',
+							'value'    => 'city',
 						],
 						[
 							'relation' => 'and',
@@ -232,6 +246,9 @@ class Conditional_Display {
 		//Logic Type: Browser
 		$this->browser_logics_controls( $repeater );
 
+		//Logic Type: Operating System
+		$this->operating_system_controls( $repeater );
+
 		//Logic Type: Dynamic Field
 		$this->dynamic_logic_controls( $repeater );
 
@@ -246,6 +263,9 @@ class Conditional_Display {
 
 		//Logic Type: Archive
 		$this->archive_controls( $repeater );
+
+		//Logic Type: Country & City
+		$this->geolocation_controls( $repeater );
 
 		//Logic Type: Woo Cart & Woo Products
 		$this->woocommerce_controls( $repeater );
@@ -405,6 +425,23 @@ class Conditional_Display {
 	}
 
 	/**
+	 * Get all operating system list and return array with simple slug|name pair
+	 *
+	 * @return array
+	 */
+	public function get_operating_system_list() {
+		return [
+			'windows'     => __( 'Windows', 'essential-addons-elementor' ),
+			'macos_intel' => __( 'macOS (Intel)', 'essential-addons-elementor' ),
+			'macos_arm'   => __( 'macOS (Apple Silicon)', 'essential-addons-elementor' ),
+			'linux'       => __( 'Linux', 'essential-addons-elementor' ),
+			'ios'         => __( 'iOS (iPhone/iPad)', 'essential-addons-elementor' ),
+			'android'     => __( 'Android', 'essential-addons-elementor' ),
+			'others'      => __( 'Others', 'essential-addons-elementor' ),
+		];
+	}
+
+	/**
 	 * Get all days list of a week and return array with simple slug|name pare
 	 *
 	 * @return array
@@ -466,6 +503,119 @@ class Conditional_Display {
 		}
 
 		return $browser;
+	}
+
+	/**
+	 * Get current operating system using optimized server-side detection
+	 *
+	 * @return string
+	 */
+	public function get_current_operating_system() {
+		$user_agent = sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ) ?? '';
+
+		// Use static variable for per-request caching (not cross-user)
+		static $detected_os = null;
+		static $cached_user_agent = null;
+
+		// Return cached result if same User-Agent in same request
+		if ( $detected_os !== null && $cached_user_agent === $user_agent ) {
+			return $detected_os;
+		}
+
+		$os = 'others';
+
+		// Check for mobile operating systems first (highest accuracy)
+		if ( preg_match('/iPhone|iPad|iPod/i', $user_agent) ) {
+			$os = 'ios';
+		} elseif ( preg_match('/Android/i', $user_agent) ) {
+			$os = 'android';
+		} elseif ( preg_match('/Windows/i', $user_agent) ) {
+			$os = 'windows';
+		} elseif ( preg_match('/Mac OS X|Macintosh/i', $user_agent) ) {
+			// macOS detection - simplified approach
+			if ( preg_match('/Intel Mac OS X|Mac OS X.*Intel/i', $user_agent) ) {
+				$os = 'macos_intel';
+			} elseif ( preg_match('/Mac OS X.*ARM|Apple.*ARM|Macintosh.*ARM/i', $user_agent) ) {
+				$os = 'macos_arm';
+			} else {
+				$os = 'macos_intel'; // Default to Intel for broader compatibility
+			}
+		} elseif ( preg_match('/Linux/i', $user_agent) && !preg_match('/Android/i', $user_agent) ) {
+			$os = 'linux';
+		}
+
+		// Cache for this request only
+		$detected_os = $os;
+		$cached_user_agent = $user_agent;
+
+		return $os;
+	}
+
+	/**
+	 * Get geolocation data
+	 *
+	 * @return array|false Array with 'country' and 'city' keys, or false on failure
+	 */
+	public function get_geolocation_data() {
+		$cache_key = 'eael_cl_geolocation_' . md5( $this->get_user_ip() );
+		$cached_data = get_transient( $cache_key );
+
+		
+		if ( false !== $cached_data ) {
+			return $cached_data;
+		}
+
+		$ip = $this->get_user_ip();
+
+		if ( empty( $ip ) || $ip === '127.0.0.1' || $ip === '::1' ) {
+			return false;
+		}
+		
+		$response = wp_remote_get( "https://ipinfo.io/{$ip}/json", [
+			'timeout' => 5,
+			'headers' => [
+				'Accept' => 'application/json',
+			],
+		] );
+
+		if ( is_wp_error( $response ) ) {
+			return false;
+		}
+
+		$body = wp_remote_retrieve_body( $response );
+		$data = json_decode( $body, true );
+
+		if ( empty( $data ) || ! isset( $data['country'] ) ) {
+			return false;
+		}
+
+		$geolocation = [
+			'country' => isset( $data['country'] ) ? sanitize_text_field( $data['country'] ) : '',
+			'city'    => isset( $data['city'] ) ? sanitize_text_field( $data['city'] ) : '',
+		];
+
+		set_transient( $cache_key, $geolocation, 24 * HOUR_IN_SECONDS );
+
+		return $geolocation;
+	}
+
+	/**
+	 * Get user IP address
+	 *
+	 * @return string
+	 */
+	public function get_user_ip() {
+		$ip = '';
+
+		if ( ! empty( $_SERVER['HTTP_CLIENT_IP'] ) ) {
+			$ip = sanitize_text_field( $_SERVER['HTTP_CLIENT_IP'] );
+		} elseif ( ! empty( $_SERVER['HTTP_X_FORWARDED_FOR'] ) ) {
+			$ip = sanitize_text_field( $_SERVER['HTTP_X_FORWARDED_FOR'] );
+		} elseif ( ! empty( $_SERVER['REMOTE_ADDR'] ) ) {
+			$ip = sanitize_text_field( $_SERVER['REMOTE_ADDR'] );
+		}
+
+		return $ip;
 	}
 
 	public function parse_arg( $arg ) {
@@ -543,6 +693,20 @@ class Conditional_Display {
 					$browser = $this->get_current_browser();
 					$operand = (array) $cl_logic['browser_operand'];
 					$return  = $cl_logic['logic_operator_between'] === 'between' ? in_array( $browser, $operand ) : ! in_array( $browser, $operand );
+
+					if ( $needed_any_logic_true && $return ) {
+						break( 2 );
+					}
+
+					if ( $needed_all_logic_true && ! $return ) {
+						break( 2 );
+					}
+
+					break;
+				case 'operating_system':
+					$os = $this->get_current_operating_system();
+					$operand = (array) $cl_logic['operating_system_operand'];
+					$return  = $cl_logic['logic_operator_between'] === 'between' ? in_array( $os, $operand ) : ! in_array( $os, $operand );
 
 					if ( $needed_any_logic_true && $return ) {
 						break( 2 );
@@ -791,8 +955,62 @@ class Conditional_Display {
 					if ( ( $needed_any_logic_true && $return ) || ( $needed_all_logic_true && ! $return ) ) {
 						break( 2 );
 					}
-					
-					
+
+
+					break;
+
+				case 'country':
+					$geolocation = $this->get_geolocation_data();
+
+					if ( false === $geolocation || empty( $geolocation['country'] ) ) {
+						$return = false;
+					} else {
+						$user_country = strtoupper( trim( $geolocation['country'] ) );
+						$countries = array_map( 'trim', explode( ',', $cl_logic['country_operand'] ) );
+						$countries = array_map( 'strtoupper', $countries );
+						$return = in_array( $user_country, $countries );
+						$return = $cl_logic['logic_operator_between'] === 'between' ? $return : ! $return;
+					}
+
+					if ( $needed_any_logic_true && $return ) {
+						break( 2 );
+					}
+
+					if ( $needed_all_logic_true && ! $return ) {
+						break( 2 );
+					}
+
+					break;
+
+				case 'city':
+					$geolocation = $this->get_geolocation_data();
+
+					if ( false === $geolocation || empty( $geolocation['city'] ) ) {
+						$return = false;
+					} else {
+						$user_city = strtolower( trim( $geolocation['city'] ) );
+						$cities = array_map( 'trim', explode( ',', $cl_logic['city_operand'] ) );
+						$cities = array_map( 'strtolower', $cities );
+						
+						$return = false;
+						foreach ( $cities as $city ) {
+							if ( strpos( $user_city, $city ) !== false ) {
+								$return = true;
+								break;
+							}
+						}
+
+						$return = $cl_logic['logic_operator_between'] === 'between' ? $return : ! $return;
+					}
+
+					if ( $needed_any_logic_true && $return ) {
+						break( 2 );
+					}
+
+					if ( $needed_all_logic_true && ! $return ) {
+						break( 2 );
+					}
+
 					break;
 
 				case 'woo_cart':
@@ -878,7 +1096,8 @@ class Conditional_Display {
 					$product_id = get_the_ID();
 					$has_items  = false;
 
-					if ( get_post_type( $product_id ) !== 'product' ) {
+					// For purchase_status, we don't require being on a product page
+					if ( $cl_logic['woo_cart_item_type'] !== 'purchase_status' && get_post_type( $product_id ) !== 'product' ) {
 						break;
 					}
 
@@ -924,6 +1143,13 @@ class Conditional_Display {
 							$return = $price > $cl_logic['product_price'];
 
 						}
+					} else if ( $cl_logic['woo_cart_item_type'] === 'purchase_status' ){
+						// Handle purchase status checking
+						if ( ! is_user_logged_in() ) {
+							$return = false;
+						} else {
+							$return = $this->check_woo_purchase_status_for_products( $cl_logic );
+						}
 					}
 
 					if ( $has_items && $cl_logic['logic_operator_between'] === 'not_between' ) {
@@ -949,6 +1175,8 @@ class Conditional_Display {
 						$return      = 'no_order' === $cl_logic['woo_purchase_type'] && $order_count < 1;
 
 					} else {
+						$has_items  = false;
+						
 						if ( 'product' === $cl_logic['woo_cart_item_type'] && ! empty( $cl_logic['product_ids'] ) ){
 
 							$product_ids = $this->get_ordered_products( 'ids', $cl_logic );
@@ -966,16 +1194,24 @@ class Conditional_Display {
 							$product_cats = $this->get_ordered_products( 'categories', $cl_logic );
 							$has_items 	  = array_intersect( $cl_logic['product_categories'], $product_cats );
 							$return       = count( $has_items ) > 0;
+
+						} else if ( ! empty( $cl_logic['woo_purchase_order_status'] ) && 'yes' === $cl_logic['woo_purchase_only_check_order_status'] ){
+							
+							$orders = $this->get_ordered_products( 'ids', $cl_logic );
+							$has_items = true;
+							$return = ! empty( $orders );
 						}
 
 						if ( $has_items && $cl_logic['woo_products_logic_oparator'] === 'exclude' ) {
 							$return = ! $return;
 						}
-	
-						if ( ( $needed_any_logic_true && $return ) || ( $needed_all_logic_true && ! $return ) ) {
-							break( 2 );
-						}
 					}
+
+					if ( ( $needed_any_logic_true && $return ) || ( $needed_all_logic_true && ! $return ) ) {
+						break( 2 );
+					}
+
+					break;
 			}
 		}
 
@@ -1002,6 +1238,7 @@ class Conditional_Display {
 				if ( $settings['eael_cl_fallback'] === 'content' ) {
 					echo wp_kses( $settings['eael_cl_fallback_content'], Helper::eael_allowed_tags() );
 				} else if ( $settings['eael_cl_fallback'] === 'template' ) {
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo Plugin::$instance->frontend->get_builder_content( $settings['eael_cl_fallback_template'] );
 				}
 			}
@@ -1030,7 +1267,7 @@ class Conditional_Display {
 						'logic_type' => 'dynamic'
 					],
 					'ai' => [
-						'active' => false,
+						'active' => true,
 					],
 				]
 			);
@@ -1057,7 +1294,7 @@ class Conditional_Display {
 					'label'     => esc_html__( 'Separator', 'essential-addons-elementor' ),
 					'type'      => Controls_Manager::TEXT,
 					'default'   => esc_html__( '|', 'essential-addons-elementor' ),
-					'ai' 		=> [ 'active' => false ],
+					'ai' 		=> [ 'active' => true ],
 					'separator'   => 'after',
 					'condition' => [
 						'logic_type' => 'dynamic',
@@ -1102,7 +1339,7 @@ class Conditional_Display {
 						'logic_type' => 'dynamic'
 					],
 					'ai'          => [
-						'active' => false,
+						'active' => true,
 					],
 					'dynamic' => [
 						'active' => true,
@@ -1273,6 +1510,23 @@ class Conditional_Display {
 				'default'     => key( $this->get_browser_list() ),
 				'condition'   => [
 					'logic_type' => 'browser',
+				]
+			]
+		);
+	}
+
+	private function operating_system_controls( $repeater ) {
+		$repeater->add_control(
+			'operating_system_operand',
+			[
+				'label'       => __( 'Select Operating System', 'essential-addons-elementor' ),
+				'label_block' => true,
+				'type'        => Controls_Manager::SELECT2,
+				'multiple'    => true,
+				'options'     => $this->get_operating_system_list(),
+				'default'     => key( $this->get_operating_system_list() ),
+				'condition'   => [
+					'logic_type' => 'operating_system',
 				]
 			]
 		);
@@ -1669,7 +1923,7 @@ class Conditional_Display {
 			[
 				'label'      => __( 'String', 'essential-addons-elementor' ),
 				'type'       => Controls_Manager::TEXT,
-				'ai' 		 => [ 'active' => false ],
+				'ai' 		 => [ 'active' => true ],
 				'condition'       => [
 					'logic_type' => 'url_contains',
 				]
@@ -1852,6 +2106,38 @@ class Conditional_Display {
 
 	}
 
+	private function geolocation_controls( $repeater ) {
+		$repeater->add_control(
+			'country_operand',
+			[
+				'label'       => __( 'Country Code', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => __( 'US, GB (comma separated)', 'essential-addons-elementor' ),
+				'description' => __( 'Enter <a href="https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2" target="_blank">ISO 2-letter country codes</a> (e.g., US, GB, CA). Separate multiple codes with commas.', 'essential-addons-elementor' ),
+				'label_block' => true,
+				'ai'          => [ 'active' => false ],
+				'condition'   => [
+					'logic_type' => 'country',
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'city_operand',
+			[
+				'label'       => __( 'City Name', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => __( 'New York, London (comma separated)', 'essential-addons-elementor' ),
+				'description' => __( 'Enter city names. Separate multiple cities with commas.', 'essential-addons-elementor' ),
+				'label_block' => true,
+				'ai'          => [ 'active' => false ],
+				'condition'   => [
+					'logic_type' => 'city',
+				]
+			]
+		);
+	}
+
 	private function woocommerce_controls( $repeater ) {
 
 		if ( ! function_exists( 'WC' ) ) {
@@ -1887,6 +2173,36 @@ class Conditional_Display {
 				]
 			]
 		);
+
+		$repeater->add_control(
+			'woo_purchase_order_status',
+			[
+				'label'     => esc_html__( 'Order Status', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::SELECT2,
+				'label_block' => true,
+				'multiple'  => true,
+				'options'   => wc_get_order_statuses(),
+				'condition' => [
+					'logic_type'  => 'woo_orders',
+					'woo_purchase_type!' => 'no_order',
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'woo_purchase_only_check_order_status',
+			[
+				'label'   => esc_html__( 'Check Order Status Only', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'no',
+				'return_value' => 'yes',
+				'condition' => [
+					'logic_type'  => 'woo_orders',
+					'woo_purchase_type!' => 'no_order',
+				]
+			]
+		);
+
 
 		$repeater->add_control(
 			'woo_order_date_from',
@@ -2027,6 +2343,10 @@ class Conditional_Display {
 						'title' => esc_html__( 'Total', 'essential-addons-elementor' ),
 						'icon'  => 'eicon-product-price',
 					],
+					'purchase_status' => [
+						'title' => esc_html__( 'Purchase Status', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-check-circle',
+					],
 				],
 				'toggle'     => false,
 				'default'    => 'product',
@@ -2067,6 +2387,11 @@ class Conditional_Display {
 									'name'     => 'woo_purchase_type',
 									'operator' => '!==',
 									'value'    => 'no_order',
+								],
+								[
+									'name'     => 'woo_purchase_only_check_order_status',
+									'operator' => '!==',
+									'value'    => 'yes',
 								],
 							]
 						],
@@ -2132,6 +2457,11 @@ class Conditional_Display {
 									'name'     => 'woo_purchase_type',
 									'operator' => '!==',
 									'value'    => 'no_order',
+								],
+								[
+									'name'     => 'woo_purchase_only_check_order_status',
+									'operator' => '!==',
+									'value'    => 'yes',
 								],
 								[
 									'name'     => 'woo_cart_item_type',
@@ -2202,6 +2532,11 @@ class Conditional_Display {
 									'value'    => 'no_order',
 								],
 								[
+									'name'     => 'woo_purchase_only_check_order_status',
+									'operator' => '!==',
+									'value'    => 'yes',
+								],
+								[
 									'name'     => 'woo_cart_item_type',
 									'operator' => '===',
 									'value'    => 'ptype',
@@ -2270,6 +2605,11 @@ class Conditional_Display {
 									'name'     => 'woo_purchase_type',
 									'operator' => '!==',
 									'value'    => 'no_order',
+								],
+								[
+									'name'     => 'woo_purchase_only_check_order_status',
+									'operator' => '!==',
+									'value'    => 'yes',
 								],
 								[
 									'name'     => 'woo_cart_item_type',
@@ -2353,12 +2693,166 @@ class Conditional_Display {
 				'raw'             => esc_html__( 'This is only applicable for Logic type Woo Cart & Woo Products', 'essential-addons-elementor' ),
 				'content_classes' => 'eael-warning',
 				'condition'       => [
-					'logic_type'          => [ 'woo_orders' ],
+					'logic_type'          => [ 'woo_orders', 'woo_cart' ],
 					'woo_cart_item_type'  => [ 'count', 'amount' ]
 				]
 			]
 		);
 
+		$repeater->add_control(
+			'cart_item_purchase_note',
+			[
+				'label'           => esc_html__( 'Important Note about purchase status', 'essential-addons-elementor' ),
+				'show_label' 	  => false,
+				'type'            => Controls_Manager::RAW_HTML,
+				'raw'             => esc_html__( 'This is only applicable for Logic type Woo Products', 'essential-addons-elementor' ),
+				'content_classes' => 'eael-warning',
+				'condition'       => [
+					'logic_type'          => [ 'woo_cart', 'woo_orders' ],
+					'woo_cart_item_type'  => 'purchase_status'
+				]
+			]
+		);
+
+		// Purchase Status Controls for Woo Products
+		$repeater->add_control(
+			'woo_product_selection_mode',
+			[
+				'label'   => esc_html__( 'Product Selection', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'current_product',
+				'options' => [
+					'current_product'   => esc_html__( 'Current Product', 'essential-addons-elementor' ),
+					'specific_products' => esc_html__( 'Specific Products', 'essential-addons-elementor' ),
+				],
+				'condition' => [
+					'logic_type'         => 'woo_products',
+					'woo_cart_item_type' => 'purchase_status',
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'woo_purchase_specific_products',
+			[
+				'label'       => __( 'Search & Select Products', 'essential-addons-elementor' ),
+				'type'        => 'eael-select2',
+				'options'     => ControlsHelper::get_post_list( 'product' ),
+				'label_block' => true,
+				'multiple'    => true,
+				'source_name' => 'post_type',
+				'source_type' => 'product',
+				'condition'   => [
+					'logic_type'                  => 'woo_products',
+					'woo_cart_item_type'          => 'purchase_status',
+					'woo_product_selection_mode'  => 'specific_products',
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'woo_purchase_order_status_filter',
+			[
+				'label'   => esc_html__( 'Order Status Filter', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'any_status',
+				'options' => [
+					'any_status'      => esc_html__( 'Any Status', 'essential-addons-elementor' ),
+					'specific_status' => esc_html__( 'Specific Status', 'essential-addons-elementor' ),
+				],
+				'condition' => [
+					'logic_type'         => 'woo_products',
+					'woo_cart_item_type' => 'purchase_status',
+				]
+			]
+		);
+
+		// Get WooCommerce order statuses
+		$order_statuses = [];
+		if ( function_exists( 'wc_get_order_statuses' ) ) {
+			$wc_statuses = wc_get_order_statuses();
+			foreach ( $wc_statuses as $status_key => $status_label ) {
+				// Remove 'wc-' prefix from status key
+				$clean_key = str_replace( 'wc-', '', $status_key );
+				$order_statuses[ $clean_key ] = $status_label;
+			}
+		}
+
+		$repeater->add_control(
+			'woo_purchase_order_statuses',
+			[
+				'label'       => esc_html__( 'Select Order Statuses', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::SELECT2,
+				'label_block' => true,
+				'multiple'    => true,
+				'options'     => $order_statuses,
+				'default'     => [ 'completed' ],
+				'condition'   => [
+					'logic_type'                        => 'woo_products',
+					'woo_cart_item_type'                => 'purchase_status',
+					'woo_purchase_order_status_filter'  => 'specific_status',
+				]
+			]
+		);
+
+	}
+
+	private function check_woo_purchase_status_for_products( $cl_logic ) {
+		$user_id = get_current_user_id();
+
+		// Determine which products to check
+		$product_ids = [];
+
+		if ( 'current_product' === $cl_logic['woo_product_selection_mode'] ) {
+			// Use current product if we're on a single product page
+			if ( is_product() ) {
+				$product_ids = [ get_the_ID() ];
+			} else {
+				// If not on a product page, return false
+				return false;
+			}
+		} else {
+			// Use specific products
+			$product_ids = ! empty( $cl_logic['woo_purchase_specific_products'] ) ? $cl_logic['woo_purchase_specific_products'] : [];
+		}
+
+		if ( empty( $product_ids ) ) {
+			return false;
+		}
+
+		// Build query arguments for orders
+		$args = [
+			'customer_id' => $user_id,
+			'limit'       => -1,
+		];
+
+		// Add status filter if specific statuses are selected
+		if ( 'specific_status' === $cl_logic['woo_purchase_order_status_filter'] && ! empty( $cl_logic['woo_purchase_order_statuses'] ) ) {
+			$statuses = array_map( function( $status ) {
+				return 'wc-' . $status;
+			}, $cl_logic['woo_purchase_order_statuses'] );
+			$args['status'] = $statuses;
+		}
+
+		$orders = wc_get_orders( $args );
+
+		if ( empty( $orders ) ) {
+			return false;
+		}
+
+		// Check if any of the specified products were purchased
+		foreach ( $orders as $order ) {
+			foreach ( $order->get_items() as $item ) {
+				$product = $this->get_product_from_order_item( $item );
+				if( is_object( $product ) ){
+					if ( in_array( $product->get_id(), $product_ids ) ) {
+						return true;
+					}
+				}
+			}
+		}
+
+		return false;
 	}
 
 	private function get_ordered_products( $data_type, $cl_logic ){
@@ -2378,6 +2872,10 @@ class Conditional_Display {
 			$args['date_before'] = $cl_logic['woo_order_date_to'];
 		}
 
+		if( ! empty( $cl_logic['woo_purchase_order_status'] ) ){
+			$args['status'] = $cl_logic['woo_purchase_order_status'];
+		}
+
 		$orders = wc_get_orders( $args );
 		
 		if( empty( $orders ) ){
@@ -2389,21 +2887,27 @@ class Conditional_Display {
 			foreach( $orders as $order ){
 				foreach ( $order->get_items() as $item_id => $item ) {
 					$product = $this->get_product_from_order_item( $item );
-					$data[]  = $product->get_id();
+					if( is_object( $product ) ){
+						$data[]  = $product->get_id();
+					}
 				}
 			}
 		} else if( 'types' === $data_type ){
 			foreach( $orders as $order ){
 				foreach ( $order->get_items() as $item_id => $item ) {
 					$product = $this->get_product_from_order_item( $item );
-					$data[]  = $product->get_type();
+					if( is_object( $product ) ){
+						$data[]  = $product->get_type();
+					}
 				}
 			}
 		} else if( 'categories' === $data_type ){
 			foreach( $orders as $order ){
 				foreach ( $order->get_items() as $item_id => $item ) {
 					$product = $this->get_product_from_order_item( $item );
-					$data    = array_merge( $data, $product->get_category_ids() );
+					if( is_object( $product ) ){
+						$data    = array_merge( $data, $product->get_category_ids() );
+					}
 				}
 			}
 		}

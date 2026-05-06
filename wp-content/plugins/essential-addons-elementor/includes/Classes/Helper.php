@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
     exit;
 } // Exit if accessed directly
 
-class Helper extends \Essential_Addons_Elementor\Classes\Helper
+class Helper extends ClassesHelper
 {
 	use \Essential_Addons_Elementor\Pro\Traits\Dynamic_Filterable_Gallery;
 
@@ -200,6 +200,7 @@ class Helper extends \Essential_Addons_Elementor\Classes\Helper
         global $wpdb;
 
         $result = [];
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery
         $tables = $wpdb->get_results('show tables', ARRAY_N);
 
         if ($tables) {
@@ -237,6 +238,10 @@ class Helper extends \Essential_Addons_Elementor\Classes\Helper
 	 * @return mixed|string
 	 */
 	public static function eael_pro_validate_html_tag( $tag ){
+        if ( empty( $tag ) ) {
+            return 'div';
+        }
+
 		return in_array( strtolower( $tag ), self::EAEL_PRO_ALLOWED_HTML_TAGS ) ? $tag : 'div';
 	}
 
@@ -271,8 +276,36 @@ class Helper extends \Essential_Addons_Elementor\Classes\Helper
 
         $dropdown_options['desktop']    = esc_html__( 'Desktop (> 2400px)', 'essential-addons-elementor' );
         $dropdown_options['none']       = esc_html__( 'None', 'essential-addons-elementor' );
-        
+
         return $dropdown_options;
+    }
+
+    /**
+     * Get all active Elementor breakpoints with their values for responsive handling.
+     * Includes all breakpoints including laptop and widescreen.
+     *
+     * @return array of breakpoint data with keys and values.
+     */
+    public static function get_all_active_breakpoints(){
+        $breakpoints = Plugin::$instance->breakpoints->get_active_breakpoints();
+        $breakpoint_data = [];
+
+        foreach ( $breakpoints as $breakpoint_key => $breakpoint_instance ) {
+            $breakpoint_data[ $breakpoint_key ] = [
+                'label' => $breakpoint_instance->get_label(),
+                'value' => $breakpoint_instance->get_value(),
+                'direction' => $breakpoint_instance->get_direction(), // 'max' or 'min'
+            ];
+        }
+
+        // Add desktop as it's not in active breakpoints but is the default
+        $breakpoint_data['desktop'] = [
+            'label' => esc_html__( 'Desktop', 'essential-addons-elementor' ),
+            'value' => Plugin::$instance->breakpoints->get_desktop_min_point(),
+            'direction' => 'min',
+        ];
+
+        return $breakpoint_data;
     }
 
     public static function validate_post_types( $post_types )
@@ -348,6 +381,21 @@ class Helper extends \Essential_Addons_Elementor\Classes\Helper
         );
 
         $wb->add_control(
+            'posts_by_current_user',
+            [
+                'label' => __('Posts by Current User', 'essential-addons-elementor'),
+                'type' => Controls_Manager::SWITCHER,
+                'label_on' => __('Yes', 'essential-addons-elementor'),
+                'label_off' => __('No', 'essential-addons-elementor'),
+                'return_value' => 'yes',
+                'default' => '',
+                'condition' => [
+                    'post_type!' => ['by_id', 'source_dynamic'],
+                ],
+            ]
+        );
+
+        $wb->add_control(
             'authors', [
                 'label' => __('Author', 'essential-addons-elementor'),
                 'label_block' => true,
@@ -357,6 +405,7 @@ class Helper extends \Essential_Addons_Elementor\Classes\Helper
                 'options' => ClassesHelper::get_authors_list(),
                 'condition' => [
                     'post_type!' => ['by_id', 'source_dynamic'],
+                    'posts_by_current_user!' => 'yes',
                 ],
             ]
         );
@@ -449,4 +498,155 @@ class Helper extends \Essential_Addons_Elementor\Classes\Helper
         );
 
     }
+
+    public static function eael_get_acf_gallery_ids( $acf_gallery_keys, $post_id, $hide_parent_items ) {
+        $acf_gallery = [];
+        $acf_gallery_keys = is_array($acf_gallery_keys) ? $acf_gallery_keys : [];
+        $post_in = [];
+
+        if ( isset( $hide_parent_items ) && 'yes' !== $hide_parent_items ) {
+            $post_in[] = intval($post_id);
+        }
+
+        foreach ( $acf_gallery_keys as $key ) {
+            $_acf_gallery = get_field( $key, intval($post_id) );
+            if ( ! empty( $_acf_gallery ) ) {
+                $acf_gallery = array_merge( $_acf_gallery, $acf_gallery );
+            }
+        }
+
+        if ( ! empty( $acf_gallery ) ) {
+            foreach ( $acf_gallery as $item ) {
+                if ( empty( $item['ID'] ) ) {
+                    $attachment_id = false;
+                    if ( 'integer' === gettype( $item ) ) {
+                        $attachment_id = $item;
+                    } else if ( 'string' === gettype( $item ) ) {
+                        $attachment_id = ClassesHelper::eael_get_attachment_id_from_url( $item );
+                    }
+
+                    if ( ! $attachment_id ) {
+                        continue;
+                    } else {
+                        $attachment = get_post( $attachment_id );
+                        if ( ! is_object( $attachment ) || ! isset( $attachment->ID ) ) {
+                            continue;
+                        }
+
+                        $item       = [];
+                        $item['ID'] = $attachment->ID;
+                    }
+                }
+
+                $post_in[] = intval($item['ID']);
+            }
+
+        }
+
+        return $post_in;
+    }
+
+	/**
+	 * Get formatted last modified date
+	 *
+	 * @param array $settings Widget settings
+	 *
+	 * @return string Formatted last modified date
+	 */
+	public static function get_last_modified_date( $settings ) {
+		if ( empty( $settings['eael_post_list_show_last_modified'] ) || $settings['eael_post_list_show_last_modified'] !== 'yes' ) {
+			return '';
+		}
+
+		$modified_time  = get_the_modified_time( 'U' );
+		$published_time = get_the_time( 'U' );
+
+		// Only show modified date if it's different from published date
+		if ( $modified_time <= $published_time ) {
+			return '';
+		}
+
+		$prefix = ! empty( $settings['eael_post_list_last_modified_prefix'] ) ? $settings['eael_post_list_last_modified_prefix'] : '';
+		$format = $settings['eael_post_list_last_modified_format'];
+
+		switch ( $format ) {
+			case 'relative':
+				$date_string = sprintf( __( '%s ago', 'essential-addons-elementor' ), human_time_diff( $modified_time, current_time( 'timestamp' ) ) );
+				break;
+			case 'custom':
+				$custom_format = ! empty( $settings['eael_post_list_last_modified_custom_format'] ) ? $settings['eael_post_list_last_modified_custom_format'] : 'F j, Y';
+				$date_string   = get_the_modified_date( $custom_format );
+				break;
+			default:
+				$date_string = get_the_modified_date( get_option( 'date_format' ) );
+				break;
+		}
+
+		return '<span class="eael-post-last-modified"><i class="far fa-edit"></i> ' . esc_html( $prefix . $date_string ) . '</span>';
+	}
+
+	/**
+	 * Render meta dates (published and last modified) based on settings
+	 *
+	 * @param array $settings Widget settings
+	 *
+	 * @return void
+	 */
+	public static function render_post_meta_dates( $settings ) {
+		if ( $settings['eael_post_list_post_meta'] !== 'yes' ) {
+			return;
+		}
+
+		$published_date     = '<span class="eael-post-published-date"><i class="far fa-calendar-alt"></i> ' . get_the_date( get_option( 'date_format' ) ) . '</span>';
+		$last_modified_date = self::get_last_modified_date( $settings );
+		$position           = $settings['eael_post_list_last_modified_position'];
+
+		echo '<div class="meta">';
+
+		switch ( $position ) {
+			case 'before_date':
+				if ( $last_modified_date ) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo $last_modified_date . ' ';
+				}
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo $published_date;
+				break;
+			case 'after_date':
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo $published_date;
+				if ( $last_modified_date ) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo ' ' . $last_modified_date;
+				}
+				break;
+			case 'separate_line':
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo $published_date;
+				if ( $last_modified_date ) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo '<br>' . $last_modified_date;
+				}
+				break;
+			case 'replace_date':
+				if ( $last_modified_date ) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo $last_modified_date;
+				} else {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo $published_date;
+				}
+				break;
+			default:
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo $published_date;
+				if ( $last_modified_date ) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo ' ' . $last_modified_date;
+				}
+				break;
+		}
+
+		echo '</div>';
+	}
 }

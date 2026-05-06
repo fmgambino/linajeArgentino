@@ -1,6 +1,9 @@
 <?php
 namespace Essential_Addons_Elementor\Pro\Traits;
 
+use Elementor\Group_Control_Background;
+use Elementor\Group_Control_Text_Stroke;
+
 if (!defined('ABSPATH')) {
    exit;
 } // Exit if accessed directly
@@ -65,7 +68,7 @@ trait Filterable_Gallery_Extender{
          'eael_fg_gallery_item_key_heading_enable',
          [
             'label'        => esc_html__( 'Show', 'essential-addons-elementor' ),
-            'type'         => \Elementor\Controls_Manager::SWITCHER,
+            'type'         => Controls_Manager::SWITCHER,
             'default'      => 'yes',
             'label_on'     => esc_html__( 'Yes', 'essential-addons-elementor' ),
             'label_off'    => esc_html__( 'No', 'essential-addons-elementor' ),
@@ -79,7 +82,7 @@ trait Filterable_Gallery_Extender{
       $obj->add_control(
          'eael_tag_hr',
          [
-            'type' => \Elementor\Controls_Manager::DIVIDER,
+            'type' => Controls_Manager::DIVIDER,
             'condition'    => [
                'eael_fg_caption_style' => [ 'grid_flow_gallery' ]
             ],
@@ -108,7 +111,7 @@ trait Filterable_Gallery_Extender{
          'eael_fg_gallery_item_tag_icon_enable',
          [
             'label'        => esc_html__( 'Show', 'essential-addons-elementor' ),
-            'type'         => \Elementor\Controls_Manager::SWITCHER,
+            'type'         => Controls_Manager::SWITCHER,
             'default'      => 'yes',
             'label_on'     => esc_html__( 'Yes', 'essential-addons-elementor' ),
             'label_off'    => esc_html__( 'No', 'essential-addons-elementor' ),
@@ -120,7 +123,7 @@ trait Filterable_Gallery_Extender{
          'eael_fg_gallery_item_tag_icon',
          [
             'label'   => esc_html__( 'Select Gallery Icon', 'essential-addons-elementor' ),
-            'type'    => \Elementor\Controls_Manager::ICONS,
+            'type'    => Controls_Manager::ICONS,
             'default' => [
                'value'   => 'fas fa-rocket',
                'library' => 'fa-solid',
@@ -151,7 +154,7 @@ trait Filterable_Gallery_Extender{
       $obj->start_controls_section(
 			'eael_gril_flow_section',
 			[
-				'label'     => esc_html__( 'Grid Flow', 'essential-addons-for-elementor-lite' ),
+				'label'     => esc_html__( 'Grid Flow', 'essential-addons-elementor' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
                'condition' => [
                   'eael_fg_caption_style' => [ 'grid_flow_gallery' ]
@@ -182,7 +185,7 @@ trait Filterable_Gallery_Extender{
       );
 
       $obj->add_group_control(
-         \Elementor\Group_Control_Background::get_type(),
+         Group_Control_Background::get_type(),
          [
             'name'      => 'eael_fg_item_background',
             'types'     => [ 'classic', 'gradient' ],
@@ -235,7 +238,7 @@ trait Filterable_Gallery_Extender{
       );
 
       $obj->add_group_control(
-         \Elementor\Group_Control_Text_Stroke::get_type(),
+         Group_Control_Text_Stroke::get_type(),
          [
             'name'     => 'eael_fg_gallery_item_tag_text_stroke',
             'selector' => '{{WRAPPER}} .eael-grid-fg-item .eael-grid-fg-box .eael-grid-fg-title .eael-grid-fg-title-inner[data-hover], 
@@ -272,7 +275,7 @@ trait Filterable_Gallery_Extender{
 			'eael_fg_gallery_item_tag_top',
 			[
 				'label'              => esc_html__( 'Position', 'essential-addons-elementor' ),
-				'type'               => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px', '%', 'rem', 'custom' ],
 				'allowed_dimensions' => [ 'top', 'right' ],
 				'selectors'          => [
@@ -341,7 +344,7 @@ trait Filterable_Gallery_Extender{
       );
 
       $obj->add_group_control(
-         \Elementor\Group_Control_Text_Stroke::get_type(),
+         Group_Control_Text_Stroke::get_type(),
          [
             'name'     => 'eael_fg_gallery_item_key_text_stroke',
             'selector' => '{{WRAPPER}} .eael-grid-fg-item .eael-grid-fg-box .eael-grid-fg-control-name,
@@ -375,7 +378,7 @@ trait Filterable_Gallery_Extender{
 			'eael_fg_gallery_item_key',
 			[
 				'label'              => esc_html__( 'Position', 'essential-addons-elementor' ),
-				'type'               => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px', '%', 'rem', 'custom' ],
 				'allowed_dimensions' => [ 'top', 'right' ],
 				'selectors'          => [
@@ -422,7 +425,7 @@ trait Filterable_Gallery_Extender{
          'eael_fg_gallery_item_tag_icon_size',
          [
             'label'      => esc_html__( 'Size', 'essential-addons-elementor' ),
-            'type'       => \Elementor\Controls_Manager::SLIDER,
+            'type'       => Controls_Manager::SLIDER,
             'size_units' => [ 'px', '%', 'rem', 'custom' ],
             'range'      => [
                'px' => [
@@ -480,7 +483,7 @@ trait Filterable_Gallery_Extender{
 			'eael_fg_gallery_item_tag_icon_possition',
 			[
 				'label'              => esc_html__( 'Position', 'essential-addons-elementor' ),
-				'type'               => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'               => Controls_Manager::DIMENSIONS,
 				'size_units'         => [ 'px', '%', 'rem', 'custom' ],
 				'allowed_dimensions' => [ 'right', 'bottom' ],
 				'selectors'          => [
@@ -609,7 +612,7 @@ trait Filterable_Gallery_Extender{
       $obj->start_controls_section(
 			'eael_harmonic_style_section',
 			[
-				'label'     => esc_html__( 'Harmonic', 'essential-addons-for-elementor-lite' ),
+				'label'     => esc_html__( 'Harmonic', 'essential-addons-elementor' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
                'condition' => [
                   'eael_fg_caption_style' => [ 'harmonic_gallery' ]
@@ -643,7 +646,7 @@ trait Filterable_Gallery_Extender{
          'eael_hg_title_section',
          [
             'label'     => esc_html__( 'Title', 'essential-addons-elementor' ),
-            'type'      => \Elementor\Controls_Manager::HEADING,
+            'type'      => Controls_Manager::HEADING,
             'separator' => 'after',
          ]
       );
@@ -660,7 +663,7 @@ trait Filterable_Gallery_Extender{
       );
 
       $obj->add_group_control(
-         \Elementor\Group_Control_Typography::get_type(),
+         Group_Control_Typography::get_type(),
          [
             'name' => 'eael_hg_title_typography',
             'selector' => '{{WRAPPER}} .eael-hg-content .eael-hg-content__item .eael-hg-content__item-heading',
@@ -671,7 +674,7 @@ trait Filterable_Gallery_Extender{
          'eael_hg_title_margin',
          [
             'label' => esc_html__( 'Margin', 'essential-addons-elementor' ),
-            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'type' => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%', 'rem', 'custom' ],
             'selectors' => [
                '{{WRAPPER}} .eael-hg-content .eael-hg-content__item .eael-hg-content__item-heading' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -683,7 +686,7 @@ trait Filterable_Gallery_Extender{
          'eael_hg_title_padding',
          [
             'label' => esc_html__( 'Padding', 'essential-addons-elementor' ),
-            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'type' => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%', 'rem', 'custom' ],
             'selectors' => [
                '{{WRAPPER}} .eael-hg-content .eael-hg-content__item .eael-hg-content__item-heading' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -695,7 +698,7 @@ trait Filterable_Gallery_Extender{
          'eael_hg_content_section',
          [
             'label'     => esc_html__( 'Content', 'essential-addons-elementor' ),
-            'type'      => \Elementor\Controls_Manager::HEADING,
+            'type'      => Controls_Manager::HEADING,
             'separator' => 'after',
          ]
       );
@@ -712,7 +715,7 @@ trait Filterable_Gallery_Extender{
       );
 
       $obj->add_group_control(
-         \Elementor\Group_Control_Typography::get_type(),
+         Group_Control_Typography::get_type(),
          [
             'name' => 'eael_hg_content_typography',
             'selector' => '{{WRAPPER}} .eael-hg-content .eael-hg-content__item .eael-hg-content__item-text',
@@ -723,7 +726,7 @@ trait Filterable_Gallery_Extender{
          'eael_hg_content_margin',
          [
             'label' => esc_html__( 'Margin', 'essential-addons-elementor' ),
-            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'type' => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%', 'rem', 'custom' ],
             'selectors' => [
                '{{WRAPPER}} .eael-hg-content .eael-hg-content__item .eael-hg-content__item-text' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -735,7 +738,7 @@ trait Filterable_Gallery_Extender{
          'eael_hg_content_padding',
          [
             'label' => esc_html__( 'Padding', 'essential-addons-elementor' ),
-            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'type' => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%', 'rem', 'custom' ],
             'selectors' => [
                '{{WRAPPER}} .eael-hg-content .eael-hg-content__item .eael-hg-content__item-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -747,7 +750,7 @@ trait Filterable_Gallery_Extender{
          'eael_hg_link_btn_section',
          [
             'label'     => esc_html__( 'Link', 'essential-addons-elementor' ),
-            'type'      => \Elementor\Controls_Manager::HEADING,
+            'type'      => Controls_Manager::HEADING,
             'separator' => 'after',
          ]
       );
@@ -764,7 +767,7 @@ trait Filterable_Gallery_Extender{
       );
 
       $obj->add_group_control(
-         \Elementor\Group_Control_Typography::get_type(),
+         Group_Control_Typography::get_type(),
          [
             'name' => 'eael_hg_link_btn_typography',
             'selector' => '{{WRAPPER}} .eael-hg-content .eael-hg-content__item .eael-hg-content__item-link',
@@ -775,7 +778,7 @@ trait Filterable_Gallery_Extender{
          'eael_hg_link_btn_padding',
          [
             'label' => esc_html__( 'Padding', 'essential-addons-elementor' ),
-            'type' => \Elementor\Controls_Manager::DIMENSIONS,
+            'type' => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%', 'rem', 'custom' ],
             'selectors' => [
                '{{WRAPPER}} .eael-hg-content .eael-hg-content__item .eael-hg-content__item-link' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -816,8 +819,22 @@ trait Filterable_Gallery_Extender{
    /**
       * Builds image markup
       */
-   private function build_image_markup( $gallery ) {
-         return sprintf( '<div class="eael-grid-fg-img"><img class="eael-grid-fg-box__img" src="%s" alt="%s" /></div>', esc_url( $gallery['image'] ), esc_attr( $gallery['title'] ) );
+   private function build_image_markup( $gallery, $settings = [] ) {
+         $image_html = '';
+         
+         if( isset( $gallery['image_id'] ) && "" !== $gallery['image_id'] ) {
+            $image_size = isset( $settings['eael_fg_image_resolution_size'] ) ? $settings['eael_fg_image_resolution_size'] : 'full';
+            $image_html = wp_get_attachment_image( 
+               $gallery['image_id'], 
+               $image_size, 
+               false, 
+               ['class' => 'eael-grid-fg-box__img', 'alt' => $gallery['title']]
+            );
+         } else {
+            $image_html = sprintf( '<img class="eael-grid-fg-box__img" src="%s" alt="%s" />', esc_url( $gallery['image'] ), esc_attr( $gallery['title'] ) );
+         }
+         
+         return sprintf( '<div class="eael-grid-fg-img">%s</div>', $image_html );
    }
 
    /**
@@ -852,7 +869,7 @@ trait Filterable_Gallery_Extender{
       $html = "<div class='{$class}' data-item='#preview-{$widget_id}-{$index}'>";
       $html .= '<div class="eael-grid-fg-box">';
       $html .= '<div class="box__shadow"></div>';
-      $html .= $this->build_image_markup( $gallery );
+      $html .= $this->build_image_markup( $gallery, $settings );
       $html .= $this->eael_grid_fg_item_name_markup( $gallery, $settings, $title_tag );
       $html .= $this->eael_controls_name_markup( $gallery, $settings );
       $html .= $this->build_icon_markup( $gallery, $settings );
@@ -878,13 +895,25 @@ trait Filterable_Gallery_Extender{
    * @return void
    */
 
-   private function eael_render_harmonic_gallery_grid( $gallery, $index, $widget_id ) {
+   private function eael_render_harmonic_gallery_grid( $gallery, $index, $widget_id, $settings = [] ) {
       $index = $index + 1;
-      $image_url = ! empty( $gallery['image'] ) ? esc_url( untrailingslashit( $gallery['image'] ) ) : EAEL_PRO_PLUGIN_URL . '/assets/front-end/img/eael-default-placeholder.png';
+      $image_html = '';
+      
+      if( isset( $gallery['image_id'] ) && "" !== $gallery['image_id'] ) {
+         $settings[ 'eael_image_size_customize' ] = [
+            'id' => $gallery['image_id'],
+         ];
+         $settings['eael_image_size_customize_size'] = $settings['eael_fg_image_resolution_size'];
+         $image_html = \Elementor\Group_Control_Image_Size::get_attachment_image_html( $settings, 'eael_image_size_customize' );
+      } else {
+         $image_url = ! empty( $gallery['image'] ) ? esc_url( untrailingslashit( $gallery['image'] ) ) : EAEL_PRO_PLUGIN_URL . '/assets/front-end/img/eael-default-placeholder.png';
+         $image_html = sprintf( '<img src="%s" alt="%s" />', $image_url, esc_attr( $gallery['title'] ) );
+      }
+      
       $html = '<div class="eael-filterable-gallery-item-wrap eael-cf-'.esc_attr( $gallery['controls'] ).' eael-hg-grid__cell">';
       $html .= '<div class="eael-hg-grid__cell-img">';
       $html .= '<div class="grid__cell-img-inner" data-item="item-'.$widget_id.'-'.$index.'">';
-      $html .= "<img src='{$image_url}' alt='{$gallery['title']}' />";
+      $html .= $image_html;
       $html .= '</div>';
       $html .= '</div>';
       $html .= '</div>';
@@ -947,7 +976,7 @@ trait Filterable_Gallery_Extender{
       return $grid_patterns;
    }
 
-   private function render_harmonic_gallery_wrapper( $gallery_items_pro, $gallery_items_to_show, $items_columns, $widget_id ) {
+   private function render_harmonic_gallery_wrapper( $gallery_items_pro, $gallery_items_to_show, $items_columns, $widget_id, $settings = [] ) {
       $cols              = max( 1, (int)$items_columns );
       // Use all available items instead of limiting by $gallery_items_to_show
       $items_to_show     = count( $gallery_items_pro );
@@ -964,7 +993,7 @@ trait Filterable_Gallery_Extender{
                for ( $col = 0; $col < $cols; $col++ ) {
                   $position = $row * $cols + $col;
                   if ( $gallery_index < $items_to_show ) {
-                        $gallery_markup[ $position ] = $this->eael_render_harmonic_gallery_grid( $ordered_items[ $gallery_index ], $gallery_index, $widget_id );
+                        $gallery_markup[ $position ] = $this->eael_render_harmonic_gallery_grid( $ordered_items[ $gallery_index ], $gallery_index, $widget_id, $settings );
                         $gallery_index++;
                   } else {
                         $gallery_markup[ $position ] = $this->eael_render_blank_cell();
@@ -989,7 +1018,7 @@ trait Filterable_Gallery_Extender{
                for ( $col = 0; $col < $cols; $col++ ) {
                   $position = $row * $cols + $col;
                   if ( isset( $pattern_row[ $col ] ) && $pattern_row[ $col ] === 1 && $gallery_index < $items_to_show ) {
-                        $gallery_markup[ $position ] = $this->eael_render_harmonic_gallery_grid( $ordered_items[ $gallery_index ], $gallery_index, $widget_id );
+                        $gallery_markup[ $position ] = $this->eael_render_harmonic_gallery_grid( $ordered_items[ $gallery_index ], $gallery_index, $widget_id, $settings );
                         $gallery_index++;
                   } else {
                         $gallery_markup[ $position ] = $this->eael_render_blank_cell();
@@ -1003,14 +1032,14 @@ trait Filterable_Gallery_Extender{
    /**
    * Render the navigation section of the harmonic gallery
    */
-   private function eael_render_harmonic_gallery_navigation( $gallery_items_pro, $gallery_items_to_show ) {
+   private function eael_render_harmonic_gallery_navigation( $gallery_items_pro, $gallery_items_to_show, $settings = [] ) {
       ?>
       <nav class="eael-hg-mini-wrapper eael-hg-grid--mini">
             <?php 
                $items_count = min( $gallery_items_to_show, count( $gallery_items_pro ) );
                for ( $i = 0; $i < count( $gallery_items_pro ); $i++ ) {
                   if ( isset( $gallery_items_pro[$i] ) ) {
-                     $this->eael_render_harmonic_gallery_navigation_item( $gallery_items_pro[$i], $i );
+                     $this->eael_render_harmonic_gallery_navigation_item( $gallery_items_pro[$i], $i, $settings );
                   }
                }
             ?>
@@ -1021,14 +1050,29 @@ trait Filterable_Gallery_Extender{
    /**
    * Render the navigation item of the harmonic gallery item
    */
-   private function eael_render_harmonic_gallery_navigation_item( $gallery, $index ) {
+   private function eael_render_harmonic_gallery_navigation_item( $gallery, $index, $settings = [] ) {
       $index = $index + 1;
-      $image_url = ! empty( $gallery['image'] ) ? esc_url( untrailingslashit( $gallery['image'] ) ) : EAEL_PRO_PLUGIN_URL . '/assets/front-end/img/eael-default-placeholder.png';
+      
+      $image_html = '';
+      if( isset( $gallery['image_id'] ) && "" !== $gallery['image_id'] ) {
+         $settings[ 'eael_image_size_customize' ] = [
+            'id' => $gallery['image_id'],
+         ];
+         $settings['eael_image_size_customize_size'] = $settings['eael_fg_image_resolution_size'];
+         $image_html = \Elementor\Group_Control_Image_Size::get_attachment_image_html( $settings, 'eael_image_size_customize' );
+      } else {
+         $image_url = ! empty( $gallery['image'] ) ? esc_url( untrailingslashit( $gallery['image'] ) ) : EAEL_PRO_PLUGIN_URL . '/assets/front-end/img/eael-default-placeholder.png';
+         $image_html = sprintf( '<img src="%s" alt="%s" />', $image_url, esc_attr( $gallery['title'] ) );
+      }
+      
       ?>
-      <div class="eael-hg-grid__cell grid__cell-c<?php echo esc_attr( $index ); ?>-r1">
+      <div class="eael-cf-<?php echo esc_attr( $gallery['controls'] ) ?> eael-hg-grid__cell grid__cell-c<?php echo esc_attr( $index ); ?>-r1" data-filter-category="eael-cf-<?php echo esc_attr( $gallery['controls'] ); ?>">
             <div class="eael-hg-grid__cell-img">
                <div class="grid__cell-img-inner">
-                  <img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $gallery['title'] ); ?>" />
+                  <?php 
+                  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                  echo $image_html; 
+                  ?>
                </div>
             </div>
       </div>
@@ -1042,9 +1086,11 @@ trait Filterable_Gallery_Extender{
       $index = $index + 1;
       $title_tag = Helper::eael_validate_html_tag( $title_tag );
       ?>
-      <div class="eael-hg-content__item" id="item-<?php echo esc_attr( $widget_id ); ?>-<?php echo esc_attr( $index ); ?>">
+      <div class="eael-hg-content__item eael-cf-<?php echo esc_attr( $gallery['controls'] ); ?>" id="item-<?php echo esc_attr( $widget_id ); ?>-<?php echo esc_attr( $index ); ?>" data-filter-category="eael-cf-<?php echo esc_attr( $gallery['controls'] ); ?>">
                <span class="content__item-number eael-split-oh">
-                  <span class="eael-split-oh__inner"><?php echo sprintf( '%02d', $index ); ?></span>
+                  <span class="eael-split-oh__inner"><?php 
+                  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                  echo sprintf( '%02d', $index ); ?></span>
                </span>
 
                <?php
@@ -1056,7 +1102,9 @@ trait Filterable_Gallery_Extender{
                ?>
 
                <div class="eael-hg-content__item-text">
-                  <?php echo wpautop( $gallery['content'] ); ?>
+                  <?php 
+                  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                  echo wpautop( $gallery['content'] ); ?>
                </div>
 
                <?php
@@ -1104,13 +1152,14 @@ trait Filterable_Gallery_Extender{
       $limited_gallery_items = array_slice($gallery_items_pro, 0, $items_to_show);
       
       // Calculate total rows needed for the full grid structure
-      $gallery_markup = $this->render_harmonic_gallery_wrapper( $limited_gallery_items, $items_to_show, $items_columns, $widget_id );
+      $gallery_markup = $this->render_harmonic_gallery_wrapper( $limited_gallery_items, $items_to_show, $items_columns, $widget_id, $settings );
       $total_rows_needed = ceil( $items_to_show / $items_per_cycle ) * $rows_per_cycle;
       $total_positions = $total_rows_needed * $items_columns;
 
       // Output all positions including blank cells
       for ($i = 0; $i < $total_positions; $i++) {
          if ( isset( $gallery_markup[ $i ] ) ) {
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo $gallery_markup[ $i ];
          }
       }
@@ -1149,13 +1198,13 @@ trait Filterable_Gallery_Extender{
       ]);
 
       $obj->add_render_attribute('gallery-items-wrap-pro', 'data-settings', wp_json_encode($gallery_settings));
-      $obj->add_render_attribute('gallery-items-wrap-pro', 'data-init-show', esc_attr($settings['eael_fg_items_to_show']));
 
       if( 'grid_flow_gallery' === $settings['eael_fg_caption_style'] ) {
             $widget_id = $obj->get_id();
             $gallery_items   = $this->render_gallery_items_pro( $settings, $gallery_items_pro, $widget_id );
             $html_json   = wp_json_encode( $gallery_items );
             $json_base64 = base64_encode( $html_json );
+            $obj->add_render_attribute( 'gallery-items-wrap-pro', 'data-init-show', esc_attr($settings['eael_fg_items_to_show'] ) );
             $obj->add_render_attribute( 'gallery-items-wrap-pro', 'data-gallery-items', esc_attr( $json_base64 ) );
 
             $obj->add_render_attribute('gallery-items-wrap-pro', [
@@ -1179,6 +1228,7 @@ trait Filterable_Gallery_Extender{
                   <?php
                   for ( $i = 0; $i < $gallery_to_show; $i++ ) {
                         if ( array_key_exists( $i, $gallery_items ) ) {
+                           // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                            echo $gallery_items[$i];
                         }
                   }
@@ -1191,11 +1241,29 @@ trait Filterable_Gallery_Extender{
                <?php 
                foreach ( $gallery_items_pro as $index=> $gallery ) {
                   $widget_id = $obj->get_id();
+                  $title = $gallery['title'] ??'';
+
+                  $image_html = '';
+                  if( isset( $gallery['image_id'] ) && "" !== $gallery['image_id'] ) {
+                     $settings[ 'eael_image_size_customize' ] = [
+                        'id' => $gallery['image_id'],
+                     ];
+                     $settings['eael_image_size_customize_size'] = $settings['eael_fg_image_resolution_size'];
+                     $image_html = \Elementor\Group_Control_Image_Size::get_attachment_image_html( $settings, 'eael_image_size_customize' );
+                  } else {
+                     $image_url = $gallery['image'] ??'';
+                     $image_html = sprintf( '<img src="%s" alt="%s" />', esc_url( $image_url ), esc_attr( $title ) );
+                  }
                   ?>
                   <div class="overlay__item" id="preview-<?php echo esc_attr( $widget_id ); ?>-<?php echo esc_attr( $index ); ?>">
                         <div class="eael-grid-fg-box">
                            <div class="box__shadow"></div>
-                           <img class="eael-grid-fg-box__img box__img--original" src="<?php echo esc_url( $gallery['image'] ); ?>" alt="<?php esc_attr_e( $gallery['title'] ); ?>"/>
+                           <div class="eael-grid-fg-box__img box__img--original">
+                              <?php 
+                              // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                              echo $image_html; 
+                              ?>
+                           </div>
                            <h3 class="eael-grid-fg-title">
                               <span class="eael-grid-fg-title-inner"><?php //echo esc_html( $gallery['tag'] ); ?></span>
                            </h3>
@@ -1203,11 +1271,17 @@ trait Filterable_Gallery_Extender{
                               <?php $control_name = $gallery['controls_name'] ? $gallery['controls_name'] : esc_html__( 'Gallery', 'essential-addons-elementor' ); ?>
                               <span class="eael-grid-fg-control-name-inner"><?php echo esc_html( $control_name ); ?></span>
                            </h4>
-                           <div class="eael-grid-fg-icon"><?php echo $this->get_icon_html( $gallery['tag_icon'] ); ?></div>
+                           <div class="eael-grid-fg-icon"><?php 
+                              // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                              echo $this->get_icon_html( $gallery['tag_icon'] ); ?></div>
                         </div>
                         <div class="overlay__content">
-                           <?php echo $this->build_content_title( $gallery, $title_tag ); ?>
-                           <?php echo wpautop( $gallery['content'] ); ?>
+                           <?php 
+                              // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                              echo $this->build_content_title( $gallery, $title_tag );
+                              // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                              echo wpautop( $gallery['content'] );
+                           ?>
                         </div>
                   </div>
                   <?php
@@ -1225,10 +1299,11 @@ trait Filterable_Gallery_Extender{
             $widget_id             = $obj->get_id();
             $gallery_items_to_show = absint( $settings['eael_fg_items_to_show'] );
             $items_columns         = absint( $settings['columns'] );
-            $gallery_items         = $this->render_harmonic_gallery_wrapper( $gallery_items_pro, $gallery_items_to_show, $items_columns, $widget_id );
+            $gallery_items         = $this->render_harmonic_gallery_wrapper( $gallery_items_pro, $gallery_items_to_show, $items_columns, $widget_id, $settings );
             $html_json             = wp_json_encode( $gallery_items );
             $json_base64           = base64_encode( $html_json );
 
+            $obj->add_render_attribute( 'gallery-items-wrap-pro', 'data-init-show', esc_attr($settings['eael_fg_items_to_show'] + 5 ) );
             $obj->add_render_attribute( 'gallery-items-wrap-pro', 'data-gallery-items', esc_attr( $json_base64 ) );
             $obj->add_render_attribute('gallery-items-wrap-pro', [
                'class' => [
@@ -1263,7 +1338,7 @@ trait Filterable_Gallery_Extender{
 
                <?php 
                //Render the navigation section of the gallery
-               $this->eael_render_harmonic_gallery_navigation( $gallery_items_pro, $gallery_items_to_show );
+               $this->eael_render_harmonic_gallery_navigation( $gallery_items_pro, $gallery_items_to_show, $settings );
                ?>
             </div>
             <?php

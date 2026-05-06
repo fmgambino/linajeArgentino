@@ -14,15 +14,17 @@ use \Elementor\Group_Control_Background;
 use \Elementor\Group_Control_Border;
 use \Elementor\Group_Control_Box_Shadow;
 use \Elementor\Group_Control_Typography;
+use \Elementor\Group_Control_Image_Size;
 use \Elementor\Repeater;
 use \Elementor\Utils;
 use \Essential_Addons_Elementor\Elements\Login_Register;
 use \Essential_Addons_Elementor\Pro\Classes\Helper;
-use \Google_Client;
 use \mysqli;
+use Essential_Addons_Elementor\Traits\Helper as HelperTrait;
 
 trait Extender
 {
+    use HelperTrait;
     public function add_progressbar_pro_layouts($options)
     {
         $options['layouts']['line_rainbow'] = __('Line Rainbow', 'essential-addons-elementor');
@@ -345,6 +347,38 @@ trait Extender
         return $options;
     }
 
+    // Accordion with Media
+    public function eael_adv_accordion_styles_function( $options ) {
+        $image_path = EAEL_PRO_PLUGIN_URL . 'assets/admin/images/layout-previews/accordion-';
+        $options['styles']['accordion_media'] = [
+            'title' => esc_html__( 'Accordion with Media', 'essential-addons-elementor' ),
+			'image' => $image_path . 'media.png'
+        ];
+        $options['conditions'] = [];
+
+        return $options;
+    }
+
+    // Advanced Tabs Liquid Glass Effect
+    public function eael_adv_tab_liquid_glass_effect( $options ) {
+        $image_path = EAEL_PRO_PLUGIN_URL . 'assets/admin/images/layout-previews/advtab-';
+        $options['styles']['glassey'] = [
+            'title' => esc_html__( 'Liquid Glass', 'essential-addons-elementor' ),
+			'image' => $image_path . 'glassey.png'
+        ];
+        $options['conditions'] = [];
+
+        return $options;
+    }
+
+    // Liquid Glass Effect
+    public function eael_liquid_glass_effect_filter( $options ) {
+        $options['styles']['effect4'] = esc_html__( 'Light Frost', 'essential-addons-elementor' );
+        $options['styles']['effect5'] = esc_html__( 'Grain Frost', 'essential-addons-elementor' );
+        $options['styles']['effect6'] = esc_html__( 'Fine Frost', 'essential-addons-elementor' );
+        return $options;
+    }
+
     public function add_creative_button_controls($obj)
     {
         // Content Controls
@@ -484,356 +518,78 @@ trait Extender
             'show_external' => true,
         ]);
 
+        $obj->add_control(
+        'eael_wd_liquid_glass_effect_switch',
+            [
+            'label' => __( 'Enable Liquid Glass Effects', 'essential-addons-elementor' ),
+            'type'  => Controls_Manager::SWITCHER
+            ]
+        );
+
         $obj->end_controls_section();
     }
 
-    public function add_creative_button_style_pro_controls($obj)
-    {
-        $obj->add_control('creative_button_effect', [
-            'label' => esc_html__('Set Button Effect', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SELECT,
-            'default' => 'eael-creative-button--default',
-            'options' => [
-                'eael-creative-button--default' => esc_html__('Default', 'essential-addons-elementor'),
-                'eael-creative-button--winona' => esc_html__('Winona', 'essential-addons-elementor'),
-                'eael-creative-button--ujarak' => esc_html__('Ujarak', 'essential-addons-elementor'),
-                'eael-creative-button--wayra' => esc_html__('Wayra', 'essential-addons-elementor'),
-                'eael-creative-button--tamaya' => esc_html__('Tamaya', 'essential-addons-elementor'),
-                'eael-creative-button--rayen' => esc_html__('Rayen', 'essential-addons-elementor'),
-                'eael-creative-button--pipaluk' => esc_html__('Pipaluk', 'essential-addons-elementor'),
-                'eael-creative-button--moema' => esc_html__('Moema', 'essential-addons-elementor'),
-                'eael-creative-button--wave' => esc_html__('Wave', 'essential-addons-elementor'),
-                'eael-creative-button--aylen' => esc_html__('Aylen', 'essential-addons-elementor'),
-                'eael-creative-button--saqui' => esc_html__('Saqui', 'essential-addons-elementor'),
-                'eael-creative-button--wapasha' => esc_html__('Wapasha', 'essential-addons-elementor'),
-                'eael-creative-button--nuka' => esc_html__('Nuka', 'essential-addons-elementor'),
-                'eael-creative-button--antiman' => esc_html__('Antiman', 'essential-addons-elementor'),
-                'eael-creative-button--quidel' => esc_html__('Quidel', 'essential-addons-elementor'),
-                'eael-creative-button--shikoba' => esc_html__('Shikoba', 'essential-addons-elementor'),
-            ],
-        ]);
+    public function eael_creative_button_hover_background_color_selectors( $selectors ) {
+        return [
+            '{{WRAPPER}} .eael-creative-button:hover' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--ujarak::before' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--wayra:hover::before' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya:hover' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--rayen::before' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--wave::before' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--wave:hover::before' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--aylen::after' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--saqui:hover' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--nuka:hover::after' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--quidel:hover::after' => 'background-color: {{VALUE}};',
+        ];
+    }
 
-        $obj->start_controls_tabs('eael_creative_button_typography_separation');
+    public function eael_creative_button_hover_gradient_background_selector( $selector ) {
+        return '{{WRAPPER}} .eael-creative-button:hover,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--ujarak::before,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--wayra:hover::before,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya:hover,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--rayen::before,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--wave::before,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--wave:hover::before,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--aylen::after,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--saqui:hover,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--nuka:hover::after,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--quidel:hover::after';
+    }
 
-        $obj->start_controls_tab('button_primary_typography', [
-            'label' => __('Primary', 'essential-addons-elementor'),
-        ]);
+    public function eael_creative_button_background_color_selectors( $selectors ) {
+        return [
+            '{{WRAPPER}} .eael-creative-button' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--ujarak:hover' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--wayra:hover' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::before' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::after' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--rayen:hover' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--pipaluk::after' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--wave:hover' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--aylen::before' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--nuka::before' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--nuka::after' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--antiman::after' => 'background-color: {{VALUE}};',
+            '{{WRAPPER}} .eael-creative-button.eael-creative-button--quidel::after' => 'background-color: {{VALUE}};',
+        ];
+    }
 
-        $obj->add_group_control(Group_Control_Typography::get_type(), [
-            'name' => 'eael_creative_button_typography',
-            'global' => [
-	            'default' => Global_Typography::TYPOGRAPHY_PRIMARY
-            ],
-            'selector' => '{{WRAPPER}} .eael-creative-button .cretive-button-text',
-        ]);
-
-        $obj->add_responsive_control('eael_creative_button_icon_size', [
-            'label' => esc_html__('Icon Size', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SLIDER,
-            'size_units' => [
-                'px',
-                '%',
-            ],
-            'default' => [
-                'size' => 30,
-                'unit' => 'px',
-            ],
-            'range' => [
-                'px' => [
-                    'min' => 0,
-                    'max' => 500,
-                    'step' => 1,
-                ],
-                '%' => [
-                    'min' => 0,
-                    'max' => 100,
-                ],
-            ],
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button i' => 'font-size: {{SIZE}}{{UNIT}};',
-                '{{WRAPPER}} .eael-creative-button svg' => 'height: {{SIZE}}{{UNIT}};width: {{SIZE}}{{UNIT}};',
-            ],
-        ]);
-
-        $obj->end_controls_tab();
-
-        $obj->start_controls_tab('button_secondary_typography', [
-            'label' => __('Secondary', 'essential-addons-elementor'),
-        ]);
-
-        $obj->add_group_control(Group_Control_Typography::get_type(), [
-            'name' => 'eael_creative_button_secondary_typography',
-            'global' => [
-	            'default' => Global_Typography::TYPOGRAPHY_PRIMARY
-            ],
-            'selector' => '{{WRAPPER}} .eael-creative-button--rayen::before, 
-                            {{WRAPPER}} .eael-creative-button--winona::after, 
-                            {{WRAPPER}} .eael-creative-button--tamaya .eael-creative-button--tamaya-secondary span,
-                            {{WRAPPER}} .eael-creative-button.eael-creative-button--saqui::after',
-        ]);
-
-        $obj->end_controls_tab();
-
-        $obj->end_controls_tabs();
-
-        $obj->add_responsive_control('eael_creative_button_alignment', [
-            'label' => esc_html__('Button Alignment', 'essential-addons-elementor'),
-            'type' => Controls_Manager::CHOOSE,
-            'label_block' => true,
-            'options' => [
-                'flex-start' => [
-                    'title' => esc_html__('Left', 'essential-addons-elementor'),
-                    'icon' => 'eicon-text-align-left',
-                ],
-                'center' => [
-                    'title' => esc_html__('Center', 'essential-addons-elementor'),
-                    'icon' => 'eicon-text-align-center',
-                ],
-                'flex-end' => [
-                    'title' => esc_html__('Right', 'essential-addons-elementor'),
-                    'icon' => 'eicon-text-align-right',
-                ],
-            ],
-            'default' => '',
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button-wrapper' => 'justify-content: {{VALUE}};',
-            ],
-        ]);
-
-        $obj->add_responsive_control('eael_creative_button_width', [
-            'label' => esc_html__('Width', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SLIDER,
-            'size_units' => [
-                'px',
-                '%',
-            ],
-            'range' => [
-                'px' => [
-                    'min' => 0,
-                    'max' => 500,
-                    'step' => 1,
-                ],
-                '%' => [
-                    'min' => 0,
-                    'max' => 100,
-                ],
-            ],
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button' => 'width: {{SIZE}}{{UNIT}};',
-            ],
-        ]);
-
-        $obj->add_responsive_control('eael_creative_button_padding', [
-            'label' => esc_html__('Button Padding', 'essential-addons-elementor'),
-            'type' => Controls_Manager::DIMENSIONS,
-            'size_units' => [
-                'px',
-                'em',
-                '%',
-            ],
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--winona::after' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--winona > .creative-button-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::before' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--rayen::before' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--rayen > .creative-button-inner' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--saqui::after' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-            ],
-        ]);
-
-        $obj->add_control('use_gradient_background', [
-            'label' => __('Use Gradient Background', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SWITCHER,
-            'label_on' => __('Show', 'essential-addons-elementor'),
-            'label_off' => __('Hide', 'essential-addons-elementor'),
-            'return_value' => 'yes',
-            'default' => '',
-        ]);
-
-        $obj->start_controls_tabs('eael_creative_button_tabs');
-
-        $obj->start_controls_tab('normal', ['label' => esc_html__('Normal', 'essential-addons-elementor')]);
-
-        $obj->add_control('eael_creative_button_icon_color', [
-            'label' => esc_html__('Icon Color', 'essential-addons-elementor'),
-            'type' => Controls_Manager::COLOR,
-            'default' => '#ffffff',
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button i' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button .creative-button-inner svg' => 'fill: {{VALUE}};',
-            ],
-        ]);
-
-        $obj->add_control('eael_creative_button_text_color', [
-            'label' => esc_html__('Text Color', 'essential-addons-elementor'),
-            'type' => Controls_Manager::COLOR,
-            'default' => '#ffffff',
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button svg' => 'fill: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::before' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::after' => 'color: {{VALUE}};',
-            ],
-        ]);
-
-        $obj->add_group_control(Group_Control_Background::get_type(), [
-            'name' => 'eael_creative_button_gradient_background',
-            'types' => [
-                'gradient',
-                'classic',
-            ],
-            'selector' => '
-                    {{WRAPPER}} .eael-creative-button,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--ujarak:hover,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--wayra:hover,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::before,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::after,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--rayen:hover,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--pipaluk::after,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--wave:hover,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--nuka::before,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--nuka::after,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--antiman::after,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--quidel::after
-                ',
-            'condition' => [
-                'use_gradient_background' => 'yes',
-            ],
-        ]);
-
-        $obj->add_control('eael_creative_button_background_color', [
-            'label' => esc_html__('Background Color', 'essential-addons-elementor'),
-            'type' => Controls_Manager::COLOR,
-            'default' => '#333333',
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--ujarak:hover' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--wayra:hover' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::before' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::after' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--rayen:hover' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--pipaluk::after' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--wave:hover' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--aylen::before' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--nuka::before' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--nuka::after' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--antiman::after' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--quidel::after' => 'background-color: {{VALUE}};',
-            ],
-            'condition' => [
-                'use_gradient_background' => '',
-            ],
-        ]);
-
-        $obj->add_group_control(Group_Control_Border::get_type(), [
-            'name' => 'eael_creative_button_border',
-            'selector' => '{{WRAPPER}} .eael-creative-button',
-            'condition' => [
-                    'creative_button_effect!' => 'eael-creative-button--nuka'
-            ]
-        ]);
-
-        $obj->add_control('eael_creative_button_border_radius', [
-            'label' => esc_html__('Border Radius', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SLIDER,
-            'range' => [
-                'px' => [
-                    'max' => 100,
-                ],
-            ],
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button' => 'border-radius: {{SIZE}}px;',
-                '{{WRAPPER}} .eael-creative-button::before' => 'border-radius: {{SIZE}}px;',
-                '{{WRAPPER}} .eael-creative-button::after' => 'border-radius: {{SIZE}}px;',
-            ],
-        ]);
-
-        $obj->end_controls_tab();
-
-        $obj->start_controls_tab('eael_creative_button_hover', ['label' => esc_html__('Hover', 'essential-addons-elementor')]);
-
-	    $obj->add_control('eael_creative_button_hover_icon_color', [
-		    'label' => esc_html__('Icon Color', 'essential-addons-elementor'),
-		    'type' => Controls_Manager::COLOR,
-		    'default' => '#ffffff',
-		    'selectors' => [
-			    '{{WRAPPER}} .eael-creative-button:hover i' => 'color: {{VALUE}};',
-			    '{{WRAPPER}} .eael-creative-button:hover .creative-button-inner svg' => 'fill: {{VALUE}};',
-		    ],
-	    ]);
-
-        $obj->add_control('eael_creative_button_hover_text_color', [
-            'label' => esc_html__('Text Color', 'essential-addons-elementor'),
-            'type' => Controls_Manager::COLOR,
-            'default' => '#ffffff',
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button:hover' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button:hover svg' => 'fill: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--winona::after' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--saqui::after' => 'color: {{VALUE}};',
-            ],
-        ]);
-
-        $obj->add_group_control(Group_Control_Background::get_type(), [
-            'name' => 'eael_creative_button_hover_gradient_background',
-            'types' => [
-                'gradient',
-                'classic',
-            ],
-            'selector' => '
-                    {{WRAPPER}} .eael-creative-button:hover,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--ujarak::before,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--wayra:hover::before,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya:hover,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--rayen::before,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--wave::before,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--wave:hover::before,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--aylen::after,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--saqui:hover,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--nuka:hover::after,
-                    {{WRAPPER}} .eael-creative-button.eael-creative-button--quidel:hover::after
-                ',
-            'condition' => [
-                'use_gradient_background' => 'yes',
-            ],
-        ]);
-
-        $obj->add_control('eael_creative_button_hover_background_color', [
-            'label' => esc_html__('Background Color', 'essential-addons-elementor'),
-            'type' => Controls_Manager::COLOR,
-            'default' => '#f54',
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button:hover' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--ujarak::before' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--wayra:hover::before' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya:hover' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--rayen::before' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--wave::before' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--wave:hover::before' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--aylen::after' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--saqui:hover' => 'color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--nuka:hover::after' => 'background-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--quidel:hover::after' => 'background-color: {{VALUE}};',
-            ],
-        ]);
-
-        $obj->add_control('eael_creative_button_hover_border_color', [
-            'label' => esc_html__('Border Color', 'essential-addons-elementor'),
-            'type' => Controls_Manager::COLOR,
-            'default' => '',
-            'selectors' => [
-                '{{WRAPPER}} .eael-creative-button:hover' => 'border-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--wapasha::before' => 'border-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--antiman::before' => 'border-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--pipaluk::before' => 'border-color: {{VALUE}};',
-                '{{WRAPPER}} .eael-creative-button.eael-creative-button--quidel::before' => 'background-color: {{VALUE}};',
-            ],
-        ]);
-
-        $obj->end_controls_tab();
-
-        $obj->end_controls_tabs();
+     public function eael_creative_button_gradient_background_selector( $selector ) {
+        return '{{WRAPPER}} .eael-creative-button,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--ujarak:hover,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--wayra:hover,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::before,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--tamaya::after,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--rayen:hover,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--pipaluk::after,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--wave:hover,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--nuka::before,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--nuka::after,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--antiman::after,
+                {{WRAPPER}} .eael-creative-button.eael-creative-button--quidel::after';
     }
 
     public function pricing_table_subtitle_field($options)
@@ -976,6 +732,18 @@ trait Extender
         $inline_style = ($settings['eael_pricing_table_featured_styles'] === 'ribbon-4' && 'yes' === $settings['eael_pricing_table_featured'] ? true : false);
         $obj->add_render_attribute('eael_pricing_button_' . $widget_id, [ 'class' => [ 'eael-pricing-button' ] ]);
         
+        $obj->add_render_attribute('eael_pricing_wrapper', 'class', [ 'eael-pricing' , $settings['eael_pricing_table_style'] ] );
+
+        if( isset( $settings['eael_pricing_table_hover_box_shadow'] ) && 'yes' === $settings['eael_pricing_table_hover_box_shadow'] ){
+            $obj->add_render_attribute('eael_pricing_wrapper', 'class', 'eael-pricing-box-shadow' );
+        }
+
+        if( $settings['eael_pricing_table_featured_styles'] === 'ribbon-4' && 'yes' === $settings['eael_pricing_table_featured'] ){
+            $obj->add_render_attribute('eael_pricing_wrapper', 'style', 'overflow: hidden;' );
+        }
+
+        $obj->add_render_attribute('eael_pricing_button', [ 'class' => [ 'eael-pricing-button' ] ]);
+
         if( isset( $settings['eael_pricing_table_btn_link']['url'] ) && $button_url !==  $settings['eael_pricing_table_btn_link']['url'] ){
             $settings['eael_pricing_table_btn_link']['url'] = $button_url;
         }
@@ -984,8 +752,7 @@ trait Extender
         }
 
         if ('style-3' === $settings['eael_pricing_table_style']): ?>
-            <div class="eael-pricing style-3" <?php echo $inline_style ? ' style="overflow: hidden;"' : ''; ?>>
-                <div class="eael-pricing-item <?php echo esc_attr($featured_class); ?>">
+            <div class="eael-pricing-item <?php echo esc_attr($featured_class); ?>">
 					<?php if ('top' === $settings['eael_pricing_table_style_3_price_position']): ?>
                         <div class="eael-pricing-tag on-top">
                             <?php 
@@ -996,7 +763,7 @@ trait Extender
                         </div>
 					<?php endif;?>
                     <div class="header">
-                        <h2 class="title"><?php echo esc_html( $settings['eael_pricing_table_title'] ); ?></h2>
+                        <<?php echo esc_html($settings['eael_pricing_table_title_tag']); ?> class="title"><?php echo esc_html( $settings['eael_pricing_table_title'] ); ?></<?php echo esc_html($settings['eael_pricing_table_title_tag']); ?>>
                         <span class="subtitle"><?php echo esc_html( $settings['eael_pricing_table_sub_title'] ); ?></span>
                     </div>
                     <div class="body">
@@ -1014,7 +781,7 @@ trait Extender
 
                     <?php if( isset( $settings['eael_pricing_table_button_show'] ) && 'yes' === $settings['eael_pricing_table_button_show'] ): ?>
                     <div class="footer">
-                        <a <?php echo $obj->get_render_attribute_string('eael_pricing_button_'. esc_attr( $widget_id ) ); ?>>
+                        <a <?php $obj->print_render_attribute_string('eael_pricing_button_'. esc_attr( $widget_id ) ); ?>>
 							<?php if ('left' == $settings['eael_pricing_table_button_icon_alignment']): ?>
 								<?php
                                 if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
@@ -1035,104 +802,79 @@ trait Extender
                         </a>
                     </div>
                     <?php endif; ?>
-
                 </div>
-            </div>
-		<?php endif;
-        if ('style-4' === $settings['eael_pricing_table_style']): ?>
-            <div class="eael-pricing style-4"<?php echo $inline_style ? ' style="overflow: hidden;"' : ''; ?>>
-                <div class="eael-pricing-item <?php echo esc_attr($featured_class); ?>">
-                    <div class="eael-pricing-image">
-                        <div class="eael-pricing-tag">
-                            <?php 
-                                $html = '<span class="price-tag">' . $pricing . '</span>';
-                                $html .= '<span class="price-period">' . $settings['eael_pricing_table_period_separator'] . $settings['eael_pricing_table_price_period'] . '</span>';
-                                echo wp_kses( $html, Helper::eael_allowed_tags() );
-                            ?>
-                        </div>
+		<?php elseif ('style-4' === $settings['eael_pricing_table_style']): ?>
+            <div class="eael-pricing-item <?php echo esc_attr($featured_class); ?>">
+                <div class="eael-pricing-image">
+                    <div class="eael-pricing-tag">
+                        <?php 
+                            $html = '<span class="price-tag">' . $pricing . '</span>';
+                            $html .= '<span class="price-period">' . $settings['eael_pricing_table_period_separator'] . $settings['eael_pricing_table_price_period'] . '</span>';
+                            echo wp_kses( $html, Helper::eael_allowed_tags() );
+                        ?>
                     </div>
-                    <div class="header">
-                        <h2 class="title"><?php echo esc_html( $settings['eael_pricing_table_title'] ); ?></h2>
-                        <span class="subtitle"><?php echo esc_html( $settings['eael_pricing_table_sub_title'] ); ?></span>
-                    </div>
-                    <div class="body">
-						<?php $obj->render_feature_list($settings, $obj);?>
-                    </div>
+                </div>
+                <div class="header">
+                    <<?php echo esc_html($settings['eael_pricing_table_title_tag']); ?> class="title"><?php echo esc_html( $settings['eael_pricing_table_title'] ); ?></<?php echo esc_html($settings['eael_pricing_table_title_tag']); ?>>
+                    <span class="subtitle"><?php echo esc_html( $settings['eael_pricing_table_sub_title'] ); ?></span>
+                </div>
+                <div class="body">
+                    <?php $obj->render_feature_list($settings, $obj);?>
+                </div>
 
-                    <?php if( isset( $settings['eael_pricing_table_button_show'] ) && 'yes' === $settings['eael_pricing_table_button_show'] ): ?>
-                    <div class="footer">
-                        <a <?php echo $obj->get_render_attribute_string('eael_pricing_button_'.esc_attr( $widget_id )); ?> >
-							<?php if ('left' == $settings['eael_pricing_table_button_icon_alignment']): ?>
-								<?php
-                                if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
-                                    Icons_Manager::render_icon( $settings['eael_pricing_table_button_icon_new'], [ 'class' => 'fa-icon-left'] );
-                                    } else {?>
-                                    <i class="<?php echo esc_attr($settings['eael_pricing_table_button_icon']); ?> fa-icon-left"></i>
-								<?php }?>
-								<?php echo esc_html( $settings['eael_pricing_table_btn'] ); ?>
-							<?php elseif ('right' == $settings['eael_pricing_table_button_icon_alignment']): ?>
-								<?php echo esc_html( $settings['eael_pricing_table_btn'] ); ?>
-								<?php
-                                if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
-                                    Icons_Manager::render_icon( $settings['eael_pricing_table_button_icon_new'], [ 'class' => 'fa-icon-right'] );
+                <?php if( isset( $settings['eael_pricing_table_button_show'] ) && 'yes' === $settings['eael_pricing_table_button_show'] ): ?>
+                <div class="footer">
+                    <a <?php $obj->print_render_attribute_string('eael_pricing_button_'.esc_attr( $widget_id )); ?> >
+                        <?php if ('left' == $settings['eael_pricing_table_button_icon_alignment']): ?>
+                            <?php if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
+                                Icons_Manager::render_icon( $settings['eael_pricing_table_button_icon_new'], [ 'class' => 'fa-icon-left'] );
                                 } else {?>
-                                    <i class="<?php echo esc_attr($settings['eael_pricing_table_button_icon']); ?> fa-icon-right"></i>
-								<?php }?>
-							<?php endif;?>
-                        </a>
-                    </div>
-                    <?php endif; ?>
-
+                                <i class="<?php echo esc_attr($settings['eael_pricing_table_button_icon']); ?> fa-icon-left"></i>
+                            <?php }?>
+                            <?php echo esc_html( $settings['eael_pricing_table_btn'] ); ?>
+                        <?php elseif ('right' == $settings['eael_pricing_table_button_icon_alignment']): ?>
+                            <?php echo esc_html( $settings['eael_pricing_table_btn'] ); ?>
+                            <?php if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
+                                Icons_Manager::render_icon( $settings['eael_pricing_table_button_icon_new'], [ 'class' => 'fa-icon-right'] );
+                            } else { ?>
+                                <i class="<?php echo esc_attr($settings['eael_pricing_table_button_icon']); ?> fa-icon-right"></i>
+                            <?php }?>
+                        <?php endif;?>
+                    </a>
                 </div>
+                <?php endif; ?>
             </div>
-		<?php endif;
-        if ('style-5' === $settings['eael_pricing_table_style']): ?>
-            <div class="eael-pricing style-5" <?php echo $inline_style ? ' style="overflow: hidden;"' : ''; ?>>
-                <div class="eael-pricing-item <?php echo ($settings['eael_pricing_table_style_five_header_layout'] !== 'two' ? esc_attr($featured_class) : ''); ?>">
-                    <div class="header">
-						<?php if (!empty($settings['eael_pricing_table_style_2_icon_new']['value'])): ?>
-                            <div class="eael-pricing-icon<?php print($settings['eael_pricing_table_style_five_icon_and_title_style'] === 'yes' ? ' inline' : '');?>">
-                            <span class="icon"
-                                  style="background:<?php if ('yes' != $settings['eael_pricing_table_icon_bg_show']): echo 'none';endif;?>;">
-                                <?php
-                                if (empty($settings['eael_pricing_table_style_2_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_style_2_icon_new'])) {
-                                    Icons_Manager::render_icon( $settings['eael_pricing_table_style_2_icon_new'] );
-                                    } else {?>
-                                    <i class="<?php echo esc_attr($settings['eael_pricing_table_style_2_icon']); ?>"></i>
-                                <?php }?>
-                            </span>
-                            </div>
-						<?php
-                        endif; // icon
-                                if (!empty($settings['eael_pricing_table_title'])):
-                                ?>
-                                    <h2 class="title <?php print($settings['eael_pricing_table_style_five_icon_and_title_style'] === 'yes' ? ' inline' : '');?>"><?php echo esc_html( $settings['eael_pricing_table_title'] ); ?></h2>
-                                <?php
-                                endif; // title
-                                if (!empty($settings['eael_pricing_table_sub_title'])):
-                                ?>
-                                    <span class="subtitle"><?php echo esc_html( $settings['eael_pricing_table_sub_title'] ); ?></span>
-                                <?php
-                                endif;
-                            if ($settings['eael_pricing_table_style_five_header_layout'] == 'one'):
-                            ?>
-                            <div class="eael-pricing-image">
-                                <div class="eael-pricing-tag">
-                                    <?php 
-                                        $html = '<span class="price-tag">' . $pricing . '</span>';
-                                        $html .= '<span class="price-period">' . $settings['eael_pricing_table_period_separator'] . $settings['eael_pricing_table_price_period'] . '</span>';
-                                        echo wp_kses( $html, Helper::eael_allowed_tags() );
-                                    ?>
-                                </div>
-                            </div>
+		<?php elseif ('style-5' === $settings['eael_pricing_table_style']): ?>
+            <div class="eael-pricing-item <?php echo ($settings['eael_pricing_table_style_five_header_layout'] !== 'two' ? esc_attr($featured_class) : ''); ?>">
+                <div class="header">
+                    <?php if (!empty($settings['eael_pricing_table_style_2_icon_new']['value'])): ?>
+                        <div class="eael-pricing-icon<?php print($settings['eael_pricing_table_style_five_icon_and_title_style'] === 'yes' ? ' inline' : '');?>">
+                        <span class="icon" style="background:<?php if ('yes' != $settings['eael_pricing_table_icon_bg_show']): echo 'none';endif;?>;">
                             <?php
+                            if (empty($settings['eael_pricing_table_style_2_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_style_2_icon_new'])) {
+                                Icons_Manager::render_icon( $settings['eael_pricing_table_style_2_icon_new'] );
+                                } else {?>
+                                <i class="<?php echo esc_attr($settings['eael_pricing_table_style_2_icon']); ?>"></i>
+                            <?php }?>
+                        </span>
+                        </div>
+                    <?php
+                        endif; // icon
+                        
+                        if (!empty($settings['eael_pricing_table_title'])):
+                        ?>
+                            <<?php echo esc_html($settings['eael_pricing_table_title_tag']); ?> class="title <?php print($settings['eael_pricing_table_style_five_icon_and_title_style'] === 'yes' ? ' inline' : '');?>"><?php echo esc_html( $settings['eael_pricing_table_title'] ); ?></<?php echo esc_html($settings['eael_pricing_table_title_tag']); ?>>
+                        <?php
+                        endif; // title
+                        if (!empty($settings['eael_pricing_table_sub_title'])):
+                        ?>
+                            <span class="subtitle"><?php echo esc_html( $settings['eael_pricing_table_sub_title'] ); ?></span>
+                        <?php
                         endif;
-                                ?>
-                    </div>
-					<?php
-                    if ($settings['eael_pricing_table_style_five_header_layout'] == 'two'):
-                            ?>
-                        <div class="eael-pricing-image <?php echo esc_attr($featured_class); ?>" <?php echo $inline_style ? ' style="overflow: hidden;"' : ''; ?>>
+
+                        if ($settings['eael_pricing_table_style_five_header_layout'] == 'one'):
+                        ?>
+                        <div class="eael-pricing-image">
                             <div class="eael-pricing-tag">
                                 <?php 
                                     $html = '<span class="price-tag">' . $pricing . '</span>';
@@ -1141,37 +883,51 @@ trait Extender
                                 ?>
                             </div>
                         </div>
-					<?php
-                    endif;
-                            ?>
-                    <div class="body">
-						<?php $obj->render_feature_list($settings, $obj);?>
-                    </div>
-
-                    <?php if( isset( $settings['eael_pricing_table_button_show'] ) && 'yes' === $settings['eael_pricing_table_button_show'] ): ?>
-                    <div class="footer">
-                        <a <?php echo $obj->get_render_attribute_string('eael_pricing_button_'. esc_attr( $widget_id ) ); ?>>
-							<?php if ('left' == $settings['eael_pricing_table_button_icon_alignment']): ?>
-								<?php
-                                if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
-                                    Icons_Manager::render_icon( $settings['eael_pricing_table_button_icon_new'], [ 'class' => 'fa-icon-left' ] );
-                                    } else {?>
-                                    <i class="<?php echo esc_attr($settings['eael_pricing_table_button_icon']); ?> fa-icon-left"></i>
-								<?php }?>
-								<?php echo esc_html( $settings['eael_pricing_table_btn'] ); ?>
-							<?php elseif ('right' == $settings['eael_pricing_table_button_icon_alignment']): ?>
-								<?php echo esc_html( $settings['eael_pricing_table_btn'] ); ?>
-								<?php if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
-                                    Icons_Manager::render_icon( $settings['eael_pricing_table_button_icon_new'], [ 'class' => 'fa-icon-right' ] );
-                                    } else {?>
-                                    <i class="<?php echo esc_attr($settings['eael_pricing_table_button_icon']); ?> fa-icon-right"></i>
-								<?php }?>
-							<?php endif;?>
-                        </a>
-                    </div>
-                    <?php endif; ?>
-
+                        <?php
+                        endif;
+                    ?>
                 </div>
+                <?php
+                if ($settings['eael_pricing_table_style_five_header_layout'] == 'two'): ?>
+                    <div class="eael-pricing-image <?php echo esc_attr($featured_class); ?>" <?php echo $inline_style ? ' style="overflow: hidden;"' : ''; ?>>
+                        <div class="eael-pricing-tag">
+                            <?php 
+                                $html = '<span class="price-tag">' . $pricing . '</span>';
+                                $html .= '<span class="price-period">' . $settings['eael_pricing_table_period_separator'] . $settings['eael_pricing_table_price_period'] . '</span>';
+                                echo wp_kses( $html, Helper::eael_allowed_tags() );
+                            ?>
+                        </div>
+                    </div>
+                <?php
+                endif;
+                ?>
+                <div class="body">
+                    <?php $obj->render_feature_list($settings, $obj);?>
+                </div>
+
+                <?php if( isset( $settings['eael_pricing_table_button_show'] ) && 'yes' === $settings['eael_pricing_table_button_show'] ): ?>
+                <div class="footer">
+                    <a <?php echo $obj->get_render_attribute_string('eael_pricing_button_'. esc_attr( $widget_id ) ); ?>>
+                        <?php if ('left' == $settings['eael_pricing_table_button_icon_alignment']): ?>
+                            <?php
+                            if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
+                                Icons_Manager::render_icon( $settings['eael_pricing_table_button_icon_new'], [ 'class' => 'fa-icon-left' ] );
+                                } else {?>
+                                <i class="<?php echo esc_attr($settings['eael_pricing_table_button_icon']); ?> fa-icon-left"></i>
+                            <?php }?>
+                            <?php echo esc_html( $settings['eael_pricing_table_btn'] ); ?>
+                        <?php elseif ('right' == $settings['eael_pricing_table_button_icon_alignment']): ?>
+                            <?php echo esc_html( $settings['eael_pricing_table_btn'] ); ?>
+                            <?php if (empty($settings['eael_pricing_table_button_icon']) || isset($settings['__fa4_migrated']['eael_pricing_table_button_icon_new'])) {
+                                Icons_Manager::render_icon( $settings['eael_pricing_table_button_icon_new'], [ 'class' => 'fa-icon-right' ] );
+                                } else {?>
+                                <i class="<?php echo esc_attr($settings['eael_pricing_table_button_icon']); ?> fa-icon-right"></i>
+                            <?php }?>
+                        <?php endif;?>
+                    </a>
+                </div>
+                <?php endif; ?>
+
             </div>
 		<?php endif;
     }
@@ -1332,7 +1088,7 @@ trait Extender
                         <a <?php $obj->print_render_attribute_string( $attr_key ) ?>>
                             <?php
                             if ($icon_is_new || $icon_migrated) {
-                                \Elementor\Icons_Manager::render_icon( $item['social_new'], [ 'aria-hidden' => 'true' ] );
+                                Icons_Manager::render_icon( $item['social_new'], [ 'aria-hidden' => 'true' ] );
                             } else {?>
                                 <i class="<?php echo esc_attr($item['social']); ?>"></i>
                             <?php }?>
@@ -1358,8 +1114,8 @@ trait Extender
                         }
                         ?>
                         <li class="eael-team-member-social-link">
-                            <a <?php echo $obj->get_render_attribute_string( esc_attr( $attr_key ) ) ?>>
-                                <?php \Elementor\Icons_Manager::render_icon( $item['social_new'], [ 'aria-hidden' => 'true' ] ); ?>
+                            <a <?php $obj->print_render_attribute_string( esc_attr( $attr_key ) ) ?>>
+                                <?php Icons_Manager::render_icon( $item['social_new'], [ 'aria-hidden' => 'true' ] ); ?>
                             </a>
                         </li>
 					<?php endif;?>
@@ -1371,225 +1127,330 @@ trait Extender
     // Advanced Data Table
     public function advanced_data_table_source_control($wb)
     {
-        $wb->add_control( 
-            'eael_adv_table_has_db_access', 
+        // Database access control
+        $wb->add_control(
+            'eael_adv_table_has_db_access',
             [
                 'type' => Controls_Manager::HIDDEN,
-                'default' => ( Plugin::$instance->editor->is_edit_mode() && current_user_can('install_plugins') ) || ! Plugin::$instance->editor->is_edit_mode() ? 'yes' : 'no'
+                'default' => (Plugin::$instance->editor->is_edit_mode() && current_user_can('install_plugins')) || !Plugin::$instance->editor->is_edit_mode() ? 'yes' : 'no'
             ]
         );
-        $wb->add_control('ea_adv_data_table_source_database_query_type', [
-            'label' => esc_html__('Select Query', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SELECT,
-            'options' => [
-                'table' => 'Table',
-                'query' => 'MySQL Query',
-            ],
-            'default' => 'table',
-            'condition' => [
-                'eael_adv_table_has_db_access' => 'yes',
-                'ea_adv_data_table_source' => 'database',
-            ],
-        ]);
 
-        $wb->add_control('ea_adv_data_table_source_database_table', [
-            'label' => esc_html__('Select Table', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SELECT2,
-            'options' => Helper::list_db_tables(),
-            'condition' => [
-                'eael_adv_table_has_db_access' => 'yes',
-                'ea_adv_data_table_source' => 'database',
-                'ea_adv_data_table_source_database_query_type' => 'table',
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_database_query', [
-            'label' => esc_html__('MySQL Query', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXTAREA,
-            'placeholder' => 'e.g. SELECT * FROM `table`',
-            'condition' => [
-                'eael_adv_table_has_db_access' => 'yes',
-                'ea_adv_data_table_source' => 'database',
-                'ea_adv_data_table_source_database_query_type' => 'query',
-            ],
-        ]);
-
-        // remote
-        $wb->add_control('ea_adv_data_table_source_remote_host', [
-            'label' => __('Host', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXT,
-            'dynamic' => [
-                'active' => true,
-            ],
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => false,
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_username', [
-            'label' => __('Username', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXT,
-            'dynamic' => [
-                'active' => true,
-            ],
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => false,
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_password', [
-            'label' => __('Password', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXT,
-            'dynamic' => [
-                'active' => true,
-            ],
-            'input_type' => 'password',
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => false,
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_database', [
-            'label' => __('Database', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXT,
-            'dynamic' => [
-                'active' => true,
-            ],
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => false,
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_connect', [
-            'label' => __('Connect DB', 'essential-addons-elementor'),
-            'type' => Controls_Manager::BUTTON,
-            'text' => __('Connect', 'essential-addons-elementor'),
-            'event' => 'ea:advTable:connect',
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => false,
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_disconnect', [
-            'label' => __('Disconnect DB', 'essential-addons-elementor'),
-            'type' => Controls_Manager::BUTTON,
-            'text' => __('Disconnect', 'essential-addons-elementor'),
-            'event' => 'ea:advTable:disconnect',
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => true,
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_connected', [
-            'type' => Controls_Manager::HIDDEN,
-            'default' => false,
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_tables', [
-            'type' => Controls_Manager::HIDDEN,
-            'default' => [],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_dynamic_th_width', [
-            'type' => Controls_Manager::HIDDEN,
-            'default' => [],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_query_type', [
-            'label' => esc_html__('Select Query', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SELECT,
-            'options' => [
-                'table' => 'Table',
-                'query' => 'MySQL Query',
-            ],
-            'default' => 'table',
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => true,
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_table', [
-            'label' => esc_html__('Select Table', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SELECT,
-            'options' => [],
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => true,
-                'ea_adv_data_table_source_remote_query_type' => 'table',
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_remote_query', [
-            'label' => esc_html__('MySQL Query', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXTAREA,
-            'placeholder' => 'e.g. SELECT * FROM `table`',
-            'condition' => [
-                'ea_adv_data_table_source' => 'remote',
-                'ea_adv_data_table_source_remote_connected' => true,
-                'ea_adv_data_table_source_remote_query_type' => 'query',
-            ],
-        ]);
-
-        // google sheet
-        $wb->add_control('ea_adv_data_table_source_google_api_key', [
-            'label' => __('API Key', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXT,
-            'dynamic' => [
-                'active' => true,
-            ],
-            'condition' => [
-                'ea_adv_data_table_source' => 'google',
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_google_sheet_id', [
-            'label' => __('Sheet ID', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXT,
-            'dynamic' => [
-                'active' => true,
-            ],
-            'condition' => [
-                'ea_adv_data_table_source' => 'google',
-            ],
-        ]);
-
-        $wb->add_control('ea_adv_data_table_source_google_table_range', [
-            'label' => __('Table Range', 'essential-addons-elementor'),
-            'type' => Controls_Manager::TEXT,
-            'dynamic' => [
-                'active' => true,
-            ],
-            'condition' => [
-                'ea_adv_data_table_source' => 'google',
-            ],
-        ]);
-
-        // tablepress
-        if (apply_filters('eael/is_plugin_active', 'tablepress/tablepress.php')) {
-            $wb->add_control('ea_adv_data_table_source_tablepress_table_id', [
-                'label' => esc_html__('Table ID', 'essential-addons-elementor'),
+        // Database query type selection
+        $wb->add_control(
+            'ea_adv_data_table_source_database_query_type',
+            [
+                'label' => esc_html__('Select Query', 'essential-addons-elementor'),
                 'type' => Controls_Manager::SELECT,
-                'options' => Helper::list_tablepress_tables(),
-                'condition' => [
-                    'ea_adv_data_table_source' => 'tablepress',
+                'options' => [
+                    'table' => 'Table',
+                    'query' => 'MySQL Query',
                 ],
-            ]);
+                'default' => 'table',
+                'condition' => [
+                    'eael_adv_table_has_db_access' => 'yes',
+                    'ea_adv_data_table_source' => 'database',
+                ],
+            ]
+        );
+
+        // Database table selection
+        $wb->add_control(
+            'ea_adv_data_table_source_database_table',
+            [
+                'label' => esc_html__('Select Table', 'essential-addons-elementor'),
+                'type' => Controls_Manager::SELECT2,
+                'options' => Helper::list_db_tables(),
+                'condition' => [
+                    'eael_adv_table_has_db_access' => 'yes',
+                    'ea_adv_data_table_source' => 'database',
+                    'ea_adv_data_table_source_database_query_type' => 'table',
+                ],
+            ]
+        );
+
+        // Database custom query
+        $wb->add_control(
+            'ea_adv_data_table_source_database_query',
+            [
+                'label' => esc_html__('MySQL Query', 'essential-addons-elementor'),
+                'type' => Controls_Manager::TEXTAREA,
+                'placeholder' => 'e.g. SELECT * FROM `table`',
+                'condition' => [
+                    'eael_adv_table_has_db_access' => 'yes',
+                    'ea_adv_data_table_source' => 'database',
+                    'ea_adv_data_table_source_database_query_type' => 'query',
+                ],
+            ]
+        );
+
+        $wb->add_control(
+            'ea_adv_data_table_source_database_query_info',
+            [
+                'type'      => Controls_Manager::RAW_HTML,
+                'raw'       => __( "The query will accept <strong>[CURRENT_USER_ID]</strong> to dynamically retrieve the current user ID and <strong>[CURRENT_POST_ID]</strong> to get the current post ID.", 'essential-addons-elementor' ),
+                'condition' => [
+                    'ea_adv_data_table_source' => 'database',
+                    'ea_adv_data_table_source_database_query_type' => 'query',
+                ],
+                'content_classes' => 'elementor-panel-alert elementor-panel-alert-info',
+            ]
+        );
+
+        // Remote database host
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_host',
+            [
+                'label' => __('Host', 'essential-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'dynamic' => [
+                    'active' => true,
+                ],
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => false,
+                ],
+            ]
+        );
+
+        // Remote database username
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_username',
+            [
+                'label' => __('Username', 'essential-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'dynamic' => [
+                    'active' => true,
+                ],
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => false,
+                ],
+            ]
+        );
+
+        // Remote database password
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_password',
+            [
+                'label' => __('Password', 'essential-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'dynamic' => [
+                    'active' => true,
+                ],
+                'input_type' => 'password',
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => false,
+                ],
+            ]
+        );
+
+        // Remote database name
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_database',
+            [
+                'label' => __('Database', 'essential-addons-elementor'),
+                'type' => Controls_Manager::TEXT,
+                'dynamic' => [
+                    'active' => true,
+                ],
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => false,
+                ],
+            ]
+        );
+
+        // Remote database connect button
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_connect',
+            [
+                'label' => __('Connect DB', 'essential-addons-elementor'),
+                'type' => Controls_Manager::BUTTON,
+                'text' => __('Connect', 'essential-addons-elementor'),
+                'event' => 'ea:advTable:connect',
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => false,
+                ],
+            ]
+        );
+
+        // Remote database disconnect button
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_disconnect',
+            [
+                'label' => __('Disconnect DB', 'essential-addons-elementor'),
+                'type' => Controls_Manager::BUTTON,
+                'text' => __('Disconnect', 'essential-addons-elementor'),
+                'event' => 'ea:advTable:disconnect',
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => true,
+                ],
+            ]
+        );
+
+        // Remote connection status
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_connected',
+            [
+                'type' => Controls_Manager::HIDDEN,
+                'default' => false,
+            ]
+        );
+
+        // Remote tables list
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_tables',
+            [
+                'type' => Controls_Manager::HIDDEN,
+                'default' => [],
+            ]
+        );
+
+        // Dynamic table header width
+        $wb->add_control(
+            'ea_adv_data_table_dynamic_th_width',
+            [
+                'type' => Controls_Manager::HIDDEN,
+                'default' => [],
+            ]
+        );
+
+        // Remote query type selection
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_query_type',
+            [
+                'label' => esc_html__('Select Query', 'essential-addons-elementor'),
+                'type' => Controls_Manager::SELECT,
+                'options' => [
+                    'table' => 'Table',
+                    'query' => 'MySQL Query',
+                ],
+                'default' => 'table',
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => true,
+                ],
+            ]
+        );
+
+        // Remote table selection
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_table',
+            [
+                'label' => esc_html__('Select Table', 'essential-addons-elementor'),
+                'type' => Controls_Manager::SELECT,
+                'options' => [],
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => true,
+                    'ea_adv_data_table_source_remote_query_type' => 'table',
+                ],
+            ]
+        );
+
+        // Remote custom query
+        $wb->add_control(
+            'ea_adv_data_table_source_remote_query',
+            [
+                'label' => esc_html__('MySQL Query', 'essential-addons-elementor'),
+                'type' => Controls_Manager::TEXTAREA,
+                'placeholder' => 'e.g. SELECT * FROM `table`',
+                'condition' => [
+                    'ea_adv_data_table_source' => 'remote',
+                    'ea_adv_data_table_source_remote_connected' => true,
+                    'ea_adv_data_table_source_remote_query_type' => 'query',
+                ],
+            ]
+        );
+
+        // Google Sheets API key
+        $wb->add_control(
+            'ea_adv_data_table_source_google_api_key',
+            [
+                'label'     => __('API Key', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::TEXT,
+                'ai'        => [ 'active' => true ],
+                'dynamic'   => [ 'active' => true ],
+                'condition' => [
+                    'ea_adv_data_table_source' => 'google',
+                ],
+            ]
+        );
+
+        // Google Sheets sheet ID
+        $wb->add_control(
+            'ea_adv_data_table_source_google_sheet_id',
+            [
+                'label'     => __('Sheet ID', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::TEXT,
+                'ai'        => [ 'active' => true ],
+                'dynamic'   => [ 'active' => true ],
+                'condition' => [
+                    'ea_adv_data_table_source' => 'google',
+                ],
+            ]
+        );
+
+        // Google Sheets table range
+        $wb->add_control(
+            'ea_adv_data_table_source_google_table_range',
+            [
+                'label'     => __('Table Range', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::TEXT,
+                'ai'        => [ 'active' => true ],
+                'dynamic'   => [ 'active' => true ],
+                'condition' => [
+                    'ea_adv_data_table_source' => 'google',
+                ],
+            ]
+        );
+
+        // Google Sheets hide empty rows
+        $wb->add_control(
+            'ea_adv_data_table_source_google_hide_empty',
+            [
+                'label'     => __('Empty Rows', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::SWITCHER,
+                'label_on'  => __('Show', 'essential-addons-elementor'),
+                'label_off' => __('Hide', 'essential-addons-elementor'),
+                'ai'        => [ 'active' => false ],
+                'return_value' => 'yes',
+                'default' => 'yes',
+                'condition' => [
+                    'ea_adv_data_table_source' => 'google',
+                ],
+            ]
+        );
+
+        // TablePress integration
+        if (apply_filters('eael/is_plugin_active', 'tablepress/tablepress.php')) {
+            $wb->add_control(
+                'ea_adv_data_table_source_tablepress_table_id',
+                [
+                    'label' => esc_html__('Table ID', 'essential-addons-elementor'),
+                    'type' => Controls_Manager::SELECT,
+                    'options' => Helper::list_tablepress_tables(),
+                    'condition' => [
+                        'ea_adv_data_table_source' => 'tablepress',
+                    ],
+                ]
+            );
         } else {
-            $wb->add_control('ea_adv_data_table_tablepress_required', [
-                'type' => Controls_Manager::RAW_HTML,
-                'raw' => __('<strong>TablePress</strong> is not installed/activated on your site. Please install and activate <a href="plugin-install.php?s=TablePress&tab=search&type=term" target="_blank">TablePress</a> first.', 'essential-addons-elementor'),
-                'content_classes' => 'eael-warning',
-                'condition' => [
-                    'ea_adv_data_table_source' => 'tablepress',
-                ],
-            ]);
+            $wb->add_control(
+                'ea_adv_data_table_tablepress_required',
+                [
+                    'type' => Controls_Manager::RAW_HTML,
+                    'raw' => __('<strong>TablePress</strong> is not installed/activated on your site. Please install and activate <a href="plugin-install.php?s=TablePress&tab=search&type=term" target="_blank">TablePress</a> first.', 'essential-addons-elementor'),
+                    'content_classes' => 'eael-warning',
+                    'condition' => [
+                        'ea_adv_data_table_source' => 'tablepress',
+                    ],
+                ]
+            );
         }
     }
 
@@ -1725,17 +1586,23 @@ trait Extender
         // collect data
         if ($settings['ea_adv_data_table_source_database_query_type'] == 'table') {
             $table = $settings["ea_adv_data_table_source_database_table"];
+            
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery
             $results = $wpdb->get_results("SELECT * FROM $table", ARRAY_A);
         } else {
-            if (empty($settings['ea_adv_data_table_source_database_query'])) {
+            if ( empty( $settings['ea_adv_data_table_source_database_query'] ) ) {
                 return;
             }
 
-            if( !$this->eael_valid_select_query( $settings['ea_adv_data_table_source_database_query'] ) ){
+            $current_user_id = get_current_user_id();
+            $current_post_id = get_the_ID();
+            $query = str_replace([ '[CURRENT_USER_ID]', '[CURRENT_POST_ID]' ], [ $current_user_id, $current_post_id ], $settings['ea_adv_data_table_source_database_query']);
+            if( ! $this->eael_valid_select_query( $query ) ){
                 return $results;
             }
 
-            $results = $wpdb->get_results($settings['ea_adv_data_table_source_database_query'], ARRAY_A);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery
+            $results = $wpdb->get_results($query, ARRAY_A);
         }
 
         if (is_wp_error($results)) {
@@ -1751,7 +1618,17 @@ trait Extender
             $html .= '</tr></thead>';
 
             $html .= '<tbody>';
+
+            $row_count = 0;
+            $is_edit_mode = Plugin::$instance->editor->is_edit_mode();
             foreach ($results as $tr) {
+                if( $is_edit_mode && 'yes' === $settings['ea_adv_data_table_pagination'] ){
+                    $row_count++;
+                    $pagination_count = $settings['ea_adv_data_table_items_per_page'] > 0 ? $settings['ea_adv_data_table_items_per_page'] : 10;
+                    if( $row_count > $pagination_count ){
+                        break;
+                    }
+                }
                 $html .= '<tr>';
                 foreach ($tr as $td) {
                     $html .= '<td>' . $td . '</td>';
@@ -1840,7 +1717,16 @@ trait Extender
 			$html .= '</tr></thead>';
 
 			$html .= '<tbody>';
-			foreach ( $results as $tr ) {
+			$row_count = 0;
+            $is_edit_mode = Plugin::$instance->editor->is_edit_mode();
+            foreach ( $results as $tr ) {
+                if( $is_edit_mode && 'yes' === $settings['ea_adv_data_table_pagination'] ){
+                    $row_count++;
+                    $pagination_count = $settings['ea_adv_data_table_items_per_page'] > 0 ? $settings['ea_adv_data_table_items_per_page'] : 10;
+                    if( $row_count > $pagination_count ){
+                        break;
+                    }
+                }
 				$html .= '<tr>';
 				foreach ( $tr as $td ) {
 					$html .= '<td>' . $td . '</td>';
@@ -1862,11 +1748,12 @@ trait Extender
             return;
         }
 
+        $cache_limit = ! empty( $settings['ea_adv_data_table_data_cache_limit'] ) ? intval( $settings['ea_adv_data_table_data_cache_limit'] ) : 1;
         $arg = [
           'google_sheet_api_key' => $settings['ea_adv_data_table_source_google_api_key'],
           'google_sheet_id' => $settings['ea_adv_data_table_source_google_sheet_id'],
           'table_range' => $settings['ea_adv_data_table_source_google_table_range'],
-          'cache_time' => $settings['ea_adv_data_table_data_cache_limit'],
+          'cache_time' => $cache_limit,
         ];
 
         $thead = '';
@@ -1930,7 +1817,7 @@ trait Extender
 					    $results['mergeData'] = $connection['sheets'][0]['merges'];
 				    }
 
-				    set_transient( $transient_key, $results, $settings['ea_adv_data_table_data_cache_limit'] * MINUTE_IN_SECONDS );
+                    set_transient( $transient_key, $results, $cache_limit * MINUTE_IN_SECONDS );
 			    }
 		    }
 	    }
@@ -1970,22 +1857,33 @@ trait Extender
 				    }
 			    }
 		    }
+            
+            $print_empty_row = 'yes' === $settings['ea_adv_data_table_source_google_hide_empty'];
 
+            $row_count = 0;
+            $is_edit_mode = Plugin::$instance->editor->is_edit_mode();
 		    foreach ( $results['rowData'] as $tr_key => $tr ) {
-
+                if( $is_edit_mode && 'yes' === $settings['ea_adv_data_table_pagination'] ){
+                    $row_count++;
+                    $pagination_count = $settings['ea_adv_data_table_items_per_page'] > 0 ? $settings['ea_adv_data_table_items_per_page'] : 10;
+                    if( $row_count > $pagination_count ){
+                        break;
+                    }
+                }
 			    if ( isset( $tr['values'] ) ) {
 				    $tr = $tr['values'];
 			    } else {
 				    if ( $tr_key == 0 ) {
-					    $thead .= '<tr>' . str_repeat( '<th>&nbsp;</th>', $results['columnCount'] ) . '</tr>';
+					    $thead .= !$print_empty_row ? '' : '<tr>' . str_repeat( '<th>&nbsp;</th>', $results['columnCount'] ) . '</tr>';
 				    } else {
-					    $tbody .= '<tr>' . str_repeat( '<td>&nbsp;</td>', $results['columnCount'] ) . '</tr>';
+					    $tbody .= !$print_empty_row ? '' : '<tr>' . str_repeat( '<td>&nbsp;</td>', $results['columnCount'] ) . '</tr>';
 				    }
 				    continue;
 			    }
 
                 if ($tr_key == 0) {
-                    $thead .= '<tr>';
+                    $thead_content = '';
+                    $is_empty_row = '';
                     foreach ($tr as $key => $th) {
 	                    $cell = "{$tr_key}-{$key}";
 	                    if ( ! empty( $merge_data_cell[ $cell ] ) && $merge_data_cell[ $cell ] === true ) {
@@ -1998,18 +1896,18 @@ trait Extender
 	                    $row_span       = empty( $merge_data_cell[ $cell ]['rowSpan'] ) ? '' : $merge_data_cell[ $cell ]['rowSpan'];
 	                    $col_span       = empty( $merge_data_cell[ $cell ]['colSpan'] ) ? '' : $merge_data_cell[ $cell ]['colSpan'];
 	                    $merge_attr     = " {$row_span} {$col_span}";
-
-	                    $thead .= '<th' . $style . $merge_attr . '>' . $th . '</th>';
+                        $thead_content .= '<th' . $style . $merge_attr . '>' . $th . '</th>';
+                        $is_empty_row  .= $th;
 
 	                    empty_th_cell:
 	                    if ( count( $tr ) < $results['columnCount'] && count( $tr ) === $key + 1 ) {
-		                    $thead .= str_repeat( '<th>&nbsp;</th>', $results['columnCount'] - count( $tr ) );
+		                    $thead_content .= str_repeat( '<th>&nbsp;</th>', $results['columnCount'] - count( $tr ) );
 	                    }
                     }
-                    $thead .= '</tr>';
+                    $thead .= ! ( empty( $is_empty_row ) && !$print_empty_row ) ? '<tr>' . $thead_content . '</tr>' : '';
                 } else {
-                    $tbody .= '<tr>';
-
+                    $row_content = '';
+                    $is_empty_row = '';
                     foreach ($tr as $key => $td) {
 	                    $cell = "{$tr_key}-{$key}";
 	                    if ( ! empty( $merge_data_cell[ $cell ] ) && $merge_data_cell[ $cell ] === true ) {
@@ -2022,20 +1920,20 @@ trait Extender
 	                    $formattedValue = empty( $td['formattedValue'] ) ? '' : $td['formattedValue'];
 	                    $formattedValue = isset( $td['formattedValue'] ) && '0' === $td['formattedValue'] ? esc_html( $td['formattedValue'] ) : $formattedValue; // Fix for 0 value
 	                    $td             = isset( $td['hyperlink'] ) ? '<a href="' . $td['hyperlink'] . '" target="_blank">' . $formattedValue . '</a>' : $formattedValue;
-
-	                    $tbody .= '<td' . $merge_attr . '>' . $td . '</td>';
+	                    $row_content   .= '<td' . $merge_attr . '>' . $td . '</td>';
+                        $is_empty_row  .= $td;
 
 	                    empty_td_cell:
 	                    if ( count( $tr ) < $results['columnCount'] && count( $tr ) === $key + 1 ) {
-		                    $tbody .= str_repeat( '<td>&nbsp;</td>', $results['columnCount'] - count( $tr ) );
+		                    $row_content .= str_repeat( '<td>&nbsp;</td>', $results['columnCount'] - count( $tr ) );
 	                    }
                     }
 
-                    $tbody .= '</tr>';
+                    $tbody .= ! ( empty( $is_empty_row ) && !$print_empty_row ) ? '<tr>' . $row_content . '</tr>' : '';
                 }
-
 			    if ( count( $results['rowData'] ) < $results['rowCount'] && count( $results['rowData'] ) === $tr_key + 1 ) {
-				    $tbody .= str_repeat( '<tr>' . str_repeat( '<td>&nbsp;</td>', $results['columnCount'] ) . '</tr>', $results['rowCount'] - count( $results['rowData'] ) );
+                    $emptry_cells = str_repeat( '<td>&nbsp;</td>', $results['columnCount'] );
+				    $tbody .= !$print_empty_row ? '' : str_repeat( '<tr>' . $emptry_cells . '</tr>', $results['rowCount'] - count( $results['rowData'] ) );
 			    }
             }
 
@@ -2249,8 +2147,10 @@ trait Extender
     public function add_woo_checkout_pro_layout($checkout, $settings)
     {
         if ($settings['ea_woo_checkout_layout'] == 'split') {
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo self::woo_checkout_render_split_template_($checkout, $settings);
         } elseif ($settings['ea_woo_checkout_layout'] == 'multi-steps') {
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             echo self::woo_checkout_render_multi_steps_template_($checkout, $settings);
         }
     }
@@ -2886,13 +2786,73 @@ trait Extender
      *
      * @param Login_Register $lr
      */
-    public function lr_init_content_ajax_controls($lr)
+    public function lr_init_content_after_general_content( $element )
     {
-        $lr->add_control('enable_ajax', [
-            'label' => __('Submit Form via AJAX', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SWITCHER,
+        $element->add_control( 'enable_ajax', [
+            'label'   => __('Submit Form via AJAX', 'essential-addons-elementor'),
+            'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ]);
+
+        $element->add_control( 'enable_webhook', [
+            'label'        => __('Enable Webhook', 'essential-addons-elementor'),
+            'type'         => Controls_Manager::SWITCHER,
+            'default'      => 'no',
+            'return_value' => 'yes',
+            'separator'    => 'before'
+        ]);
+
+        $widget_id = $element->get_id();
+        $hash = hash('sha256', $widget_id );
+
+        $element->add_control(
+			'eael_webhook_secret_key',
+			[
+				'label'         => esc_html__( 'Secret Key', 'essential-addons-elementor' ),
+				'label_block'   => true,
+				'type'          => Controls_Manager::TEXT,
+				'placeholder'   => $hash,
+                'dynamic'       => [ 'active' => false ],
+                'ai'            => [ 'active' => true ],
+                'condition'     => [
+                    'enable_webhook' => 'yes'
+                ]
+			]
+		);
+
+        $element->add_control(
+			'eael_webhook_url',
+			[
+				'label'         => esc_html__( 'Request URL', 'essential-addons-elementor' ),
+				'label_block'   => true,
+				'type'          => Controls_Manager::TEXT,
+				'default'       => 'https://your-webhook.com',
+				'placeholder'   => 'https://your-webhook.com',
+				'description'   => esc_html__( 'URL without https:// or http:// protocols are not allowed.', 'essential-addons-elementor' ),
+                'dynamic'       => [ 'active' => false ],
+                'ai'            => [ 'active' => true ],
+                'condition'     => [
+                    'enable_webhook' => 'yes'
+                ]
+			]
+		);
+
+        $element->add_control(
+			'eael_webhook_trigger_on',
+			[
+				'label'   => esc_html__( 'Trigger on', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'both',
+				'options' => [
+					'both'         => esc_html__( 'Both', 'essential-addons-elementor' ),
+					'login'        => esc_html__( 'Login', 'essential-addons-elementor' ),
+					'registration' => esc_html__( 'Registration', 'essential-addons-elementor' ),
+				],
+                'condition'     => [
+                    'enable_webhook' => 'yes'
+                ]
+			]
+		);
 
     }
 
@@ -3092,15 +3052,67 @@ trait Extender
             ],
         ]);
 
-        $lr->add_control('enable_social_login_on_register_form', [
+        $lr->add_control(
+            'enable_social_login_on_register_form', 
+            [
             'label' => __('Show on Register Form', 'essential-addons-elementor'),
             'type' => Controls_Manager::SWITCHER,
             'render_type' => 'template',
         ]);
 
+        $lr->add_control(
+			'social_login_on_register_form_postion_heading',
+			[
+				'label'     => esc_html__( 'Buttons Position', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+        $lr->add_control(
+			'position_for_login_form',
+			[
+				'label'   => esc_html__( 'Login Form', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => [
+					'top'   => [
+						'title' => esc_html__( 'Top', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-v-align-top',
+					],
+					'bottom' => [
+						'title' => esc_html__( 'Bottom', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-v-align-bottom',
+					],
+				],
+				'default' => 'bottom',
+				'toggle' => false,
+			]
+		);
+
+        $lr->add_control(
+			'position_for_register_form',
+			[
+				'label'   => esc_html__( 'Registraion Form', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => [
+					'top'   => [
+						'title' => esc_html__( 'Top', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-v-align-top',
+					],
+					'bottom' => [
+						'title' => esc_html__( 'Bottom', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-v-align-bottom',
+					],
+				],
+				'default' => 'bottom',
+				'toggle' => false,
+			]
+		);
+
         $lr->add_control('show_separator', [
-            'label' => __('Show Separator', 'essential-addons-elementor'),
-            'type' => Controls_Manager::SWITCHER,
+            'label'     => __('Show Separator', 'essential-addons-elementor'),
+            'type'      => Controls_Manager::SWITCHER,
+            'separator' => 'before',
             'conditions' => [
                 'relation' => 'or',
                 'terms' => [
@@ -3171,33 +3183,47 @@ trait Extender
         $show_sep = $lr->get_settings_for_display('show_separator');
         $sep_type = $lr->get_settings_for_display('separator_type');
         $sep_text = $lr->get_settings_for_display('separator_text');
+        $buttons_position = $lr->get_settings_for_display('position_for_' . $form_type . '_form');
+        $buttons_position = $buttons_position ? $buttons_position : 'bottom';
 
-        if ($should_print_google || $should_print_fb) {?>
-            <div class="lr-social-login-container"
-                 data-widget-id="<?php echo esc_attr($lr->get_id()); ?>">
-				<?php
-if ('yes' === $show_sep) {?>
+        if ( $should_print_google || $should_print_fb ): ?>
+            <div class="lr-social-login-container <?php echo esc_attr( $buttons_position ); ?>" data-widget-id="<?php echo esc_attr($lr->get_id()); ?>">
+                <?php if ( 'yes' === $show_sep && 'bottom' === $buttons_position ): ?>
                     <div class="lr-separator">
-						<?php if ('hr' === $sep_type) {
-            echo '<hr>';
-        } elseif ('text' === $sep_type) {
-            printf("<p>%s</p>", esc_html($sep_text));
-        }?>
+                        <?php 
+                        if ( 'hr' === $sep_type ) {
+                            echo '<hr>';
+                        } elseif ( 'text' === $sep_type ) {
+                            echo '<p>' . esc_html( $sep_text ) . '</p>';
+                        }
+                        ?>
                     </div>
-				<?php }?>
+                <?php endif; ?>
+                
                 <div class="lr-social-buttons-container">
-					<?php
-if ($should_print_google) {
-            $this->lr_print_google_button($gclient, $lr, $form_type);
-        }
-            if ($should_print_fb) {
-                $this->lr_print_facebook_button($app_id, $lr, $fbtn_text, $form_type);
-            }
-            ?>
+                    <?php
+                        if ($should_print_google) {
+                            $this->lr_print_google_button($gclient, $lr, $form_type);
+                        }
+                        if ($should_print_fb) {
+                            $this->lr_print_facebook_button($app_id, $lr, $fbtn_text, $form_type);
+                        }
+                    ?>
                 </div>
+
+                <?php if ( 'yes' === $show_sep && 'top' === $buttons_position ): ?>
+                    <div class="lr-separator">
+                        <?php 
+                        if ( 'hr' === $sep_type ) {
+                            echo '<hr>';
+                        } elseif ( 'text' === $sep_type ) {
+                            echo '<p>' . esc_html( $sep_text ) . '</p>';
+                        }
+                        ?>
+                    </div>
+                <?php endif; ?>
             </div>
-			<?php
-}
+        <?php endif;        
     }
 
     /**
@@ -3448,24 +3474,31 @@ if ($btn_text) {
 	 * @return array|false
 	 */
 	public function lr_verify_google_user_data( $id_token, $client_id ) {
-		// load composer autoloader
-		$composer_autoloader = EAEL_PRO_PLUGIN_PATH . 'vendor/autoload.php';
-		if ( file_exists( $composer_autoloader ) ) {
-			require_once $composer_autoloader;
-		}
+		$response = wp_remote_get( 'https://oauth2.googleapis.com/tokeninfo?id_token=' . $id_token );
 
-		if ( ! class_exists( '\Google_Client' ) ) {
-			error_log( 'Google_client class was not loaded. did you run composer install?' );
-
+		if ( is_wp_error( $response ) ) {
 			return false;
 		}
-		$client        = new Google_Client( [ 'client_id' => $client_id ] );
-		$verified_data = $client->verifyIdToken( $id_token );
-		if ( $verified_data ) {
-			return $verified_data;
+
+		$response_code = wp_remote_retrieve_response_code( $response );
+		$verified_data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( $response_code !== 200 || ! isset( $verified_data['aud'] ) ) {
+			return false;
 		}
 
-		return false;
+		// Verify that the audience (aud) matches our client_id
+		if ( $verified_data['aud'] !== $client_id ) {
+			return false;
+		}
+
+		// Verify issuer
+		$issuers = [ 'accounts.google.com', 'https://accounts.google.com' ];
+		if ( ! in_array( $verified_data['iss'], $issuers ) ) {
+			return false;
+		}
+
+		return $verified_data;
 	}
 
 	/**
@@ -3748,7 +3781,183 @@ if ($btn_text) {
                 ],
             ]
         );
+
+        $lr->add_control( 
+            'eael_register_mailchimp_user_consent_enable', [
+            'label'        => __( 'Take User Consent', 'essential-addons-elementor' ),
+            'type'         => Controls_Manager::SWITCHER,
+            'label_on'     => __( 'Yes', 'essential-addons-elementor' ),
+            'label_off'    => __( 'No', 'essential-addons-elementor' ),
+            'return_value' => 'yes',
+            'condition'    => [
+                'eael_register_mailchimp_integration_enable' => 'yes',
+            ],
+        ] );
+
+        $lr->add_control(
+			'eael_lr_mailchimp_user_consent_label',
+			[
+				'label'   => esc_html__( 'Form Label', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::TEXT,
+				'default' => esc_html__( 'Subscribe for Newsletter', 'essential-addons-elementor' ),
+                'ai'      => [ 'active' => true ],
+                'condition'    => [
+                    'eael_register_mailchimp_user_consent_enable' => 'yes',
+                    'eael_register_mailchimp_integration_enable' => 'yes',
+                ],
+			]
+		);
+
+        $lr->add_control(
+			'eael_lr_mailchimp_user_consent_input_type',
+			[
+				'label'   => esc_html__( 'Input Type', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'toggle',
+				'options' => [
+					'toggle' => esc_html__( 'Toggle', 'essential-addons-elementor' ),
+					'checkbox' => esc_html__( 'Checkbox', 'essential-addons-elementor' ),
+				],
+				'condition'    => [
+                    'eael_register_mailchimp_user_consent_enable' => 'yes',
+                    'eael_register_mailchimp_integration_enable' => 'yes',
+                ],
+			]
+		);
 	}
+
+    public function lr_init_mailchimp_user_consent_input( $element ){
+        $settings = $element->get_settings_for_display();
+        if( isset( $settings['eael_register_mailchimp_user_consent_enable'] ) && 'yes' === $settings['eael_register_mailchimp_user_consent_enable'] ) {
+            $type = isset( $settings['eael_lr_mailchimp_user_consent_input_type'] ) && ! empty( $settings['eael_lr_mailchimp_user_consent_input_type'] ) ? $settings['eael_lr_mailchimp_user_consent_input_type'] : '';
+            ?>
+            <div class="eael_user_consent_wrap">
+                <input type="checkbox" name="eael_lrmuc" class="eael_accept_tnc lr-<?php echo esc_attr( $type ); ?>" value="yes" id="eael_mailchimp_user_consent">
+                <label for="eael_mailchimp_user_consent" class="eael-checkbox-label"><?php echo esc_html( $settings['eael_lr_mailchimp_user_consent_label'] ); ?>
+                </label>
+            </div>
+            <?php
+        }
+    }
+
+    public function lr_init_mailchimp_user_consent_input_style( $element ) {
+        $element->add_control( 
+            'eael_form_user_consent_fields_heading',
+            [
+                'type'      => Controls_Manager::HEADING,
+                'label'     => __( 'User Consent', 'essential-addons-elementor' ),
+                'separator' => 'before',
+                'condition'    => [
+                    'eael_register_mailchimp_user_consent_enable' => 'yes',
+                    'eael_register_mailchimp_integration_enable' => 'yes',
+                ],
+            ]
+        );
+
+        $element->add_control( 'user_consent_style_pot', [
+			'label'        => __( 'Style', 'essential-addons-elementor' ),
+			'type'         => Controls_Manager::POPOVER_TOGGLE,
+			'label_off'    => __( 'Default', 'essential-addons-elementor' ),
+			'label_on'     => __( 'Custom', 'essential-addons-elementor' ),
+			'return_value' => 'yes',
+			'condition'    => [
+                    'eael_register_mailchimp_user_consent_enable' => 'yes',
+                    'eael_register_mailchimp_integration_enable' => 'yes',
+                ],
+		] );
+
+		$element->start_popover(
+            'user_consent_style_pot_popup',
+            [
+                'condition' => [
+                    'eael_register_mailchimp_user_consent_enable' => 'yes',
+                    'eael_register_mailchimp_integration_enable' => 'yes',
+                ],
+            ]
+        );
+
+        $element->add_control(
+			'user_consent_text_color',
+			[
+				'label' => esc_html__( 'Text Color', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap label' => 'color: {{VALUE}}',
+				],
+			]
+		);
+
+        $element->add_control(
+			'user_consent_bg_color',
+			[
+				'label' => esc_html__( 'Background Color', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+
+        $element->add_control(
+			'user_consent_toggle_color',
+			[
+				'label' => esc_html__( 'Checkbox | Toggle Color', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::COLOR,
+				'selectors' => [
+                    "{{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap  input[type=checkbox]:checked" => 'border-color: {{VALUE}} !important; background: {{VALUE}} !important;',
+                    "{{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap input[type=checkbox]:hover:not(:checked):not(:disabled)" => 'border-color: {{VALUE}} !important;',
+                ],
+			]
+		);
+
+        $element->add_control(
+			'user_consent_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        $element->add_control(
+			'user_consent_padding',
+			[
+				'label' => esc_html__( 'Padding', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        $element->add_control(
+			'user_consent_margin',
+			[
+				'label' => esc_html__( 'Margin', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+		
+		$element->end_popover();
+
+		$element->add_group_control( Group_Control_Typography::get_type(), [
+			'label'    => __( 'Typography', 'essential-addons-elementor' ),
+			'name'     => "eael_user_consent_label_typography",
+			'selector' => "{{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap, {{WRAPPER}} .lr-form-wrapper .eael_user_consent_wrap label",
+            'condition'    => [
+                'eael_register_mailchimp_user_consent_enable' => 'yes',
+                'eael_register_mailchimp_integration_enable' => 'yes',
+            ],
+		] );
+    }
 
 	/**
      * GIS button new controllers
@@ -5025,14 +5234,587 @@ if ($btn_text) {
         return $errors;
 	}
 
+    public function login_webhook_trigger ( $user_id, $user_data, $settings ){
+        if( isset( $settings['enable_webhook'] ) && "yes" === $settings['enable_webhook'] 
+            && isset( $settings['eael_webhook_trigger_on'] ) && ( 'login' === $settings['eael_webhook_trigger_on'] || 'both' === $settings['eael_webhook_trigger_on'] ) ){
+                $this->webhook_deliver( 'login', $user_data, $settings );
+        }
+    }
+
+    public function register_webhook_trigger ( $user_id, $user_data, $settings ){
+        if( isset( $settings['enable_webhook'] ) && "yes" === $settings['enable_webhook'] 
+            && isset( $settings['eael_webhook_trigger_on'] ) && ( 'registration' === $settings['eael_webhook_trigger_on'] || 'both' === $settings['eael_webhook_trigger_on'] ) ){
+                $user_data = get_user_by( 'ID', $user_id );
+                $this->webhook_deliver( 'registration', $user_data, $settings );
+        }
+    }
+
+    public function webhook_deliver( $type, $user_data, $settings ) {
+
+        if( empty( $settings['eael_webhook_url'] ) ){
+            return;
+        }
+
+        if( ! is_object( $user_data ) && isset( $user_data['user_login'] ) ){
+            return;
+        }
+        
+        $webhook_url = $settings['eael_webhook_url'];
+		$payload    = '';
+
+        $payload = [
+            'event' => 'eael_user_' . $type,
+            'user'  => [
+                'ID'           => $user_data->ID,
+                'user_login'   => $user_data->user_login,
+                'user_email'   => $user_data->user_email,
+                'display_name' => $user_data->display_name,
+            ],
+        ];
+
+		// Setup request args.
+		$http_args = [
+            'method'      => 'POST',
+			'httpversion' => '1.0',
+			'body'        => trim( wp_json_encode( $payload ) ),
+			'headers'     => [
+                'Content-Type' => 'application/json',
+            ]
+        ];
+
+		$http_args = apply_filters( 'eael_login_register_webhook_http_args', $http_args, $user_data );
+
+		// Add custom headers.
+		$http_args['headers']['X-EAEL-Webhook-Signature']   = $this->generate_signature( $http_args['body'], $settings['eael_webhook_secret_key'] );
+
+		// Webhook away!
+		$response = wp_safe_remote_request( $webhook_url, $http_args );
+		do_action( 'eael_login_register_webhook_deliveried', $response, $http_args, $user_data );
+	}
+
+    public function generate_signature( $payload, $secrest_key ) {
+		$hash_algo = 'sha256';
+
+		// phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+		return base64_encode( hash_hmac( $hash_algo, $payload, wp_specialchars_decode( $secrest_key, ENT_QUOTES ), true ) );
+	}
+    public function eael_image_masking_morphing_controls( $element ) {
+         $element->add_control(
+            'eael_morphing_type',
+            [
+                'label' => esc_html__( 'Morphing Type', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'clip-path' => [
+                        'title' => esc_html__( 'Clip Path', 'essential-addons-for-elementor-lite' ),
+                        'icon' => 'eicon-integration',
+                    ],
+                    'svg' => [
+                        'title' => esc_html__( 'SVG', 'essential-addons-for-elementor-lite' ),
+                        'icon' => 'eicon-svg',
+                    ],
+                ],
+                'default' => 'svg',
+                'toggle' => false,
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing'
+				],
+            ]
+        );
+
+        $element->add_control(
+            'eael_image_morphing_exclude_selectors',
+            [
+                'label'       => esc_html__( 'Exclude Selectors', 'essential-addons-for-elementor-lite' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => '.avatar, .exclude',
+                'label_block' => true,
+                'ai'          => [
+                    'active' => true,
+                ],
+                'description' => esc_html__( 'Exclude selectors from morphing animation. Separate multiple selectors with comma.', 'essential-addons-for-elementor-lite' ),
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+				]
+            ]
+        );
+
+        $clip_paths = new Repeater();
+        $clip_paths->add_control(
+            'eael_clip_path_title',
+            [
+                'label' => esc_html__( 'Shape Title', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => 'Shape 1',
+                'ai' => [
+                    'active' => true,
+                ],
+            ]
+        );
+
+        $clip_paths->add_control(
+            'eael_clip_path',
+            [
+                'label' => esc_html__( 'Clip Path', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::TEXTAREA,
+                'ai' => [
+                    'active' => false,
+                ],
+                'default' => 'clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);',
+            ]
+        );
+
+        $element->add_control(
+            'eael_clip_paths_information',
+            [
+                'label' => esc_html__( 'Shapes', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::RAW_HTML,
+                'raw' => sprintf( __( 'Shapes are used to create morphing effect. you can generate your own shapes using online tools %sclippy%s.', 'essential-addons-for-elementor-lite' ), '<a href="https://bennettfeely.com/clippy/" target="_blank">','</a>' ),
+                'content_classes' => 'elementor-control-field-description',
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+					'eael_morphing_type' => 'clip-path'
+				],
+            ]
+        );
+        
+        $element->add_control(
+            'eael_clip_paths',
+            [
+                'label' => '',
+                'type' => Controls_Manager::REPEATER,
+                'fields' => $clip_paths->get_controls(),
+                'default' => [
+                    [
+                        'eael_clip_path_title' => 'Shape 1',
+                        'eael_clip_path' => 'clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);',
+                    ],
+                    [
+                        'eael_clip_path_title' => 'Shape 2',
+                        'eael_clip_path' => 'clip-path: polygon(11% 0, 89% 0, 100% 50%, 90% 100%, 12% 99%, 0% 50%);
+',
+                    ],
+                    [
+                        'eael_clip_path_title' => 'Shape 3',
+                        'eael_clip_path' => 'clip-path: polygon(11% 0, 89% 0, 73% 50%, 90% 100%, 12% 99%, 24% 50%);',
+                    ],
+                    [
+                        'eael_clip_path_title' => 'Shape 4',
+                        'eael_clip_path' => 'clip-path: polygon(11% 0, 89% 0, 100% 37%, 90% 100%, 12% 99%, 0 70%);',
+                    ]
+                ],
+                'title_field' => '{{{ eael_clip_path_title }}}',
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+					'eael_morphing_type' => 'clip-path'
+				],
+            ]
+        );
+
+        $svg_paths = new Repeater();
+        $svg_paths->add_control(
+            'eael_svg_path_title',
+            [
+                'label' => esc_html__( 'SVG Title', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::TEXT,
+                'default' => 'SVG 1',
+                'ai' => [
+                    'active' => true,
+                ],
+            ]
+        );
+
+        $svg_paths->add_control(
+            'eael_svg_file_type',
+            [
+                'label' => esc_html__( 'File Type', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'file' => [
+                        'title' => esc_html__( 'File upload', 'essential-addons-for-elementor-lite' ),
+                        'icon' => 'eicon-upload',
+                    ],
+                    'code' => [
+                        'title' => esc_html__( 'Custom Code', 'essential-addons-for-elementor-lite' ),
+                        'icon' => 'eicon-editor-code',
+                    ],
+                ],
+                'default' => 'file',
+                'toggle' => false,
+            ]
+        );
+
+        $svg_paths->add_control(
+            'eael_svg_code',
+            [
+                'label' => '',
+                'type' => Controls_Manager::TEXTAREA,
+                'default' => '',
+                'placeholder' => '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'.
+                                    '<path d="M56.3,-30.7C66.7,-14.5,64.6,10.8,53.1,22.4C41.6,34.1,20.8,32.1,-1,32.7C-22.8,33.3,-45.6,36.4,-50.2,28.7C-54.8,21.1,-41.1,2.6,-29.7,-14.1C-18.3,-30.9,-9.1,-45.9,6.9,-49.9C23,-53.9,45.9,-46.8,56.3,-30.7Z" transform="translate(100 100)" />'.
+                                '</svg>',
+                'ai' => [
+                    'active' => false,
+                ],
+                'condition' => [
+                    'eael_svg_file_type' => 'code',
+                ],
+            ]
+        );
+
+        $svg_paths->add_control(
+            'eael_svg_file',
+            [
+                'label' => '',
+                'type' => Controls_Manager::MEDIA,
+                'default' => [
+                    'url' => '',
+                ],
+                'media_types' => [ 'svg' ],
+                'condition' => [
+                    'eael_svg_file_type' => 'file',
+                ],
+            ]
+        );
+
+        $element->add_control(
+            '_heading_svg_paths',
+            [
+                'label' => esc_html__( 'SVG Shapes', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'before',
+                 'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+					'eael_morphing_type' => 'svg'
+				],
+            ]
+        );
+
+        $svg_url = EAEL_PRO_PLUGIN_URL . 'assets/front-end/img/morphing/';
+        $element->add_control(
+            'eael_svg_paths',
+            [
+                'label'   => '',
+                'label_block' => true,
+                'type'    => Controls_Manager::CHOOSE,
+                'options' => [
+                    'blob' => [
+                        'title' => esc_html__( 'Blob', 'essential-addons-for-elementor-lite' ),
+                        'image' => $svg_url . 'blob-1.svg',
+                    ],
+                    'brush' => [
+                        'title' => esc_html__( 'Brush', 'essential-addons-for-elementor-lite' ),
+                        'image' => $svg_url . 'brush-1.svg',
+                    ],
+                    'dimond' => [
+                        'title' => esc_html__( 'Dimond', 'essential-addons-for-elementor-lite' ),
+                        'image' => $svg_url . 'dimond-1.svg',
+                    ],
+                    'custom' => [
+                        'title' => esc_html__( 'Custom', 'essential-addons-for-elementor-lite' ),
+                        'image' => $svg_url . 'custom.svg',
+                        'fullwidth' => true,
+                    ],
+                ],
+                'default'   => 'blob',
+                'toggle'    => false,
+                'image_choose' => true,
+                'css_class'    => 'eael-image-masking-choose col-3',
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+					'eael_morphing_type' => 'svg'
+				],
+            ]
+        );
+
+        $element->add_control(
+            'eael_pro_image_masking_svg_url',
+            [
+                'label' => '',
+                'type' => Controls_Manager::HIDDEN,
+                'default' => $svg_url,
+            ]
+        );
+
+        $element->add_control(
+            'eael_svg_paths_information',
+            [
+                'label' => '',
+                'type' => Controls_Manager::RAW_HTML,
+                'raw' => sprintf(
+                    __( 'SVGs will be used to create morphing effects. Generate custom SVGs via %sBlobmaker%s or use %sFont Awesome SVG icons%s. Ensure each SVG is equal or smaller than the first to avoid cropping.', 'essential-addons-for-elementor-lite' ),
+                    '<a href="https://www.blobmaker.app/" target="_blank">', '</a>',
+                    '<a href="https://fontawesome.com/icons" target="_blank">', '</a>'
+                ) . '</p>',
+                'content_classes' => 'elementor-control-field-description',
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+					'eael_morphing_type' => 'svg',
+                    'eael_svg_paths' => 'custom'
+				],
+            ]
+        );
+
+        $element->add_control(
+            'eael_svg_paths_custom',
+            [
+                'label' => '',
+                'type' => Controls_Manager::REPEATER,
+                'fields' => $svg_paths->get_controls(),
+                'default' => [
+                    [
+                        'eael_svg_path_title' => 'SVG 1',
+                        'eael_svg_path' => '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'.
+                                            '<path d="M62.8,-19.7C72,7.8,63.5,41.8,44,54.6C24.4,67.5,-6.2,59.1,-25.2,43.3C-44.2,27.5,-51.5,4.2,-45.3,-19.1C-39.2,-42.5,-19.6,-65.8,3.6,-67C26.8,-68.2,53.7,-47.2,62.8,-19.7Z" transform="translate(100 100)" />'.
+                                        '</svg>',
+                    ],
+                    [
+                        'eael_svg_path_title' => 'SVG 2',
+                        'eael_svg_path' => '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'.
+                                                '<path d="M62.8,-19.7C72,7.8,63.5,41.8,44,54.6C24.4,67.5,-6.2,59.1,-25.2,43.3C-44.2,27.5,-51.5,4.2,-45.3,-19.1C-39.2,-42.5,-19.6,-65.8,3.6,-67C26.8,-68.2,53.7,-47.2,62.8,-19.7Z" transform="translate(100 100)" />'.
+                                            '</svg>',
+                    ],
+                    [
+                        'eael_svg_path_title' => 'SVG 3',
+                        'eael_svg_path' => '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'.
+                                                '<path d="M62,-36.5C75.7,-12,79.2,17.9,67.1,41.3C55,64.8,27.5,82,6,78.6C-15.6,75.1,-31.2,51.1,-42.4,28.1C-53.7,5.1,-60.5,-16.9,-52.7,-38C-44.9,-59.1,-22.5,-79.4,0.8,-79.9C24.1,-80.3,48.2,-61.1,62,-36.5Z" transform="translate(100 100)" />'.
+                                            '</svg>',
+                    ],
+                    [
+                        'eael_svg_path_title' => 'SVG 4',
+                        'eael_svg_path' => '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'.
+                                                '<path d="M34,-19.6C42.7,-4.5,47.5,12.9,41.2,30.6C34.9,48.4,17.4,66.6,-3.8,68.9C-25.1,71.1,-50.3,57.3,-61.6,36.6C-72.9,15.9,-70.5,-11.7,-57.9,-29C-45.4,-46.3,-22.7,-53.4,-5,-50.5C12.6,-47.6,25.2,-34.7,34,-19.6Z" transform="translate(100 100)" />'.
+                                            '</svg>',
+                    ],
+                    [
+                        'eael_svg_path_title' => 'SVG 5',
+                        'eael_svg_path' => '<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">'.
+                                                '<path d="M56.3,-30.7C66.7,-14.5,64.6,10.8,53.1,22.4C41.6,34.1,20.8,32.1,-1,32.7C-22.8,33.3,-45.6,36.4,-50.2,28.7C-54.8,21.1,-41.1,2.6,-29.7,-14.1C-18.3,-30.9,-9.1,-45.9,6.9,-49.9C23,-53.9,45.9,-46.8,56.3,-30.7Z" transform="translate(100 100)" />'.
+                                            '</svg>',
+                    ]
+                ],
+                'title_field' => '{{{ eael_svg_path_title }}}',
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+					'eael_morphing_type' => 'svg',
+                    'eael_svg_paths' => 'custom'
+				],
+            ]
+        );
+
+        $element->add_control(
+            'eael_image_morphing_duration',
+            [
+                'label' => esc_html__( 'Duration (seconds)', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [
+                        'min' => 1,
+                        'max' => 100,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 6,
+                ],
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+				],
+            ]
+        );
+
+        $element->add_control(
+            'eael_image_morphing_loop',
+            [
+                'label'        => esc_html__( 'Animation Loop', 'essential-addons-for-elementor-lite' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'return_value' => 'yes',
+                'default'      => 'yes',
+                'condition'    => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+				],
+            ]
+        );
+
+        $element->add_control(
+            'eael_image_morphing_ease',
+            [
+                'label'   => esc_html__( 'Easing', 'essential-addons-for-elementor-lite' ),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'sine.inOut',
+                'options' => [
+                    'none'         => esc_html__( 'Linear', 'essential-addons-for-elementor-lite' ),
+                    'power1.inOut' => esc_html__( 'Gentle start/stop', 'essential-addons-for-elementor-lite' ),
+                    'sine.inOut'   => esc_html__( 'Smooth Wave Feel', 'essential-addons-for-elementor-lite' ),
+                    'power2.inOut' => esc_html__( 'A Bit Stronger', 'essential-addons-for-elementor-lite' ),
+                ],
+                'condition' => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+                    'eael_morphing_type' => 'svg',
+				],
+            ]
+        );
+
+        $element->add_control(
+            'eael_image_morphing_enable_rotation',
+            [
+                'label'        => esc_html__( 'Enable Rotation', 'essential-addons-for-elementor-lite' ),
+                'type'         => Controls_Manager::SWITCHER,
+                'return_value' => 'yes',
+                'default'      => 'no',
+                'condition'    => [
+					'eael_enable_image_masking' => 'yes',
+					'eael_image_masking_type' => 'morphing',
+                    'eael_morphing_type' => 'clip-path',
+				],
+            ]
+        );
+
+        $element->add_control(
+            'eael_image_morphing_rotation',
+            [
+                'label' => esc_html__( 'Rotation (degrees)', 'essential-addons-for-elementor-lite' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 360,
+                        'step' => 1,
+                    ],
+                ],
+                'default' => [
+                    'unit' => 'px',
+                    'size' => 90,
+                ],
+                'condition' => [
+					'eael_enable_image_masking'           => 'yes',
+					'eael_image_masking_type'             => 'morphing',
+                    'eael_morphing_type'                  => 'clip-path',
+					'eael_image_morphing_enable_rotation' => 'yes',
+				],
+            ]
+        );
+    }
+
+    public function eael_image_masking_morphing_options( $morphing_options, $element, $element_id ) {
+        $settings = $element->get_settings_for_display();
+        $morphing_type = $settings['eael_morphing_type'];
+        $morphing_options = [ 'type' => $morphing_type ];
+
+        $excludes = !empty( $settings['eael_image_morphing_exclude_selectors'] ) ? trim( $settings['eael_image_morphing_exclude_selectors'] ) : '';
+        if( !empty( $excludes ) ){
+            $morphing_options['exclude'] = $excludes;
+        }
+        
+        if( 'clip-path' === $morphing_type ){
+            $clip_paths = $settings['eael_clip_paths'];
+            $paths = [];
+            foreach( $clip_paths as $clip_path ){
+                if( empty( $clip_path['eael_clip_path'] ) ){
+                    continue;
+                }
+                $paths[] = str_replace( [ 'clip-path: ', ';' ], '', $clip_path['eael_clip_path'] );
+            }
+
+            if( !empty( $settings['eael_image_morphing_enable_rotation'] ) ){
+                $morphing_options['rotation'] = 'yes' === $settings['eael_image_morphing_enable_rotation'];
+
+                if( !empty( $settings['eael_image_morphing_rotation']['size'] ) ){
+                    $morphing_options['rotationSpeed'] = $settings['eael_image_morphing_rotation']['size'];
+                }
+            }
+            $morphing_options['shapes'] = base64_encode( wp_json_encode( $paths ) );
+
+        } else if( 'svg' === $morphing_type ){
+            if( 'custom' === $settings['eael_svg_paths'] ){
+                $svg_paths = $settings['eael_svg_paths_custom'];
+                $svg_html = '<div id="eael-svg-items-' . esc_attr( $element_id ) . '" style="display: none;">';
+                
+                foreach( $svg_paths as $svg_path ){
+                    if( 'file' === $svg_path['eael_svg_file_type'] && !empty( $svg_path['eael_svg_file']['url'] ) ){
+                        $svg_html .= $this->eael_image_masking_get_svg_paths( $svg_path['eael_svg_file']['url'] );
+                    } else if( 'code' === $svg_path['eael_svg_file_type'] && !empty( $svg_path['eael_svg_code'] ) ){
+                        $svg_html .= $svg_path['eael_svg_code'];
+                    }
+                }
+                $svg_html .= '</div>';
+                $morphing_options['svg_html'] = $svg_html;
+            } else {
+                $svg_paths = is_array( $settings['eael_svg_paths'] ) ? 'blob' : $settings['eael_svg_paths'];
+                $svg_path_url = EAEL_PRO_PLUGIN_URL . 'assets/front-end/img/morphing/' . $svg_paths . '-';
+                $svg_html = '<div id="eael-svg-items-' . esc_attr( $element_id ) . '" style="display: none;">';
+                for( $i = 1; $i <= 5; $i++ ){
+                    $svg_html .= $this->eael_image_masking_get_svg_paths( $svg_path_url . $i . '.svg' );
+                }
+                $svg_html .= '</div>';
+                $morphing_options['svg_html'] = $svg_html;
+            }
+        }
+        
+
+        if( !empty( $settings['eael_image_morphing_duration']['size'] ) ){
+            $morphing_options['duration'] = $settings['eael_image_morphing_duration']['size'];
+        }
+        if( !empty( $settings['eael_image_morphing_loop'] ) ){
+            $morphing_options['loop'] = 'yes' === $settings['eael_image_morphing_loop'];
+        }
+        if( !empty( $settings['eael_image_morphing_ease'] ) ){
+            $morphing_options['ease'] = $settings['eael_image_morphing_ease'];
+        }
+
+        return $morphing_options;
+    }
+
+    private function eael_image_masking_get_svg_paths( $url ){
+        if( empty( $url ) ){
+            return '';
+        }
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        $svgCode = curl_exec($ch);
+        curl_close($ch);
+        return $svgCode;
+    }
+
+    public function eael_image_masking_image_control( $element, $condition, $tab ){
+        $element->add_control(
+			'eael_image_masking_image' . $tab,
+			[
+				'label'     => '',
+				'type'      => Controls_Manager::MEDIA,
+				'dynamic'   => [
+					'active' => false,
+				],
+                'ai' => [
+					'active' => false,
+				],
+				'condition' => array_merge( $condition, [ 'eael_image_masking_svg' . $tab => 'upload' ] )
+			]
+		);
+    }
+
     public function eael_layout_content_ordering_controls( $element ){
 
-	    $repeater = new \Elementor\Repeater();
+	    $repeater = new Repeater();
 
 	    $repeater->add_control(
 		    'title',
 		    [
-			    'type'  => \Elementor\Controls_Manager::HEADING,
+			    'type'  => Controls_Manager::HEADING,
 		    ]
 	    );
 
@@ -5445,7 +6227,7 @@ if ($btn_text) {
 		    'eael_product_sold_count_bar_border_radius',
 		    [
 			    'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
-			    'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+			    'type'       => Controls_Manager::DIMENSIONS,
 			    'size_units' => [ 'px', '%' ],
 			    'separator'  => 'before',
 			    'selectors'  => [
@@ -5459,7 +6241,7 @@ if ($btn_text) {
 		    'eael_product_sold_count_bar_margin',
 		    [
 			    'label'      => esc_html__( 'Margin', 'essential-addons-elementor' ),
-			    'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+			    'type'       => Controls_Manager::DIMENSIONS,
 			    'size_units' => [ 'px', '%' ],
 			    'default'    => [
 				    'top'      => 0,
@@ -5560,5 +6342,1219 @@ if ($btn_text) {
 				update_post_meta( $post_id, '_eael_wc_ac_dashboard_tabs', $get_custom_tabs );
 			}
 		}
+    }
+
+    /**
+     * Liquid Glass Effect noise distortion settings.
+     * @param mixed $obj
+     * @return void
+     */
+
+    public function eael_liquid_glass_effect_noise_refraction( $obj, $effect, $default_value, $range ) {
+        $obj->add_control(
+			'eael_liquid_glass_effect_noise_freq_'.$effect,
+			[
+				'label' => esc_html__( 'Refraction', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => $range,
+				],
+				'default' => [
+					'size' => $default_value,
+				],
+				'condition' => [
+					'eael_liquid_glass_effect_switch' => 'yes',
+					'eael_liquid_glass_effect' => $effect,
+				],
+			]
+		);
+    }
+
+    public function eael_liquid_glass_effect_noise_depth( $obj, $effect, $default_value ) {
+        $obj->add_control(
+			'eael_liquid_glass_effect_noise_strength_'.$effect,
+			[
+				'label' => esc_html__( 'Depth', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 200,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'size' => $default_value,
+				],
+				'condition' => [
+					'eael_liquid_glass_effect_switch' => 'yes',
+					'eael_liquid_glass_effect' => $effect,
+				],
+			]
+		);
+    }
+
+    public function eael_liquid_glass_effect_noise_settings( $obj ) {
+        $obj->add_control(
+			'eael_liquid_glass_effect_noise_settings',
+			[
+				'label'     => esc_html__( 'Noise Distortion Settings', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+				'condition' => [
+					'eael_liquid_glass_effect_switch' => 'yes',
+					'eael_liquid_glass_effect' => ['effect4', 'effect5', 'effect6'],
+				]
+			]
+		);
+
+        $this->eael_liquid_glass_effect_noise_refraction( $obj, 'effect4', 0.009, [
+						'min'  => 0,
+						'max'  => 0.02,
+						'step' => 0.001,
+					] );
+        $this->eael_liquid_glass_effect_noise_refraction( $obj, 'effect5', 1.2, [
+						'min'  => 0,
+						'max'  => 5,
+						'step' => 0.001,
+					] );
+        $this->eael_liquid_glass_effect_noise_refraction( $obj, 'effect6', 0.02, [
+						'min'  => 0,
+						'max'  => 0.02,
+						'step' => 0.001,
+					] );
+
+        $this->eael_liquid_glass_effect_noise_depth( $obj, 'effect4', 77 );
+        $this->eael_liquid_glass_effect_noise_depth( $obj, 'effect5', 70 );
+        $this->eael_liquid_glass_effect_noise_depth( $obj, 'effect6', 30 );
+    }
+
+    public function eael_liquid_glass_effect_bg_color_effect_pro( $element, $effect, $default_bg_color ) {
+		$element->add_control(
+			'eael_liquid_glass_effect_bg_color_' . $effect,
+			[
+				'label'     => esc_html__( 'Background Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => $default_bg_color,
+				'selectors' => [
+					'{{WRAPPER}}.eael_liquid_glass-'.$effect.'::before' => 'background-color: {{VALUE}}',
+				],
+				'condition' => [
+					'eael_liquid_glass_effect_switch' => 'yes',
+					'eael_liquid_glass_effect'        => $effect,
+				],
+			]
+		);
+	}
+
+    public function eael_liquid_glass_effect_backdrop_filter_pro( $element, $effect, $default_size ) {
+		$element->add_control(
+			'eael_liquid_glass_effect_backdrop_filter_'.$effect,
+			[
+				'label' => esc_html__( 'Backdrop Filter', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 50,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'size' => $default_size,
+				],
+				'condition' => [
+					'eael_liquid_glass_effect_switch' => 'yes',
+					'eael_liquid_glass_effect' => $effect,
+				],
+			]
+		);
+	}
+
+    public function eael_liquid_glass_effect3_backdrop_filter_blur( $element, $effect, $default_size ) {
+		$element->add_control(
+			'eael_liquid_glass_effect3_bg_color_'.$effect,
+			[
+				'label' => esc_html__( 'Color', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}}.eael_liquid_glass-'.$effect => 'background-color: {{VALUE}}',
+				],
+				'condition' => [
+					'eael_liquid_glass_effect_switch' => 'yes',
+					'eael_liquid_glass_effect' => $effect,
+				],
+			]
+		);
+	}
+
+    public function eael_liquid_glass_effect3_backdrop_filter_saturate( $element, $effect, $default_size ) {
+		$element->add_control(
+			'eael_liquid_glass_effect3_saturate_'.$effect,
+			[
+				'label' => esc_html__( 'Saturate', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 1000,
+						'step' => 50,
+					],
+				],
+				'default' => [
+					'size' => $default_size,
+				],
+				'selectors' => [
+					'{{WRAPPER}}.eael_liquid_glass-'.$effect => 'filter: saturate({{SIZE}}%)',
+				],
+				'condition' => [
+					'eael_liquid_glass_effect_switch' => 'yes',
+					'eael_liquid_glass_effect' => $effect,
+				],
+			]
+		);
+	}
+
+    public function eael_liquid_glass_effect_border_radius_pro( $element, $effect, $default_size ) {
+        $element->add_control(
+			'eael_liquid_glass_effect_border_radius_effect3',
+			[
+				'label'      => esc_html__( 'Border Radius', 'essential-addons-for-elementor-lite' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem', 'custom' ],
+				'default'    => [
+                    'top'      => 24,
+                    'right'    => 24,
+                    'bottom'   => 24,
+                    'left'     => 24,
+                    'unit'     => 'px',
+                    'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}}.eael_liquid_glass-effect3' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+                'condition' => [
+					'eael_liquid_glass_effect_switch' => 'yes',
+					'eael_liquid_glass_effect'        => $effect,
+				],
+			]
+		);
+    }
+
+    public function eael_liquid_glass_effect_svg_pro( $element, $settings ) {
+        if ( empty( $settings['eael_liquid_glass_effect_switch'] ) || $settings['eael_liquid_glass_effect_switch'] !== 'yes' ) {
+            return;
+        }
+        
+        $freq_effect4 = $settings['eael_liquid_glass_effect_noise_freq_effect4']['size'] ?? 0.008;
+        $strength_effect4 = $settings['eael_liquid_glass_effect_noise_strength_effect4']['size'] ?? 77;
+
+        $freq_effect5 = $settings['eael_liquid_glass_effect_noise_freq_effect5']['size'] ?? 1.008;
+        $strength_effect5 = $settings['eael_liquid_glass_effect_noise_strength_effect5']['size'] ?? 77;
+        
+        $freq_effect6 = $settings['eael_liquid_glass_effect_noise_freq_effect6']['size'] ?? 0.02;
+        $strength_effect6 = $settings['eael_liquid_glass_effect_noise_strength_effect6']['size'] ?? 30;
+
+        $backdrop_filter_effect4 = $settings['eael_liquid_glass_effect_backdrop_filter_effect4']['size'] ?? 5;
+        $backdrop_filter_effect5 = $settings['eael_liquid_glass_effect_backdrop_filter_effect5']['size'] ?? 0;
+        $backdrop_filter_effect6 = $settings['eael_liquid_glass_effect_backdrop_filter_effect6']['size'] ?? 7;
+        ?>
+        
+        <svg style="display: none">
+            <style>
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_liquid_glass-effect3 {
+                    backdrop-filter: url(#eael-glass-distortion3-<?php echo esc_attr( $element->get_id() ); ?>);
+                }
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_liquid_glass-effect4 {
+                    backdrop-filter: blur(<?php echo esc_attr($backdrop_filter_effect4)?>px) url(#eael-glass-distortion4-<?php echo esc_attr( $element->get_id() ); ?>); webkit-backdrop-filter: blur(<?php echo esc_attr($backdrop_filter_effect4)?>px);
+                }
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_liquid_glass-effect5 {
+                    backdrop-filter: blur(<?php echo esc_attr($backdrop_filter_effect5)?>px) url(#eael-glass-distortion5-<?php echo esc_attr( $element->get_id() ); ?>); webkit-backdrop-filter: blur(<?php echo esc_attr($backdrop_filter_effect5)?>px);
+                }
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_liquid_glass-effect6 {
+                    backdrop-filter: blur(<?php echo esc_attr($backdrop_filter_effect6)?>px) url(#eael-glass-distortion6-<?php echo esc_attr( $element->get_id() ); ?>); webkit-backdrop-filter: blur(<?php echo esc_attr($backdrop_filter_effect6)?>px);
+                }
+            </style>
+
+            <filter id="eael-glass-distortion3-<?php echo esc_attr( $element->get_id() ); ?>" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox">
+                <feTurbulence type="fractalNoise" baseFrequency="0.003 0.007" numOctaves="1" result="turbulence" />
+                <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="200" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            
+			<filter id="eael-glass-distortion4-<?php echo esc_attr( $element->get_id() ); ?>" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="<?php echo esc_attr( $freq_effect4 . ' ' . $freq_effect4 ); ?>" numOctaves="2" seed="92" result="noise" />
+                <feGaussianBlur in="noise" stdDeviation="0.02" result="blur" />
+                <feDisplacementMap in="SourceGraphic" in2="blur" scale="<?php echo esc_attr( $strength_effect4 ); ?>" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            
+            <filter id="eael-glass-distortion5-<?php echo esc_attr( $element->get_id() ); ?>" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="<?php echo esc_attr( $freq_effect5 . ' ' . $freq_effect5 ); ?>" numOctaves="1" seed="9000" result="noise" />
+                <feGaussianBlur in="noise" stdDeviation="0.1" result="blurred" />
+                <feDisplacementMap in="SourceGraphic" in2="blurred" scale="<?php echo esc_attr( $strength_effect5 ); ?>" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+
+            <filter id="eael-glass-distortion6-<?php echo esc_attr( $element->get_id() ); ?>">
+                <feTurbulence type="turbulence" baseFrequency="<?php echo esc_attr( $freq_effect6 ); ?>" numOctaves="3" result="turbulence"/>
+                <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="<?php echo esc_attr( $strength_effect6 ); ?>" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+			
+        </svg>
+        <?php
+    }
+
+    /**
+     * Noise Distortion Settings for widget.
+     * @param mixed $obj
+     * @return void
+     */
+
+    public function eael_wd_liquid_glass_effect_noise_refraction( $obj, $effect, $default_value, $range ) {
+        $obj->add_control(
+			'eael_wd_liquid_glass_effect_noise_freq_'.$effect,
+			[
+				'label' => esc_html__( 'Refraction', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => $range,
+				],
+				'default' => [
+					'size' => $default_value,
+				],
+				'condition' => [
+					'eael_wd_liquid_glass_effect_switch' => 'yes',
+					'eael_wd_liquid_glass_effect' => $effect,
+				],
+			]
+		);
+    }
+
+    public function eael_wd_liquid_glass_effect_noise_depth( $obj, $effect, $default_value ) {
+        $obj->add_control(
+			'eael_wd_liquid_glass_effect_noise_strength_'.$effect,
+			[
+				'label' => esc_html__( 'Depth', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 200,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'size' => $default_value,
+				],
+				'condition' => [
+					'eael_wd_liquid_glass_effect_switch' => 'yes',
+					'eael_wd_liquid_glass_effect' => $effect,
+				],
+			]
+		);
+    }
+
+    public function eael_wd_liquid_glass_effect_noise_settings( $obj ) {
+        $obj->add_control(
+			'eael_wd_liquid_glass_effect_noise_settings',
+			[
+				'label'     => esc_html__( 'Noise Distortion Settings', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+				'condition' => [
+					'eael_wd_liquid_glass_effect_switch' => 'yes',
+					'eael_wd_liquid_glass_effect' => ['effect4', 'effect5', 'effect6'],
+				]
+			]
+		);
+
+        $this->eael_wd_liquid_glass_effect_noise_refraction( $obj, 'effect4', 0.009, [
+						'min'  => 0,
+						'max'  => 0.02,
+						'step' => 0.001,
+					] );
+        $this->eael_wd_liquid_glass_effect_noise_refraction( $obj, 'effect5', 1.2, [
+						'min'  => 0,
+						'max'  => 5,
+						'step' => 0.001,
+					] );
+        $this->eael_wd_liquid_glass_effect_noise_refraction( $obj, 'effect6', 0.02, [
+						'min'  => 0,
+						'max'  => 0.02,
+						'step' => 0.001,
+					] );
+
+        $this->eael_wd_liquid_glass_effect_noise_depth( $obj, 'effect4', 77 );
+        $this->eael_wd_liquid_glass_effect_noise_depth( $obj, 'effect5', 70 );
+        $this->eael_wd_liquid_glass_effect_noise_depth( $obj, 'effect6', 30 );
+    }
+
+    public function eael_wd_liquid_glass_effect_svg_pro( $element, $settings, $class_name ) {
+        if( $settings['eael_wd_liquid_glass_effect_switch'] !== 'yes' ) {
+            return;
+        }
+        
+        $freq_effect4 = $settings['eael_wd_liquid_glass_effect_noise_freq_effect4']['size'] ?? 0.008;
+        $strength_effect4 = $settings['eael_wd_liquid_glass_effect_noise_strength_effect4']['size'] ?? 77;
+
+        $freq_effect5 = $settings['eael_wd_liquid_glass_effect_noise_freq_effect5']['size'] ?? 1.008;
+        $strength_effect5 = $settings['eael_wd_liquid_glass_effect_noise_strength_effect5']['size'] ?? 77;
+        
+        $freq_effect6 = $settings['eael_wd_liquid_glass_effect_noise_freq_effect6']['size'] ?? 0.02;
+        $strength_effect6 = $settings['eael_wd_liquid_glass_effect_noise_strength_effect6']['size'] ?? 30;
+        ?>
+        
+        <svg style="display: none">
+            <style>
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_wd_liquid_glass-effect4 <?php echo esc_attr( $class_name ); ?>::before {
+                    filter: url(#eael-glass-distortion4-<?php echo esc_attr( $element->get_id() ); ?>);
+                }
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_wd_liquid_glass-effect5 <?php echo esc_attr( $class_name ); ?>::before {
+                    filter: url(#eael-glass-distortion5-<?php echo esc_attr( $element->get_id() ); ?>);
+                }
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_wd_liquid_glass-effect6 <?php echo esc_attr( $class_name ); ?>::before {
+                    filter: url(#eael-glass-distortion6-<?php echo esc_attr( $element->get_id() ); ?>);
+                }
+            </style>
+            
+			<filter id="eael-glass-distortion4-<?php echo esc_attr( $element->get_id() ); ?>" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="<?php echo esc_attr( $freq_effect4 . ' ' . $freq_effect4 ); ?>" numOctaves="2" seed="92" result="noise" />
+                <feGaussianBlur in="noise" stdDeviation="0.02" result="blur" />
+                <feDisplacementMap in="SourceGraphic" in2="blur" scale="<?php echo esc_attr( $strength_effect4 ); ?>" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            
+            <filter id="eael-glass-distortion5-<?php echo esc_attr( $element->get_id() ); ?>" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="<?php echo esc_attr( $freq_effect5 . ' ' . $freq_effect5 ); ?>" numOctaves="1" seed="9000" result="noise" />
+                <feGaussianBlur in="noise" stdDeviation="0.1" result="blurred" />
+                <feDisplacementMap in="SourceGraphic" in2="blurred" scale="<?php echo esc_attr( $strength_effect5 ); ?>" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+
+            <filter id="eael-glass-distortion6-<?php echo esc_attr( $element->get_id() ); ?>">
+                <feTurbulence type="turbulence" baseFrequency="<?php echo esc_attr( $freq_effect6 ); ?>" numOctaves="3" result="turbulence"/>
+                <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="<?php echo esc_attr( $strength_effect6 ); ?>" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+			
+        </svg>
+        <?php
+    }
+
+    /**
+     * Liquid Glass Effect noise distortion settings for flip box rear effect.
+     * 
+     */
+    public function eael_wd_liquid_glass_effect_noise_refraction_rear( $obj, $effect, $default_value, $range ) {
+        $obj->add_control(
+			'eael_wd_liquid_glass_effect_noise_freq_rear_'.$effect,
+			[
+				'label' => esc_html__( 'Refraction', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => $range,
+				],
+				'default' => [
+					'size' => $default_value,
+				],
+				'condition' => [
+					'eael_wd_liquid_glass_effect_switch_rear' => 'yes',
+					'eael_wd_liquid_glass_effect_rear' => $effect,
+				],
+			]
+		);
+    }
+
+    public function eael_wd_liquid_glass_effect_noise_depth_rear( $obj, $effect, $default_value ) {
+        $obj->add_control(
+			'eael_wd_liquid_glass_effect_noise_strength_rear_'.$effect,
+			[
+				'label' => esc_html__( 'Depth', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 200,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'size' => $default_value,
+				],
+				'condition' => [
+					'eael_wd_liquid_glass_effect_switch_rear' => 'yes',
+					'eael_wd_liquid_glass_effect_rear' => $effect,
+				],
+			]
+		);
+    }
+
+    public function eael_wd_liquid_glass_effect_noise_settings_back( $obj ) {
+        $obj->add_control(
+			'eael_wd_liquid_glass_effect_noise_settings_back',
+			[
+				'label'     => esc_html__( 'Noise Distortion Settings', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+				'condition' => [
+					'eael_wd_liquid_glass_effect_switch_rear' => 'yes',
+					'eael_wd_liquid_glass_effect_rear' => ['effect4', 'effect5', 'effect6'],
+				]
+			]
+		);
+
+        $this->eael_wd_liquid_glass_effect_noise_refraction_rear( $obj, 'effect4', 0.009, [
+            'min'  => 0,
+            'max'  => 0.02,
+            'step' => 0.001,
+        ] );
+        $this->eael_wd_liquid_glass_effect_noise_refraction_rear( $obj, 'effect5', 1.2, [
+            'min'  => 0,
+            'max'  => 5,
+            'step' => 0.001,
+        ] );
+        $this->eael_wd_liquid_glass_effect_noise_refraction_rear( $obj, 'effect6', 0.02, [
+            'min'  => 0,
+            'max'  => 0.02,
+            'step' => 0.001,
+        ] );
+
+        $this->eael_wd_liquid_glass_effect_noise_depth_rear( $obj, 'effect4', 77 );
+        $this->eael_wd_liquid_glass_effect_noise_depth_rear( $obj, 'effect5', 70 );
+        $this->eael_wd_liquid_glass_effect_noise_depth_rear( $obj, 'effect6', 30 );
+    }
+    public function eael_wd_liquid_glass_effect_svg_pro_back( $element, $settings, $class_name ) {
+        if( $settings['eael_wd_liquid_glass_effect_switch_rear'] !== 'yes' ) {
+            return;
+        }
+
+        $freq_effect4 = $settings['eael_wd_liquid_glass_effect_noise_freq_rear_effect4']['size'] ?? 0.008;
+        $strength_effect4 = $settings['eael_wd_liquid_glass_effect_noise_strength_rear_effect4']['size'] ?? 77;
+
+        $freq_effect5 = $settings['eael_wd_liquid_glass_effect_noise_freq_rear_effect5']['size'] ?? 1.008;
+        $strength_effect5 = $settings['eael_wd_liquid_glass_effect_noise_strength_rear_effect5']['size'] ?? 77;
+        
+        $freq_effect6 = $settings['eael_wd_liquid_glass_effect_noise_freq_rear_effect6']['size'] ?? 0.02;
+        $strength_effect6 = $settings['eael_wd_liquid_glass_effect_noise_strength_rear_effect6']['size'] ?? 30;
+        ?>
+        
+        <svg style="display: none">
+            <style>
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_wd_liquid_glass_rear-effect4 <?php echo esc_attr( $class_name ); ?>::before {
+                    filter: url(#eael-glass-distortion4-rear-<?php echo esc_attr( $element->get_id() ); ?>);
+                }
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_wd_liquid_glass_rear-effect5 <?php echo esc_attr( $class_name ); ?>::before {
+                    filter: url(#eael-glass-distortion5-rear-<?php echo esc_attr( $element->get_id() ); ?>);
+                }
+                [data-id="<?php echo esc_attr( $element->get_id() ); ?>"].eael_wd_liquid_glass_rear-effect6 <?php echo esc_attr( $class_name ); ?>::before {
+                    filter: url(#eael-glass-distortion6-rear-<?php echo esc_attr( $element->get_id() ); ?>);
+                }
+            </style>
+            
+			<filter id="eael-glass-distortion4-rear-<?php echo esc_attr( $element->get_id() ); ?>" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="<?php echo esc_attr( $freq_effect4 . ' ' . $freq_effect4 ); ?>" numOctaves="2" seed="92" result="noise" />
+                <feGaussianBlur in="noise" stdDeviation="0.02" result="blur" />
+                <feDisplacementMap in="SourceGraphic" in2="blur" scale="<?php echo esc_attr( $strength_effect4 ); ?>" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+            
+            <filter id="eael-glass-distortion5-rear-<?php echo esc_attr( $element->get_id() ); ?>" x="0%" y="0%" width="100%" height="100%">
+                <feTurbulence type="fractalNoise" baseFrequency="<?php echo esc_attr( $freq_effect5 . ' ' . $freq_effect5 ); ?>" numOctaves="1" seed="9000" result="noise" />
+                <feGaussianBlur in="noise" stdDeviation="0.1" result="blurred" />
+                <feDisplacementMap in="SourceGraphic" in2="blurred" scale="<?php echo esc_attr( $strength_effect5 ); ?>" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+
+            <filter id="eael-glass-distortion6-rear-<?php echo esc_attr( $element->get_id() ); ?>">
+                <feTurbulence type="turbulence" baseFrequency="<?php echo esc_attr( $freq_effect6 ); ?>" numOctaves="3" result="turbulence"/>
+                <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="<?php echo esc_attr( $strength_effect6 ); ?>" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+			
+        </svg>
+        <?php
+    }
+
+    // Advanced Tabs Liquid Glass Effect
+    public function eael_adv_tab_liquid_glass_effect_tab_bar( $obj ) {
+        $obj->add_control(
+			'eael_adv_tabs_tab_color_glassey_bar',
+			[
+				'label'     => esc_html__( 'Liquid Glass Style', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+			]
+		);
+
+        $obj->add_control(
+			'eael_adv_tabs_tab_color_glassey_bar_border',
+			[
+				'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'custom' ],
+				'default'    => [
+					'top'      => 30,
+					'right'    => 30,
+					'bottom'   => 30,
+					'left'     => 30,
+					'unit'     => 'px',
+					'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-tabs-nav.eael-tabs-glassey' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+			]
+		);
+
+        $obj->add_control(
+			'eael_adv_tabs_tab_color_glassey_bar_padding',
+			[
+				'label'      => esc_html__( 'Padding', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'custom' ],
+				'default'    => [
+					'top'      => 5,
+					'right'    => 5,
+					'bottom'   => 5,
+					'left'     => 5,
+					'unit'     => 'px',
+					'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-tabs-nav.eael-tabs-glassey' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+                'condition' => [ 'eael_adv_tab_new_style' => 'glassey' ],
+			]
+		);
+
+        $obj->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'           => 'eael_adv_tabs_tab_color_glassey_tab_bar_bg',
+                'types'          => ['classic', 'gradient'],
+                'selector'       => '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey',
+                'fields_options' => [
+                    'background' => [
+                        'label'   => esc_html__('Background', 'essential-addons-elementor'),
+                        'default' => 'classic',
+                    ],
+                    'color' => [
+                        'default' => '#101010',
+                    ],
+                ],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'           => 'eael_adv_tabs_tab_color_glassey_tab_bar_bg_box_shadow',
+				'selector'       => '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey',
+                'fields_options' => [
+                    'box_shadow_type' => [
+                        'default' =>'yes',
+                    ],
+                    'box_shadow' => [
+                        'default'    => [
+                            'horizontal' => 0,
+                            'vertical'   => 0,
+                            'blur'       => 24,
+                            'spread'     => 12,
+                            'color'      => '#5C5B5BF5',
+                        ]
+                    ],
+                    'box_shadow_position' => [
+                        'default' => 'inset',
+                    ],
+				],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+			]
+		);
+
+        // Normar Hover Active Tab Bar
+        $obj->start_controls_tabs('eael_adv_tabs_header_tabs_glassey');
+        $obj->start_controls_tab(
+            'eael_adv_tabs_header_normal_glassey', 
+            [
+                'label'     => esc_html__('Normal', 'essential-addons-elementor'),
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_control(
+        'eael_adv_tabs_tab_color_glassey_normal',
+        [
+                'label'     => esc_html__('Background Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#f1f1f100',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'      => 'eael_adv_tabs_tab_bgtype_glassey',
+                'types'     => ['classic', 'gradient'],
+                'selector'  => '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li.eael-tab-nav-item',
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_control(
+            'eael_adv_tabs_tab_text_color_glassey',
+            [
+                'label'     => esc_html__('Text Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#DBD8D8',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_control(
+            'eael_adv_tabs_tab_icon_color_glassey',
+            [
+                'label'     => esc_html__('Icon Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#DBD8D8',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li i' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li svg' => 'fill: {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tabs_icon_show' => 'yes',
+                    'eael_adv_tab_new_style'  => 'glassey',
+                ],
+            ]
+        );
+        $obj->end_controls_tab();
+
+        // Hover State Tab
+        $obj->start_controls_tab(
+            'eael_adv_tabs_header_hover_glassey', 
+            [
+                'label'     => esc_html__('Hover', 'essential-addons-elementor'),
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_control(
+        'eael_adv_tabs_tab_color_glassey_hover',
+        [
+                'label'     => esc_html__('Tab Background Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#f1f1f100',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li:hover' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'      => 'eael_adv_tabs_tab_bgtype_hover_glassey',
+                'types'     => ['classic', 'gradient'],
+                'selector'  => '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li.eael-tab-nav-item:hover',
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+        
+        $obj->add_control(
+            'eael_adv_tabs_tab_text_color_hover_glassey',
+            [
+                'label'     => esc_html__('Text Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#FFF',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li:hover' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+        
+        $obj->add_control(
+            'eael_adv_tabs_tab_icon_color_hover_glassey',
+            [
+                'label'     => esc_html__('Icon Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#FFF',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li:hover > i'   => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li:hover > svg' => 'fill : {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tabs_icon_show' => 'yes',
+                ],
+            ]
+        );
+        $obj->end_controls_tab();
+
+        // Active State Tab
+        $obj->start_controls_tab(
+            'eael_adv_tabs_header_active_glassey', 
+            [
+                'label'     => esc_html__('Active', 'essential-addons-elementor'),
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ],
+        );
+
+        $obj->add_control(
+            'eael_adv_tabs_tab_color_glassey_active',
+            [
+                'label'     => esc_html__('Tab Background Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#F7F1F124',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul:after' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name'      => 'eael_adv_tabs_tab_bgtype_active_glassey',
+                'types'     => ['classic', 'gradient'],
+                'selector'  => '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li.active',
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_control(
+            'eael_adv_tabs_tab_text_color_active_glassey',
+            [
+                'label'     => esc_html__('Text Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#D1AC02',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li.active' => 'color: {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_control(
+            'eael_adv_tabs_tab_icon_color_active_glassey',
+            [
+                'label'     => esc_html__('Icon Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#D1AC02',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li.active > i' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul li.active > svg' => 'fill: {{VALUE}};',
+                ],
+                'condition' => [
+                    'eael_adv_tabs_icon_show' => 'yes',
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->add_responsive_control(
+            'eael_adv_tabs_tab_border_active_glassey',
+            [
+                'label'      => esc_html__('Border Radius', 'essential-addons-elementor'),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'default'    => [
+                    'top'      => 25,
+                    'right'    => 25,
+                    'bottom'   => 25,
+                    'left'     => 25,
+                    'unit'     => 'px',
+                    'isLinked' => true,
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .eael-advance-tabs .eael-tabs-nav.eael-tabs-glassey > ul:after' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'eael_adv_tab_new_style' => 'glassey',
+                ],
+            ]
+        );
+
+        $obj->end_controls_tab();
+        $obj->end_controls_tabs();
+
+    }
+
+    // Filter for Advanced Tabs Liquid Glass Class
+    public function eael_adv_tab_glassey_class( $class, $style ) {
+        if ( $style === 'glassey' ) {
+            return 'eael-tabs-glassey';
+        }
+        return $class;
+    }
+
+    // Advanced Accordion Media Type
+    public function eael_adv_accordion_media_type_controls( $obj ) {
+        $obj->start_controls_section(
+            'eael_adv_accordion_media_type_settings',
+            [
+                'label'     => esc_html__( 'Content Settings', 'essential-addons-elementor' ),
+                'tab'       => Controls_Manager::TAB_CONTENT,
+                'condition' => [
+                    'eael_adv_accordion_type' => 'accordion_media',
+                ],
+            ]
+        );
+
+        $repeater = new Repeater();
+
+        $repeater->add_control(
+            'eael_adv_accordion_media_tab_default_active',
+            [
+                'label'        => esc_html__('Active as Default', 'essential-addons-elementor'),
+                'type'         => Controls_Manager::SWITCHER,
+                'default'      => 'no',
+                'return_value' => 'yes',
+            ]
+        );
+
+        $repeater->add_control(
+            'eael_adv_accordion_media_tab_icon_show',
+            [
+                'label'        => esc_html__('Enable Tab Icon', 'essential-addons-elementor'),
+                'type'         => Controls_Manager::SWITCHER,
+                'default'      => 'yes',
+                'return_value' => 'yes',
+            ]
+        );
+
+        $repeater->start_controls_tabs( 'tab_icons_repeater' );
+
+		$repeater->start_controls_tab( 'opened_tab', 
+            [ 
+                'label' => esc_html__( 'Opened Tab', 'essential-addons-elementor' ),
+                'condition' => [
+                    'eael_adv_accordion_media_tab_icon_show' => 'yes',
+                ],
+            ]
+        );
+
+        $repeater->add_control(
+            'eael_adv_accordion_media_tab_title_icon_opened',
+            [
+                'label'            => esc_html__('Icon', 'essential-addons-elementor'),
+                'type'             => Controls_Manager::ICONS,
+                'fa4compatibility' => 'eael_adv_accordion_tab_title_icon_opened',
+                'default'          => [
+                    'value'   => 'fas fa-minus',
+                    'library' => 'fa-solid',
+                ],
+                'condition' => [
+                    'eael_adv_accordion_media_tab_icon_show' => 'yes',
+                ],
+            ]
+        );
+
+		$repeater->end_controls_tab();
+
+        $repeater->start_controls_tab( 'closed_tab', 
+            [ 
+                'label' => esc_html__( 'Closed Tab', 'essential-addons-elementor' ),
+                'condition' => [
+                    'eael_adv_accordion_media_tab_icon_show' => 'yes',
+                ],
+            ]
+        );
+
+        $repeater->add_control(
+            'eael_adv_accordion_media_tab_title_icon_closed',
+            [
+                'label'            => esc_html__('Icon', 'essential-addons-elementor'),
+                'type'             => Controls_Manager::ICONS,
+                'fa4compatibility' => 'eael_adv_accordion_tab_title_icon',
+                'default'          => [
+                    'value' => 'fas fa-plus',
+                    'library' => 'fa-solid',
+                ],
+                'condition' => [
+                    'eael_adv_accordion_media_tab_icon_show' => 'yes',
+                ],
+            ]
+        );
+
+		$repeater->end_controls_tab();
+
+		$repeater->end_controls_tabs();
+
+        $repeater->add_control(
+            'eael_adv_accordion_media_type_tab_title',
+            [
+                'label'       => esc_html__( 'Tab Title', 'essential-addons-elementor' ),
+                'label_block' => true,
+                'type'        => Controls_Manager::TEXT,
+                'default'     => esc_html__( 'Tab Title', 'essential-addons-elementor' ),
+                'dynamic'     => [ 'active' =>true ],
+                'ai'          => [ 'active' => true ],
+            ]
+        );
+
+        $repeater->add_control(
+            'eael_adv_accordion_media_type_tab_content',
+            [
+                'name'      => 'eael_adv_accordion_media_type_tab_content',
+                'label'     => esc_html__('Tab Content', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::WYSIWYG,
+                'default'   => esc_html__('Lorem ipsum dolor sit amet, consectetur adipisicing elit. Optio, neque qui velit. Magni dolorum quidem ipsam eligendi, totam, facilis laudantium cum accusamus ullam voluptatibus commodi numquam, error, est. Ea, consequatur.', 'essential-addons-elementor'),
+                'dynamic'   => [ 'active' => true ],
+                // 'condition' => [
+                //     'eael_adv_accordion_text_type' => 'content',
+                // ],
+            ]
+        );
+
+        $repeater->add_control(
+			'eael_adv_accordion_choose_media_type',
+			[
+				'label'   => esc_html__( 'Media Type', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => [
+					'image' => [
+						'title' => esc_html__( 'Image', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-image-bold',
+					],
+					'video' => [
+						'title' => esc_html__( 'Video', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-video-playlist',
+					],
+				],
+				'default' => 'image',
+			]
+		);
+
+        $repeater->add_control(
+			'eael_adv_accordion_media_type_media',
+			[
+				'label'       => esc_html__( 'Choose Image', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::MEDIA,
+                'media_types' => [ 'image', 'svg' ],
+                'dynamic'     => [ 'active' => false ],
+                'ai'          => [ 'active' => false ],
+                'default'     => [
+					'url' => EAEL_PLUGIN_URL . '/assets/front-end/img/eael-default-placeholder.png',
+				],
+                'condition'   => [
+                    'eael_adv_accordion_choose_media_type' => 'image',
+                ],
+			]
+		);
+
+        $repeater->add_control(
+			'eael_adv_accordion_media_type_video',
+			[
+				'label'       => esc_html__( 'Choose Video', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::MEDIA,
+                'media_types' => [ 'video' ],
+                'dynamic'     => [ 'active' => false ],
+                'ai'          => [ 'active' => false ],
+                'condition'   => [
+                    'eael_adv_accordion_choose_media_type' => 'video',
+                ],
+			]
+		);
+
+        $repeater->add_responsive_control(
+        'eael_adv_accordion_media_width',
+            [
+                'label' => esc_html__( 'Media Size', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'vw', 'rem', 'custom' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 5,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'default' => [
+                    'unit' => '%',
+                    'size' => 100,
+                ],
+                // 'condition'   => [
+                //     'eael_adv_accordion_choose_media_type' => 'image',
+                // ],
+                'selectors' => [
+                    '{{WRAPPER}} {{CURRENT_ITEM}}.eael-accordion_media-image.active' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+
+        $obj->add_control(
+            'eael_adv_accordion_media_type_tab',
+            [
+                'type'        => Controls_Manager::REPEATER,
+                'seperator'   => 'before',
+                'default'     => [
+                    [
+                        'eael_adv_accordion_media_type_tab_title' => esc_html__('Accordion Tab Title 1', 'essential-addons-elementor'),
+                        'eael_adv_accordion_media_type_media' => [
+                            'url' => EAEL_PLUGIN_URL . '/assets/front-end/img/eael-default-placeholder.png',
+                        ]
+                    ],
+                    [
+                        'eael_adv_accordion_media_type_tab_title' => esc_html__('Accordion Tab Title 2', 'essential-addons-elementor'),
+                        'eael_adv_accordion_media_type_media' => [
+                            'url' => EAEL_PLUGIN_URL . '/assets/front-end/img/eael-default-placeholder.png',
+                        ]
+                    ],
+                    [
+                        'eael_adv_accordion_media_type_tab_title' => esc_html__('Accordion Tab Title 3', 'essential-addons-elementor'),
+                        'eael_adv_accordion_media_type_media' => [
+                            'url' => EAEL_PLUGIN_URL . '/assets/front-end/img/eael-default-placeholder.png',
+                        ]
+                    ],
+                ],
+                'fields' => $repeater->get_controls(),
+                'title_field' => '{{eael_adv_accordion_media_type_tab_title}}',
+            ]
+        );
+
+        $obj->end_controls_section();
+    }
+
+    /**
+     * Accordion title toggle iocns
+     * @param mixed $settings
+     * @return void
+     */
+    protected function eael_adv_accordion_media_icon( $settings ) {
+        if ( $settings['eael_adv_accordion_media_tab_icon_show'] === 'yes' ) {
+            ?>
+            <div class="eael-accordion_media-icon">
+                <?php 
+                if ( 'svg' === $settings['eael_adv_accordion_media_tab_title_icon_closed']['library'] ) {
+                    echo '<div class="close">';
+                    Icons_Manager::render_icon( $settings['eael_adv_accordion_media_tab_title_icon_closed'] );
+                    echo '</div>';
+                }else{
+                    echo '<div class="close">';
+                    Icons_Manager::render_icon( $settings['eael_adv_accordion_media_tab_title_icon_closed'], [ 'aria-hidden' => 'true' ] );
+                    echo '</div>';
+                }
+
+                if ( 'svg' === $settings['eael_adv_accordion_media_tab_title_icon_opened']['library'] ) {
+                    echo '<div class="open">';
+                    Icons_Manager::render_icon( $settings['eael_adv_accordion_media_tab_title_icon_opened'] );
+                    echo '</div>';
+                }else{
+                    echo '<div class="open">';
+                    Icons_Manager::render_icon( $settings['eael_adv_accordion_media_tab_title_icon_opened'], [ 'aria-hidden' => 'true' ] );
+                    echo '</div>';
+                }
+                ?>
+            </div>
+            <?php
+        }
+    }
+
+    public function eael_adv_accordion_media_type( $settings, $obj ){
+        ?>
+        <div class="eael-accordion_media-wrapper">
+            <!-- Left side - Features -->
+            <div class="eael-accordion_media-lists" data-duration="<?php echo esc_attr( $settings['eael_accordion_media_custom_animation_duration']['size'] ); ?>">
+                <?php 
+                foreach ( $settings['eael_adv_accordion_media_type_tab'] as $index => $tab ) {
+                    $tab_count     = $index + 1;
+                    $tab_title_key = 'ab_title_setting_key_'.$tab_count;
+                    $obj->add_render_attribute($tab_title_key, [
+                        'class'         => 'eael-accordion_media-list ' . ( $tab_count === 1 ? 'active' : '' ),
+                        'data-feature'      => $tab_count,
+                    ]);
+                    ?>
+                    <div <?php $obj->print_render_attribute_string( $tab_title_key ); ?>>
+                        <!-- Icon -->
+                        <?php $this->eael_adv_accordion_media_icon( $tab ); ?>
+
+                        <div class="eael-accordion_media-content">
+                            <?php 
+                                if ( !empty( $tab['eael_adv_accordion_media_type_tab_title'] ) ) {
+                                    $title_tag = Helper::eael_validate_html_tag( $settings['eael_adv_accordion_title_tag'] );
+                                    $title = '<' . $title_tag  . ' class="eael-accordion_media-title">' . $tab['eael_adv_accordion_media_type_tab_title'] . '</' . $title_tag . '>';
+                                    echo wp_kses( $title, Helper::eael_allowed_tags() );
+                                }
+                            ?>
+                            <div class="eael-accordion_media-description">
+                                <?php 
+                                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                                    echo wp_kses_post( $tab['eael_adv_accordion_media_type_tab_content'] );
+                                ?>
+                            </div>
+                        </div>
+                    </div>
+                    <?php
+                }
+                ?>
+
+            </div>
+
+            <!-- Right side - Image Viewer -->
+            <div class="eael-accordion_media-images" data-duration="<?php echo esc_attr( $settings['eael_accordion_media_custom_animation_duration']['size'] ); ?>">
+                <?php 
+                    foreach ( $settings['eael_adv_accordion_media_type_tab'] as $index => $tab_image ) {
+                        $tab_count     = $index + 1;
+                        $tab_image_key = 'ab_image_setting_key_'.$tab_count;
+                        if ( $tab_image['eael_adv_accordion_choose_media_type'] === 'image' ) {
+                            $obj->add_render_attribute($tab_image_key, [
+                                'class'        => 'elementor-repeater-item-'. esc_attr( $tab_image['_id'] ) .' '.'eael-accordion_media-image ' . ( $tab_count === 1 ? 'active': '' ),
+                                'data-feature' => $tab_count,
+                                'src'          => esc_url( $tab_image['eael_adv_accordion_media_type_media']['url'] ),
+                                'alt'          => esc_attr( $tab_image['eael_adv_accordion_media_type_tab_title'] ),
+                            ]);
+                            ?>
+                            <img <?php $obj->print_render_attribute_string( $tab_image_key ); ?> />
+                            <?php
+                        } elseif ( $tab_image['eael_adv_accordion_choose_media_type'] === 'video' ) {
+                            ?>
+                            <video playsinline autoplay muted loop class="<?php echo esc_attr('elementor-repeater-item-'. esc_attr( $tab_image['_id'] ) .' '.'eael-accordion_media-image ' . ($tab_count === 1 ? 'active' : '')); ?>" src="<?php echo esc_url( $tab_image['eael_adv_accordion_media_type_video']['url'] ); ?>"></video>
+                            <?php
+                        }
+                    }
+                ?>
+            </div>
+        </div>
+        <?php
     }
 }

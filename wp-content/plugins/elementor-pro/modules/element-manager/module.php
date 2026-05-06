@@ -19,12 +19,11 @@ class Module extends Module_Base {
 
 	public function __construct() {
 		parent::__construct();
-		
-		// Bypass the license check
+
 		// TODO: Should we move this to the `is_active` method?
-		// if ( ! API::is_licence_has_feature( static::LICENSE_FEATURE_NAME ) ) {
-		// 	return;
-		// }
+		if ( ! API::is_licence_has_feature( static::LICENSE_FEATURE_NAME ) ) {
+			return;
+		}
 
 		add_filter( 'elementor/document/config', function( $additional_config, $main_id ) {
 			$elements_restricted_roles = Options::get_role_restrictions();

@@ -60,7 +60,13 @@ class Lightbox extends Widget_Base
             return false;
         }
 
-		$content_type       = $this->get_settings('eael_lightbox_type');
+        $settings = $this->get_data( 'settings' );
+
+        if ( empty( $settings ) || ! is_array( $settings ) ) {
+            return false;
+        }
+
+		$content_type       = sanitize_text_field( $settings['eael_lightbox_type'] ?? '' );
 		$is_dynamic_content = 'lightbox_type_template' === $content_type;
 
         return $is_dynamic_content;
@@ -121,6 +127,13 @@ class Lightbox extends Widget_Base
 		 */
 
 		$this->style_button();
+
+		/**
+		 * Style Tab: Text Link
+		 * -------------------------------------------------
+		 */
+
+		$this->style_text_link();
 
 		/**
 		 * Style Tab: Content Styles
@@ -255,13 +268,13 @@ class Lightbox extends Widget_Base
 		$this->add_control(
 			'popup_lightbox_title',
 			[
-				'label'             => __('Enable Title', 'essential-addons-elementor'),
-				'type'              => Controls_Manager::SWITCHER,
-				'default'           => '',
-				'label_on'          => __('Yes', 'essential-addons-elementor'),
-				'label_off'         => __('No', 'essential-addons-elementor'),
-				'return_value'      => 'yes',
-				'condition'             => [
+				'label'        => __('Enable Title', 'essential-addons-elementor'),
+				'type'         => Controls_Manager::SWITCHER,
+				'default'      => '',
+				'label_on'     => __('Yes', 'essential-addons-elementor'),
+				'label_off'    => __('No', 'essential-addons-elementor'),
+				'return_value' => 'yes',
+				'condition'    => [
 					'eael_lightbox_type'  => ['lightbox_type_content','lightbox_type_custom_html'],
 				],
 			]
@@ -270,16 +283,70 @@ class Lightbox extends Widget_Base
 		$this->add_control(
 			'title',
 			[
-				'label'                 => __('Title', 'essential-addons-elementor'),
-				'type'                  => Controls_Manager::TEXT,
-				'default'               => __('Lightbox Title', 'essential-addons-elementor'),
-				'condition'             => [
-					'popup_lightbox_title'  => 'yes',
-					'eael_lightbox_type'  => ['lightbox_type_content','lightbox_type_custom_html'],
+				'label'     => __('Title', 'essential-addons-elementor'),
+				'type'      => Controls_Manager::TEXT,
+				'default'   => __('Lightbox Title', 'essential-addons-elementor'),
+				'condition' => [
+					'popup_lightbox_title' => 'yes',
+					'eael_lightbox_type'   => [ 'lightbox_type_content','lightbox_type_custom_html' ],
 				],
-				'dynamic'	=> ['active', true],
+				'dynamic' => ['active', true],
 				'ai' => [
-					'active' => false,
+					'active' => true,
+				],
+			]
+		);
+
+		$this->add_control(
+            'title_html_tag',
+            [
+                'label'       => __('HTML Tag', 'essential-addons-elementor'),
+				'label_block' => true,
+				'type'        => Controls_Manager::CHOOSE,
+				'options'     => [
+					'h1' => [
+						'title' => esc_html__( 'H1', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-editor-h1',
+					],
+					'h2' => [
+						'title' => esc_html__( 'H2', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-editor-h2',
+					],
+					'h3' => [
+						'title' => esc_html__( 'H3', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-editor-h3',
+					],
+					'h4' => [
+						'title' => esc_html__( 'H4', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-editor-h4',
+					],
+					'h5' => [
+						'title' => esc_html__( 'H5', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-editor-h5',
+					],
+					'h6' => [
+						'title' => esc_html__( 'H6', 'essential-addons-elementor' ),
+						'icon'  => 'eicon-editor-h6',
+					],
+					'div' => [
+						'title' => esc_html__( 'Div', 'essential-addons-elementor' ),
+						'text'  => 'div',
+					],
+					'span' => [
+						'title' => esc_html__( 'Span', 'essential-addons-elementor' ),
+						'text'  => 'span',
+					],
+					'p' => [
+						'title' => esc_html__( 'P', 'essential-addons-elementor' ),
+						'text'  => 'P',
+					],
+				],
+                'default'   => 'h2',
+				'toggle'    => false,
+				'separator' => 'after',
+                'condition' => [
+					'popup_lightbox_title' => 'yes',
+					'eael_lightbox_type'   => [ 'lightbox_type_content','lightbox_type_custom_html' ],
 				],
 			]
 		);
@@ -424,6 +491,10 @@ class Lightbox extends Widget_Base
 						'title' => esc_html__( 'Button', 'essential-addons-elementor' ),
 						'icon' => 'eicon-button',
 					],
+					'text' => [
+						'title' => esc_html__( 'Text Link', 'essential-addons-elementor' ),
+						'icon' => 'eicon-text',
+					],
 					'icon' => [
 						'title' => esc_html__( 'Icon', 'essential-addons-elementor' ),
 						'icon' => 'eicon-alert',
@@ -535,10 +606,10 @@ class Lightbox extends Widget_Base
 				'default'     => esc_html__( 'Open Popup', 'essential-addons-elementor' ),
 				'condition'   => [
 					'eael_lightbox_trigger_type' => 'eael_lightbox_trigger_button',
-					'trigger_type'	=> 'button'
+					'trigger_type'	=> ['button', 'text']
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -632,7 +703,7 @@ class Lightbox extends Widget_Base
 					'eael_lightbox_trigger_type'	=> 'eael_lightbox_trigger_pageload',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -649,7 +720,7 @@ class Lightbox extends Widget_Base
 					'eael_lightbox_trigger_type'	=> 'eael_lightbox_trigger_pageload',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -679,7 +750,7 @@ class Lightbox extends Widget_Base
 					'eael_lightbox_trigger_type'	=> 'eael_lightbox_trigger_exit_intent',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -701,7 +772,7 @@ class Lightbox extends Widget_Base
 					'eael_lightbox_trigger_type' => 'eael_lightbox_trigger_external',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -1580,6 +1651,80 @@ class Lightbox extends Widget_Base
 		$this->end_controls_section();
 	}
 
+	public function style_text_link(){
+		$this->start_controls_section(
+			'eael_section_lightbox_text_link_styles',
+			[
+				'label'     => esc_html__('Text Link', 'essential-addons-elementor'),
+				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'eael_lightbox_trigger_type' => 'eael_lightbox_trigger_button',
+					'trigger_type'               => 'text',
+					'eael_lightbox_open_btn!'    => '',
+				]
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'      => 'eael_lightbox_text_link_typography',
+				'global' => [
+					'default' => Global_Typography::TYPOGRAPHY_PRIMARY
+				],
+				'selector'  => '{{WRAPPER}} .eael-trigger-text'
+			]
+		);
+
+		$this->start_controls_tabs('eael_lightbox_text_link_color_tabs');
+
+		$this->start_controls_tab(
+			'text_link_normal_tab',
+			[
+				'label' => esc_html__('Normal', 'essential-addons-elementor'),
+			]
+		);
+
+		$this->add_control(
+			'text_link_color',
+			[
+				'label' => esc_html__('Text Color', 'essential-addons-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#007cba',
+				'selectors' => [
+					'{{WRAPPER}} .eael-trigger-text' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'text_link_hover_tab',
+			[
+				'label' => esc_html__('Hover', 'essential-addons-elementor'),
+			]
+		);
+
+		$this->add_control(
+			'text_link_hover_color',
+			[
+				'label' => esc_html__('Text Color', 'essential-addons-elementor'),
+				'type' => Controls_Manager::COLOR,
+				'default' => '#005a87',
+				'selectors' => [
+					'{{WRAPPER}} .eael-trigger-text:hover' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
+		$this->end_controls_section();
+	}
+
 	public function content_style(){
 		$this->start_controls_section(
 			'eael_section_lightbox_content_styles',
@@ -2138,6 +2283,11 @@ class Lightbox extends Widget_Base
 	                        printf( '<i class="eael-trigger-icon eael-modal-popup-link %1$s %2$s" aria-hidden="true"></i>', esc_attr( $settings['trigger_only_icon'] ), 'eael-modal-popup-link-' . esc_attr( $uniq_id ) );
                         }
 
+					} else if ('text' == $settings['trigger_type']) {
+						echo '<span class="eael-trigger-text eael-modal-popup-link eael-modal-popup-link-' . esc_attr($uniq_id) . '">';
+						echo wp_kses( $settings['eael_lightbox_open_btn'], Helper::eael_allowed_tags() );
+						echo '</span>';
+
 					} else if ('image' == $settings['trigger_type']) {
 						$trigger_image = $settings['trigger_only_image'];
 						if (!empty($trigger_image['url'])) {
@@ -2154,7 +2304,10 @@ class Lightbox extends Widget_Base
 				<?php
 				if ($settings['popup_lightbox_title'] == 'yes' && $settings['title'] != '') : ?>
 					<div class="eael-lightbox-header">
-						<h2 class="eael-lightbox-title"><?php echo wp_kses( $settings['title'], Helper::eael_allowed_tags() ); ?></h2>
+						<?php 
+						$title_tag = Helper::eael_validate_html_tag( $settings['title_html_tag'] );
+						printf( '<%1$s class="eael-lightbox-title">%2$s</%1$s>', esc_html( $title_tag ), wp_kses( $settings['title'], Helper::eael_allowed_tags() ) );
+						?>
 					</div>
 				<?php
 				endif; // if ( $settings['popup_title'] == 'yes' ...)
@@ -2163,8 +2316,7 @@ class Lightbox extends Widget_Base
 					printf('<img src="%1$s" alt="%2$s">', esc_url($popup_image['url']), esc_attr(get_post_meta($popup_image['id'], '_wp_attachment_image_alt', true)));
 				} elseif ('lightbox_type_content' == ($settings['eael_lightbox_type'])) {
                     echo '<div class="eael-lightbox-content">';
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-						echo $this->parse_text_editor( $settings['eael_lightbox_type_content'] );
+						echo $this->parse_text_editor( wp_kses( $settings['eael_lightbox_type_content'], Helper::eael_allowed_tags() ) );
                     echo '</div>';
 				} elseif ('lightbox_type_template' == $settings['eael_lightbox_type']) {
 
@@ -2178,12 +2330,9 @@ class Lightbox extends Widget_Base
 						echo Plugin::$instance->frontend->get_builder_content( $settings['eael_primary_templates'], true );
 					}
 				} else if ('lightbox_type_custom_html' == $settings['eael_lightbox_type']) {
-					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-					echo $this->parse_text_editor( $settings['custom_html'] );
+					echo $this->parse_text_editor( wp_kses( $settings['custom_html'], Helper::eael_allowed_tags() ) );
 				}
 				?>
-
-
 			</div>
 		</div>
 <?php

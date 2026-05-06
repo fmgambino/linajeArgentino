@@ -75,6 +75,10 @@
 	align-items: center;
 	justify-content: center;
 	border-radius: 50%;
+
+	svg, .hotspot-svg-icon {
+	   z-index: 1;
+	}
 }
 
 .eael-single-tooltip p {

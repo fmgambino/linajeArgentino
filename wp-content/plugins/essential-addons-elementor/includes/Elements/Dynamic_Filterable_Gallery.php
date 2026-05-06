@@ -12,6 +12,7 @@ use Elementor\Plugin;
 use \Elementor\Widget_Base;
 use \Essential_Addons_Elementor\Classes\Helper as HelperClass;
 use Essential_Addons_Elementor\Traits\Helper;
+use Essential_Addons_Elementor\Pro\Classes\Helper as HelperClassPro;
 
 if (!defined('ABSPATH')) {
     exit;
@@ -79,17 +80,51 @@ class Dynamic_Filterable_Gallery extends Widget_Base
         $this->start_controls_section(
             'eael_section_fg_settings',
             [
-                'label' => esc_html__('Dynamic Gallery Settings', 'essential-addons-elementor'),
+                'label' => esc_html__('Layout', 'essential-addons-elementor'),
+            ]
+        );
+
+        // $this->add_control(
+        //     'eael_dynamic_template_Layout',
+        //     [
+        //         'label'   => esc_html__('Template Layout', 'essential-addons-elementor'),
+        //         'type'    => Controls_Manager::SELECT,
+        //         'default' => 'default',
+        //         'options' => $this->get_template_list_for_dropdown(),
+        //     ]
+        // );
+
+        $this->add_control(
+            'eael_fg_grid_style',
+            [
+                'label' => esc_html__('Style Preset', 'essential-addons-elementor'),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'hoverer',
+                'options' => $this->get_template_list_for_dropdown(),
+                // 'options' => [
+                //     'eael-hoverer' => esc_html__('Hoverer', 'essential-addons-elementor'),
+                //     'eael-cards' => esc_html__('Cards', 'essential-addons-elementor'),
+                // ],
             ]
         );
 
         $this->add_control(
-            'eael_dynamic_template_Layout',
+            'eael_fg_gallery_layout_mode',
             [
-                'label'   => esc_html__('Template Layout', 'essential-addons-elementor'),
-                'type'    => Controls_Manager::SELECT,
-                'default' => 'default',
-                'options' => $this->get_template_list_for_dropdown(),
+                'label'   => esc_html__('Layout Style', 'essential-addons-elementor'),
+                'type'    => Controls_Manager::CHOOSE,
+                'default' => 'grid',
+                'toggle'  => false,
+                'options' => [
+                    'grid' => [
+                        'title' => esc_html__('Grid', 'essential-addons-elementor'),
+                        'icon' => 'eicon-gallery-grid',
+                    ],
+                    'masonry' => [
+                        'title' => esc_html__('Masonry', 'essential-addons-elementor'),
+                        'icon' => 'eicon-gallery-masonry',
+                    ],
+                ],
             ]
         );
 
@@ -97,7 +132,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
             'eael_fg_filter_duration',
             [
                 'label' => esc_html__('Animation Duration (ms)', 'essential-addons-elementor'),
-                'type' => Controls_Manager::TEXT,
+                'type' => Controls_Manager::NUMBER,
                 'label_block' => false,
                 'default' => 500,
                 'ai' => [
@@ -110,17 +145,35 @@ class Dynamic_Filterable_Gallery extends Widget_Base
             'eael_fg_columns',
             [
                 'label' => __('Columns', 'essential-addons-elementor'),
-                'type' => Controls_Manager::SELECT,
+                'type' => Controls_Manager::CHOOSE,
                 'default' => '3',
                 'tablet_default' => '2',
                 'mobile_default' => '1',
                 'options' => [
-                    '1' => '1',
-                    '2' => '2',
-                    '3' => '3',
-                    '4' => '4',
-                    '5' => '5',
-                    '6' => '6',
+                    '1' => [
+                        'title' => '1',
+                        'text' => '1',
+                    ],
+                    '2' => [
+                        'title' => '2',
+                        'text' => '2',
+                    ],
+                    '3' => [
+                        'title' => '3',
+                        'text' => '3',
+                    ],
+                    '4' => [
+                        'title' => '4',
+                        'text' => '4',
+                    ],
+                    '5' => [
+                        'title' => '5',
+                        'text' => '5',
+                    ],
+                    '6' => [
+                        'title' => '6',
+                        'text' => '6',
+                    ],
                 ],
                 'prefix_class' => 'elementor-grid%s-',
                 'frontend_available' => true,
@@ -137,22 +190,9 @@ class Dynamic_Filterable_Gallery extends Widget_Base
         );
 
         $this->add_control(
-            'eael_fg_gallery_layout_mode',
-            [
-                'label' => esc_html__('Layout Style', 'essential-addons-elementor'),
-                'type' => Controls_Manager::SELECT,
-                'default' => 'grid',
-                'options' => [
-                    'grid' => esc_html__('Grid', 'essential-addons-elementor'),
-                    'masonry' => esc_html__('Masonry', 'essential-addons-elementor'),
-                ],
-            ]
-        );
-
-        $this->add_control(
             'eael_fg_grid_item_height',
             [
-                'label' => esc_html__('Grid item height', 'essential-addons-elementor'),
+                'label' => esc_html__('item height', 'essential-addons-elementor'),
                 'type' => Controls_Manager::SLIDER,
                 'default' => [
                     'size' => 300,
@@ -172,19 +212,6 @@ class Dynamic_Filterable_Gallery extends Widget_Base
             ]
         );
 
-        $this->add_control(
-            'eael_fg_grid_style',
-            [
-                'label' => esc_html__('Item Style', 'essential-addons-elementor'),
-                'type' => Controls_Manager::SELECT,
-                'default' => 'eael-hoverer',
-                'options' => [
-                    'eael-hoverer' => esc_html__('Hoverer', 'essential-addons-elementor'),
-                    'eael-cards' => esc_html__('Cards', 'essential-addons-elementor'),
-                ],
-            ]
-        );
-
 	    $this->add_control(
 		    'eael_dfg_full_image_clickable',
 		    [
@@ -195,7 +222,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
 			    'label_off' => esc_html__('No', 'essential-addons-elementor'),
 			    'return_value' => 'yes',
 			    'condition' => [
-					'eael_fg_grid_style' => 'eael-cards'
+					'eael_fg_grid_style' => [ 'eael-cards', 'cards' ],
 			    ]
 		    ]
 	    );
@@ -203,11 +230,11 @@ class Dynamic_Filterable_Gallery extends Widget_Base
         $this->add_control(
             'eael_show_hover_title',
             [
-                'label' => __('Show Title', 'essential-addons-elementor'),
+                'label' => __('Title', 'essential-addons-elementor'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
-                'label_on' => esc_html__('Yes', 'essential-addons-elementor'),
-                'label_off' => esc_html__('No', 'essential-addons-elementor'),
+                'label_on' => esc_html__('Show', 'essential-addons-elementor'),
+                'label_off' => esc_html__('Hide', 'essential-addons-elementor'),
                 'return_value' => 'yes',
             ]
         );
@@ -215,11 +242,11 @@ class Dynamic_Filterable_Gallery extends Widget_Base
         $this->add_control(
             'eael_show_hover_excerpt',
             [
-                'label' => __('Show Content', 'essential-addons-elementor'),
+                'label' => __('Content', 'essential-addons-elementor'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
-                'label_on' => esc_html__('Yes', 'essential-addons-elementor'),
-                'label_off' => esc_html__('No', 'essential-addons-elementor'),
+                'label_on' => esc_html__('Show', 'essential-addons-elementor'),
+                'label_off' => esc_html__('Hide', 'essential-addons-elementor'),
                 'return_value' => 'yes',
             ]
         );
@@ -241,16 +268,18 @@ class Dynamic_Filterable_Gallery extends Widget_Base
 	                'terms'    => [
 		                [
 			                'name'     => 'eael_fg_grid_style',
-			                'operator' => '==',
-			                'value'    => 'eael-hoverer',
+			                'operator' => 'in',
+			                'value'    => [ 'eael-hoverer', 'hoverer'],
+                            //@todo: after release this need to change oprator 'in' to '===' and "[ 'eael-hoverer', 'hoverer']" to "hoverer"
+                            //@todo: do this to all similar places
 		                ],
 		                [
 			                'relation' => 'and',
 			                'terms'    => [
 				                [
 					                'name'     => 'eael_fg_grid_style',
-					                'operator' => '==',
-					                'value'    => 'eael-cards',
+					                'operator' => 'in',
+					                'value'    => [ 'eael-cards', 'cards' ],
 				                ],
 				                [
 					                'name'     => 'eael_dfg_full_image_clickable',
@@ -311,7 +340,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
         $this->add_control(
             'show_gallery_filter_controls',
             [
-                'label' => __('Show filter controls', 'essential-addons-elementor'),
+                'label' => __('Filter controls', 'essential-addons-elementor'),
                 'type' => Controls_Manager::CHOOSE,
                 'options' => [
                     '1' => [
@@ -338,12 +367,28 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                     'show_gallery_filter_controls' => '1',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
 
-        $post_types = HelperClass::get_allowed_post_types();
+        $this->add_control(
+            'eael_fg_filter_position',
+            [
+                'label' => esc_html__('Filter Position', 'essential-addons-elementor'),
+                'type' => Controls_Manager::SELECT,
+                'default' => 'top',
+                'options' => [
+                    'top' => esc_html__('Top', 'essential-addons-elementor'),
+                    'left' => esc_html__('Left', 'essential-addons-elementor'),
+                ],
+                'condition' => [
+                    'show_gallery_filter_controls' => '1',
+                ],
+            ]
+        );
+
+        $post_types = HelperClass::get_post_types();
         $taxonomies = get_taxonomies([], 'objects');
         $filter_options = [ 'title' => esc_html__( 'Titles', 'essential-addons-elementor' ) ];
         foreach ($taxonomies as $taxonomy => $object) {
@@ -362,6 +407,9 @@ class Dynamic_Filterable_Gallery extends Widget_Base
 				'label_off'    => esc_html__( 'No', 'essential-addons-elementor' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
+                'condition' => [
+                    'show_gallery_filter_controls' => '1',
+                ],
 			]
 		);
 
@@ -435,7 +483,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
               'dynamic' => [ 'active' => true ],
               'default' => __('Read More', 'essential-addons-elementor'),
               'ai' => [
-                'active' => false,
+                'active' => true,
             ],
           ]
         );
@@ -455,11 +503,11 @@ class Dynamic_Filterable_Gallery extends Widget_Base
         $this->add_control(
             'eael_fg_show_popup',
             [
-                'label' => __('Show Popup', 'essential-addons-elementor'),
+                'label' => __('Popup', 'essential-addons-elementor'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'true',
-                'label_on' => esc_html__('Yes', 'essential-addons-elementor'),
-                'label_off' => esc_html__('No', 'essential-addons-elementor'),
+                'label_on' => esc_html__('Show', 'essential-addons-elementor'),
+                'label_off' => esc_html__('Hide', 'essential-addons-elementor'),
                 'return_value' => 'true',
             ]
         );
@@ -551,7 +599,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                     'show_load_more' => '1',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -623,16 +671,16 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                     'terms' => [
                         [
                             'name' => 'eael_fg_grid_style',
-                            'operator' => '==',
-                            'value' => 'eael-cards',
+                            'operator' => 'in',
+                            'value' => ['eael-cards', 'cards'],
                         ],
                         [
                             'relation' => 'and',
                             'terms' => [
                                 [
                                    'name' => 'eael_fg_grid_style',
-                                   'operator' => '==',
-                                   'value' => 'eael-hoverer',
+                                   'operator' => 'in',
+                                   'value' => ['eael-hoverer', 'hoverer'],
                                 ],
                                 [
                                    'name' => 'eael_fg_show_popup',
@@ -693,7 +741,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
 			    'type' => Controls_Manager::HEADING,
 			    'condition' => [
 					'eael_dfg_full_image_clickable' => 'yes',
-				    'eael_fg_grid_style' => 'eael-cards'
+				    'eael_fg_grid_style' => [ 'eael-cards', 'cards' ]
 			    ],
 		    ]
 	    );
@@ -1427,7 +1475,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                     '{{WRAPPER}} .eael-filter-gallery-container .caption .buttons'   => 'text-align:{{VALUE}};'
                 ],
                 'condition' => [
-                    'eael_fg_grid_style' => 'eael-hoverer'
+                    'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
                 ]
             ]
         );
@@ -1439,7 +1487,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                 'type' => Controls_Manager::HEADING,
                 'separator' => 'before',
                 'condition' => [
-                    'eael_fg_grid_style' => 'eael-hoverer'
+                    'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
                 ]
             ]
         );
@@ -1461,7 +1509,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
             [
                 'name' => 'eael_fg_item_caption_title_typography',
                 'selector' => '{{WRAPPER}} .eael-filter-gallery-container .caption .item-content .title, {{WRAPPER}} .eael-filter-gallery-container .caption .item-content .title a',
-                'eael_fg_grid_style' => 'eael-hoverer'
+                'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
             ]
         );
 
@@ -1471,7 +1519,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                 'label' => esc_html__('Caption Content', 'essential-addons-elementor'),
                 'type' => Controls_Manager::HEADING,
                 'separator' => 'before',
-                'eael_fg_grid_style' => 'eael-hoverer'
+                'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
             ]
         );
 
@@ -1482,7 +1530,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .caption .item-content' => 'color: {{VALUE}};',
-                    'eael_fg_grid_style' => 'eael-hoverer'
+                    'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
                 ],
             ]
         );
@@ -1492,7 +1540,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
             [
                 'name' => 'eael_fg_item_caption_content_typography',
                 'selector' => '{{WRAPPER}} .caption .item-content',
-                'eael_fg_grid_style' => 'eael-hoverer'
+                'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
             ]
         );
 
@@ -1502,7 +1550,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                 'label' => esc_html__('Caption Read More', 'essential-addons-elementor'),
                 'type' => Controls_Manager::HEADING,
                 'separator' => 'before',
-                'eael_fg_grid_style' => 'eael-hoverer'
+                'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
             ]
         );
 
@@ -1513,7 +1561,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .caption .item-content .eael_post_excerpt_read_more' => 'color: {{VALUE}};',
-                    'eael_fg_grid_style' => 'eael-hoverer'
+                    'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
                 ],
             ]
         );
@@ -1523,7 +1571,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
             [
                 'name' => 'eael_fg_item_caption_readmore_typography',
                 'selector' => '{{WRAPPER}} .caption .item-content .eael_post_excerpt_read_more',
-                'eael_fg_grid_style' => 'eael-hoverer'
+                'eael_fg_grid_style' => ['eael-hoverer', 'hoverer']
             ]
         );
 
@@ -1687,7 +1735,7 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                 'label' => esc_html__('Item Content Style', 'essential-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
-                    'eael_fg_grid_style' => 'eael-cards',
+                    'eael_fg_grid_style' => [ 'eael-cards', 'cards' ],
                 ],
             ]
         );
@@ -1874,16 +1922,16 @@ class Dynamic_Filterable_Gallery extends Widget_Base
             'terms' => [
                 [
                     'name' => 'eael_fg_grid_style',
-                    'operator' => '==',
-                    'value' => 'eael-hoverer',
+                    'operator' => 'in',
+                    'value' => ['eael-hoverer', 'hoverer'],
                 ],
                 [
                     'relation' => 'and',
                     'terms' => [
                         [
                             'name' => 'eael_fg_grid_style',
-                            'operator' => '==',
-                            'value' => 'eael-cards',
+                            'operator' => 'in',
+                            'value' => ['eael-cards', 'cards'],
                         ],
                         [
                             'name' => 'eael_fg_show_popup',
@@ -1910,16 +1958,32 @@ class Dynamic_Filterable_Gallery extends Widget_Base
         $settings = HelperClass::fix_old_query($settings);
         $args = HelperClass::get_query_args($settings);
         
+        $filter_position = !empty($settings['eael_fg_filter_position']) ? $settings['eael_fg_filter_position'] : 'top';
+
+        $template_name = $settings['eael_fg_grid_style'];
+        $template_name = str_replace( 'eael-', '', $template_name );
+        $is_custom_template = false;
+        if( isset( $settings['eael_dynamic_template_Layout'] ) && 'default' != $settings['eael_dynamic_template_Layout'] && ! empty( $settings['eael_dynamic_template_Layout'] ) ) {
+            $template_name = $settings['eael_dynamic_template_Layout'];
+            $is_custom_template = true;
+            $settings['eael_fg_grid_style'] = 'eael-hoverer';
+        }
+
+        if( $is_custom_template && strpos( $settings['eael_fg_grid_style'], 'eael-' ) === false ) {
+            $settings['eael_fg_grid_style'] = 'eael-' . $settings['eael_fg_grid_style'];
+        }
+        $template = $this->get_template( $template_name );
         $this->add_render_attribute(
             'eael_dynamic_filter_gallery_wrap',
             [
                 'id' => 'eael-filter-gallery-wrapper-' . $this->get_id(),
                 'class' => [
                     'eael-filter-gallery-wrapper',
+                    'eael-filter-position-' . esc_attr($filter_position),
                 ],
             ]
         );
-
+        
         $this->add_render_attribute(
             'eael_dynamic_gallery_container',
             [
@@ -1928,11 +1992,14 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                     'eael-post-appender',
                     'eael-post-appender-' . $this->get_id(),
                     $settings['eael_fg_gallery_layout_mode'],
-                    esc_attr($settings['eael_fg_grid_style']),
+                    'eael-' . $template_name,
+                    // @todo: remove this line after several versions. this added for backward compatibility
+                    ( !in_array( $template_name, ['eael-hoverer', 'hoverer', 'eael-cards', 'cards'] ) ) ? 'eael-hoverer' : '',
                     esc_attr($settings['eael_fg_columns']),
                 ],
                 'data-settings' => wp_json_encode([
-                    'item_style' => $settings['eael_fg_grid_style'],
+                    'has_filter' => true, 
+                    'item_style' => 'eael-' . $template_name,
                     'duration' => (!empty($settings['eael_fg_filter_duration'])) ? $settings['eael_fg_filter_duration'] : '500',
                     'layout_mode' => $settings['eael_fg_gallery_layout_mode'],
                 ]),
@@ -1973,26 +2040,55 @@ class Dynamic_Filterable_Gallery extends Widget_Base
          $settings['eael_section_fg_zoom_icon'] = (isset($settings['__fa4_migrated']['eael_section_fg_zoom_icon_new']) || empty($settings['eael_section_fg_zoom_icon']) ? $settings['eael_section_fg_zoom_icon_new']['value'] : $settings['eael_section_fg_zoom_icon']);
          $settings['eael_section_fg_link_icon'] = (isset($settings['__fa4_migrated']['eael_section_fg_link_icon_new']) || empty($settings['eael_section_fg_link_icon']) ? $settings['eael_section_fg_link_icon_new']['value'] : $settings['eael_section_fg_link_icon']);
          $settings['show_load_more_text'] = $settings['eael_fg_loadmore_btn_text'];
-         $settings['layout_mode'] = isset($settings['layout_mode']) ? $settings['layout_mode'] : 'masonry';
+         $settings['layout_mode'] = isset($settings['layout_mode']) ? $settings['layout_mode'] : 'grid';
 
         // content
             echo '<div '; $this->print_render_attribute_string('eael_dynamic_gallery_container'); echo '>';
-                $template = $this->get_template($this->get_settings('eael_dynamic_template_Layout'));
 	            $found_posts = 0;
+	            $offset = ! empty( $settings['post_offset'] )  ? intval( $settings['post_offset'] ) : 0;
+	            $is_hybrid_query = false;
 
                 if(file_exists($template)){
+                    $original_args = $args;
+                    if( 'yes' === $settings['fetch_acf_image_gallery'] && class_exists( 'ACF' ) && ! empty( $settings['eael_acf_gallery_keys'] ) ){
+                            $args = $this->get_acf_gallery_query_args( $args, $settings );
+                            $args['fetch_acf_image'] = 'yes';
+                    }
 
                     $query = new \WP_Query($args);
 
+                    if ( ! empty( $settings['eael_dfg_enable_combined_query'] ) && class_exists( 'ACF' ) && 'yes' === $settings['fetch_acf_image_gallery'] ) {
+                        $original_args['fetch_acf_image'] = 'yes';
+                        $original_args['eael_dfg_enable_combined_query'] = 'yes';
+                        $query = $this->get_hybrid_query( $original_args, $settings );
+                        $is_hybrid_query = true;
+
+                        // For hybrid queries, use the actual count of all combined post IDs
+                        if ( isset( $query->eael_all_combined_ids ) ) {
+                            $args['post__in'] = $query->eael_all_combined_ids;
+                            $args['post_type'] = 'any';
+                            $args['post_status'] = 'any';
+                        }
+
+                        // This enables the AJAX handler to rebuild the hybrid query
+                        $args['eael_dfg_enable_combined_query'] = 'yes';
+                        $args['fetch_acf_image'] = 'yes';
+                    }
+
 	                if ( $query->have_posts() ) {
-		                $found_posts      = $query->found_posts;
+	                    // For hybrid queries, calculate found_posts from the combined IDs
+	                    if ( $is_hybrid_query && isset( $query->eael_all_combined_ids ) ) {
+	                        $found_posts = count( $query->eael_all_combined_ids ) - $offset;
+	                    } else {
+		                    $found_posts = $query->found_posts - $offset;
+		                }
 		                $ppp              = empty( $args['posts_per_page'] ) ? get_option( 'posts_per_page' ) : $args['posts_per_page'];
 		                $max_page         = ceil( $found_posts / absint( $ppp ) );
 		                $args['max_page'] = $max_page;
 
 		                while ( $query->have_posts() ) {
 			                $query->the_post();
-			                include( $template );
+                            include( $template );
 		                }
 	                } else {
                         echo '<p class="no-posts-found">' . esc_html__( 'No posts found!', 'essential-addons-elementor' ) . '</p>';
@@ -2000,16 +2096,15 @@ class Dynamic_Filterable_Gallery extends Widget_Base
                 } else {
                     echo '<p class="no-posts-found">' . esc_html__( 'No Layout Found!', 'essential-addons-elementor' ) . '</p>';
                 }
-        
+
                 wp_reset_postdata();
-        
+
             echo '</div>';
 
             // load more
         // normalize settigns for load more
-        $settings['layout_mode'] = 'masonry'; // in master load more has static masonry text in layout_mode attr in loadmore button.
+        $settings['layout_mode'] = $settings['eael_fg_gallery_layout_mode'];
         $settings['show_load_more_text'] = $settings['eael_fg_loadmore_btn_text'];
-        $template = $this->get_template($settings['eael_dynamic_template_Layout']);
         $settings['loadable_file_name'] = $this->get_filename_only($template);
 
 
@@ -2017,11 +2112,266 @@ class Dynamic_Filterable_Gallery extends Widget_Base
 		    $dir_name = method_exists( $this, 'get_temp_dir_name' ) ? $this->get_temp_dir_name( $settings[ 'loadable_file_name' ] ) : "pro";
 		    $this->print_load_more_button( $settings, $args, $dir_name );
 	    }
+        
         echo '</div>';
 
-        if (Plugin::instance()->editor->is_edit_mode()) {
+        if ( Plugin::instance()->editor->is_edit_mode() ) {
             $this->render_editor_script();
         }
+    }
+
+	protected function get_acf_gallery_query_args( $args, $settings ) {
+		$post_in = [];
+        $acf_gallery_keys = ! empty( $settings['eael_acf_gallery_keys'] ) ? $settings['eael_acf_gallery_keys'] : [];
+        $hide_parent_items = ! empty( $settings['eael_gf_hide_parent_items'] ) ? $settings['eael_gf_hide_parent_items'] : 'no';
+
+        if ( is_singular() ) {
+			$post_in = HelperClassPro::eael_get_acf_gallery_ids( $acf_gallery_keys, get_the_ID(), $hide_parent_items );
+		} else {
+			$_args                    = $args;
+			$_args['posts_per_page']  = -1;
+			$_args['fields']          = 'ids';
+			$query                    = new \WP_Query( $_args );
+
+			if ( $query->have_posts() ) {
+				while ( $query->have_posts() ) {
+					$query->the_post();
+                    $post_in = HelperClassPro::eael_get_acf_gallery_ids( $acf_gallery_keys, get_the_ID(), $hide_parent_items );
+				}
+			}
+			wp_reset_postdata();
+		}
+
+        if( ! empty( $post_in ) && is_array( $post_in ) ){
+            $args['post_type'] = 'any';
+            $args['post_status'] = 'any';
+            if( isset( $args['post__in'] ) && ! empty( $args['post__in'] ) ){
+                $post_in = array_merge( $post_in, $args['post__in'] );
+            } else {
+                $post_in = array_unique( $post_in );
+            }
+            $args['post__in'] = $post_in;
+        }
+        return $args;
+    }
+
+    protected function get_hybrid_query( $args, $settings ) {
+        // Get original query results (regular posts with filters applied)
+        $original_query = new \WP_Query( $args );
+        $original_post_ids = [];
+
+        if ( $original_query->have_posts() ) {
+            while ( $original_query->have_posts() ) {
+                $original_query->the_post();
+                $original_post_ids[] = get_the_ID();
+            }
+        }
+        wp_reset_postdata();
+
+        // Get ACF gallery items with parent taxonomy mapping
+        $acf_data = $this->get_acf_gallery_with_taxonomy_mapping( $args, $settings );
+        $acf_post_ids = $acf_data['post_ids'];
+        $attachment_taxonomy_map = $acf_data['taxonomy_map'];
+
+        // Store the taxonomy map globally so templates can access it
+        global $eael_dfg_attachment_taxonomy_map;
+        $eael_dfg_attachment_taxonomy_map = $attachment_taxonomy_map;
+
+        // Merge both result sets, removing duplicates
+        // if hide filtered items, then only show ACF gallery items
+        if( isset( $settings['eael_gf_hide_parent_items'] ) && 'yes' === $settings['eael_gf_hide_parent_items'] ){
+            $combined_post_ids = $acf_post_ids;
+        } else {
+            $combined_post_ids = array_unique( array_merge( $original_post_ids, $acf_post_ids ) );
+        }
+
+        if ( ! empty( $combined_post_ids ) ) {
+            $final_args = $args;
+            $final_args['post__in'] = $combined_post_ids;
+            $final_args['post_type'] = 'any';
+            $final_args['post_status'] = 'any';
+            $final_args['tax_query'] = [];
+
+            // Preserve ordering by post__in
+            $final_args['orderby'] = 'post__in';
+
+            $query = new \WP_Query( $final_args );
+
+            // Store all ACF gallery attachment IDs for accurate found_posts calculation
+            $query->eael_acf_attachment_ids = $acf_post_ids;
+            $query->eael_all_combined_ids = $combined_post_ids;
+
+            return $query;
+        }
+
+        return $original_query;
+    }
+
+	protected function get_acf_gallery_with_taxonomy_mapping( $args, $settings ) {
+		$result = [];
+        
+        $acf_gallery_keys = ! empty( $settings['eael_acf_gallery_keys'] ) ? $settings['eael_acf_gallery_keys'] : [];
+        $hide_parent_items = ! empty( $settings['eael_gf_hide_parent_items'] ) ? $settings['eael_gf_hide_parent_items'] : 'no';
+        
+		if ( is_singular() ) {
+			$parent_post_id = get_the_ID();
+			$result = $this->eael_get_acf_gallery_ids_with_taxonomy_classes($acf_gallery_keys, $parent_post_id, $hide_parent_items, $settings);
+		} else {
+			$_args                    = $args;
+			$_args['posts_per_page']  = -1;
+			$_args['fields']          = 'ids';
+			$query                    = new \WP_Query( $_args );
+
+
+			if ( $query->have_posts() ) {
+				while ( $query->have_posts() ) {
+					$query->the_post();
+					$parent_post_id = get_the_ID();
+
+					$result = $this->eael_get_acf_gallery_ids_with_taxonomy_classes($acf_gallery_keys, $parent_post_id, $hide_parent_items, $settings);
+				}
+			}
+			wp_reset_postdata();
+		}
+
+        return $result; //contains [post_ids, taxonomy_map]
+    }
+
+    protected function eael_get_acf_gallery_ids_with_taxonomy_classes($acf_gallery_keys, $parent_post_id, $hide_parent_items, $settings) {
+        $post_ids     = [];
+        $taxonomy_map = []; // Maps attachment_id => [parent_taxonomy_classes]
+        $acf_gallery_keys = is_array($acf_gallery_keys) ? $acf_gallery_keys : [];
+
+        $parent_taxonomy_classes = $this->get_post_taxonomy_classes( $parent_post_id, $settings );
+
+        if ( isset( $hide_parent_items ) && 'yes' !== $hide_parent_items ) {
+            $post_ids[] = $parent_post_id;
+        }
+
+        $acf_gallery = [];
+        if( isset( $settings['eael_acf_gallery_keys'] ) && is_array( $settings['eael_acf_gallery_keys'] ) && ! empty( $settings['eael_acf_gallery_keys'] ) ){
+            foreach ( $settings['eael_acf_gallery_keys'] as $key ) {
+                $_acf_gallery = get_field( $key, $parent_post_id );
+                if ( ! empty( $_acf_gallery ) ) {
+                    $acf_gallery = array_merge( $_acf_gallery, $acf_gallery );
+                }
+            }
+        }
+
+        if ( ! empty( $acf_gallery ) ) {
+            foreach ( $acf_gallery as $item ) {
+                $attachment_id = false;
+
+                if ( empty( $item['ID'] ) ) {
+                    if ( 'integer' === gettype( $item ) ) {
+                        $attachment_id = $item;
+                    } else if ( 'string' === gettype( $item ) ) {
+                        $attachment_id = HelperClass::eael_get_attachment_id_from_url( $item );
+                    }
+
+                    if ( ! $attachment_id ) {
+                        continue;
+                    }
+
+                    $attachment = get_post( $attachment_id );
+                    if ( ! is_object( $attachment ) || ! isset( $attachment->ID ) ) {
+                        continue;
+                    }
+                } else {
+                    $attachment_id = $item['ID'];
+                }
+
+                $post_ids[] = $attachment_id;
+
+                // Map this attachment to its parent's taxonomy classes
+                if ( ! isset( $taxonomy_map[ $attachment_id ] ) ) {
+                    $taxonomy_map[ $attachment_id ] = $parent_taxonomy_classes;
+                } else {
+                    // Merge with existing classes if attachment appears in multiple parents
+                    $taxonomy_map[ $attachment_id ] = array_unique(
+                        array_merge( $taxonomy_map[ $attachment_id ], $parent_taxonomy_classes )
+                    );
+                }
+            }
+        }
+
+        return [
+            'post_ids' => array_unique( $post_ids ),
+            'taxonomy_map' => $taxonomy_map
+        ];
+    }
+
+    /**
+     * Get taxonomy classes for a post (used for ACF gallery parent posts)
+     */
+    protected function get_post_taxonomy_classes( $post_id, $settings ) {
+        $classes = [];
+        $post_type = get_post_type( $post_id );
+
+        // Get all taxonomies for this post type
+        $get_object_taxonomies = get_object_taxonomies( $post_type );
+        $taxonomies = wp_get_object_terms( $post_id, $get_object_taxonomies, array( "fields" => "slugs" ) );
+
+        if ( $taxonomies && ! is_wp_error( $taxonomies ) ) {
+            foreach ( $taxonomies as $taxonomy ) {
+                $classes[] = $taxonomy;
+            }
+        }
+
+        // Handle category child items
+        $show_category_child_items = ! empty( $settings['category_show_child_items'] ) && 'yes' === $settings['category_show_child_items'] ? 1 : 0;
+        $show_product_cat_child_items = ! empty( $settings['product_cat_show_child_items'] ) && 'yes' === $settings['product_cat_show_child_items'] ? 1 : 0;
+
+        $category_or_product_cat = '';
+        if ( 1 === $show_category_child_items && ! empty( $get_object_taxonomies ) && in_array( 'category', $get_object_taxonomies ) ) {
+            $category_or_product_cat = 'category';
+        }
+
+        if ( 1 === $show_product_cat_child_items && ! empty( $get_object_taxonomies ) && in_array( 'product_cat', $get_object_taxonomies ) ) {
+            $category_or_product_cat = 'product_cat';
+        }
+
+        if ( $category_or_product_cat ) {
+            $terms = get_the_terms( $post_id, $category_or_product_cat );
+            if ( $terms && ! is_wp_error( $terms ) ) {
+                foreach ( $terms as $term ) {
+                    $parent_list = get_term_parents_list( $term->term_id, $category_or_product_cat, array( "format" => "slug", 'separator' => '/', "link" => 0, "inclusive" => 0 ) );
+                    $parent_list = explode( '/', $parent_list );
+                    $classes = array_merge( $classes, array_filter( $parent_list ) );
+                }
+            }
+        }
+
+        // Get categories
+        $categories = get_the_category( $post_id );
+        if ( $categories ) {
+            foreach ( $categories as $category ) {
+                $classes[] = $category->slug;
+            }
+        }
+
+        // Get tags
+        $tags = get_the_tags( $post_id );
+        if ( $tags ) {
+            foreach ( $tags as $tag ) {
+                $classes[] = $tag->slug;
+            }
+        }
+
+        // Get product categories
+        $product_cats = get_the_terms( $post_id, 'product_cat' );
+        if ( $product_cats && ! is_wp_error( $product_cats ) ) {
+            foreach ( $product_cats as $cat ) {
+                if ( is_object( $cat ) ) {
+                    $classes[] = $cat->slug;
+                }
+            }
+        }
+
+        // Add post name/slug
+        $classes[] = get_post_field( 'post_name', $post_id );
+
+        return array_unique( array_filter( $classes ) );
     }
 
     protected function render_editor_script()

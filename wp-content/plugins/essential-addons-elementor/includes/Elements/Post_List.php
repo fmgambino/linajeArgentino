@@ -169,7 +169,7 @@ class Post_List extends Widget_Base
                     'eael_post_list_topbar' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -186,7 +186,7 @@ class Post_List extends Widget_Base
                     'eael_post_list_topbar' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -206,15 +206,92 @@ class Post_List extends Widget_Base
             ]
         );
 
+        $this->add_responsive_control(
+            'eael_post_list_topbar_layout',
+            [
+                'label' => __('Topbar Layout', 'essential-addons-elementor'),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'horizontal' => [
+                        'title' => __('Horizontal', 'essential-addons-elementor'),
+                        'icon' => 'eicon-ellipsis-h',
+                    ],
+                    'vertical' => [
+                        'title' => __('Vertical', 'essential-addons-elementor'),
+                        'icon' => 'eicon-ellipsis-v',
+                    ],
+                ],
+                'devices' => ['widescreen', 'desktop', 'laptop', 'tablet', 'tablet_extra' ,'mobile', 'mobile_extra'],
+                'default' => 'horizontal',
+                'widescreen_default' => 'horizontal',
+                'desktop_default' => 'horizontal',
+                'laptop_default' => 'horizontal',
+                'tablet_default' => 'horizontal',
+                'tablet_extra_default' => 'horizontal',
+                'mobile_default' => 'vertical',
+                'mobile_extra_default' => 'vertical',
+                'condition' => [
+                    'eael_post_list_topbar' => 'yes',
+                ],
+            ]
+        );
+
+        // $this->add_control(
+        //     'eael_post_list_pagination',
+        //     [
+        //         'label' => __('Show Navigation', 'essential-addons-elementor'),
+        //         'type' => Controls_Manager::SWITCHER,
+        //         'default' => 'yes',
+        //         'label_on' => __('Yes', 'essential-addons-elementor'),
+        //         'label_off' => __('No', 'essential-addons-elementor'),
+        //         'return_value' => 'yes',
+        //     ]
+        // );
+
         $this->add_control(
             'eael_post_list_pagination',
             [
-                'label' => __('Show Navigation', 'essential-addons-elementor'),
-                'type' => Controls_Manager::SWITCHER,
-                'default' => 'yes',
-                'label_on' => __('Yes', 'essential-addons-elementor'),
-                'label_off' => __('No', 'essential-addons-elementor'),
-                'return_value' => 'yes',
+                'label' => esc_html__( 'Pagination', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'none' => [
+                        'title' => esc_html__( 'None', 'essential-addons-elementor' ),
+                        'icon' => 'eicon-ban',
+                    ],
+                    'navigation' => [
+                        'title' => esc_html__( 'Navigation', 'essential-addons-elementor' ),
+                        'icon' => 'eicon-arrow-left',
+                    ],
+                    'pagination' => [
+                        'title' => esc_html__( 'Pagination', 'essential-addons-elementor' ),
+                        'icon' => 'eicon-ellipsis-h',
+                    ],
+                ],
+                'default' => 'navigation',
+                'description' => esc_html__( 'Choose pagination type: Navigation (prev/next buttons) or Pagination (page numbers)', 'essential-addons-elementor' ),
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_display',
+            [
+                'label' => esc_html__( 'Pagination Display', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'collapsed' => [
+                        'title' => esc_html__( 'Collapsed', 'essential-addons-elementor' ),
+                        'icon' => 'eicon-ellipsis-h',
+                    ],
+                    'expanded' => [
+                        'title' => esc_html__( 'Expanded', 'essential-addons-elementor' ),
+                        'icon' => 'eicon-menu-bar',
+                    ],
+                ],
+                'default' => 'collapsed',
+                'description' => esc_html__( 'Collapsed: Smart pagination with ellipsis (1 2 3 ... 48 49 50). Expanded: Show all page numbers.', 'essential-addons-elementor' ),
+                'condition' => [
+                    'eael_post_list_pagination' => 'pagination',
+                ],
             ]
         );
 
@@ -229,7 +306,7 @@ class Post_List extends Widget_Base
                     'library' => 'fa-solid',
                 ],
                 'condition' => [
-                    'eael_post_list_pagination' => 'yes',
+                    'eael_post_list_pagination' => [ 'yes', 'navigation' ],
                 ],
             ]
         );
@@ -245,7 +322,7 @@ class Post_List extends Widget_Base
                     'library' => 'fa-solid',
                 ],
                 'condition' => [
-                    'eael_post_list_pagination' => 'yes',
+                    'eael_post_list_pagination' => [ 'yes', 'navigation' ],
                 ],
             ]
         );
@@ -566,6 +643,97 @@ class Post_List extends Widget_Base
                 'return_value' => 'yes',
             ]
         );
+
+        $this->add_control(
+            'eael_post_list_show_last_modified',
+            [
+                'label'        => __('Last Modified Date', 'essential-addons-elementor'),
+                'type'         => Controls_Manager::SWITCHER,
+                'default'      => 'no',
+                'label_on'     => __('Show', 'essential-addons-elementor'),
+                'label_off'    => __('Hide', 'essential-addons-elementor'),
+                'return_value' => 'yes',
+                'separator'    => 'before',
+                'condition'    => [
+                    'eael_post_list_post_meta' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_last_modified_position',
+            [
+                'label'   => __('Last Modified Position', 'essential-addons-elementor'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'after_date',
+                'options' => [
+                    'before_date' => __('Before Published Date', 'essential-addons-elementor'),
+                    'after_date'  => __('After Published Date', 'essential-addons-elementor'),
+                    'separate_line' => __('Separate Line', 'essential-addons-elementor'),
+                    'replace_date' => __('Replace Published Date', 'essential-addons-elementor'),
+                ],
+                'condition' => [
+                    'eael_post_list_post_meta' => 'yes',
+                    'eael_post_list_show_last_modified' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_last_modified_format',
+            [
+                'label'   => __('Last Modified Date Format', 'essential-addons-elementor'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'default',
+                'options' => [
+                    'default'    => __('Default (WordPress Setting)', 'essential-addons-elementor'),
+                    'relative'   => __('Relative (e.g., "2 days ago")', 'essential-addons-elementor'),
+                    'custom'     => __('Custom Format', 'essential-addons-elementor'),
+                ],
+                'condition' => [
+                    'eael_post_list_post_meta' => 'yes',
+                    'eael_post_list_show_last_modified' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_last_modified_custom_format',
+            [
+                'label'       => __('Custom Date Format', 'essential-addons-elementor'),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => 'F j, Y',
+                'placeholder' => 'F j, Y',
+                'description' => __('Enter date format (e.g., F j, Y for "January 1, 2024"). See <a href="https://wordpress.org/support/article/formatting-date-and-time/" target="_blank">WordPress date formatting</a>.', 'essential-addons-elementor'),
+                'condition'   => [
+                    'eael_post_list_post_meta' => 'yes',
+                    'eael_post_list_show_last_modified' => 'yes',
+                    'eael_post_list_last_modified_format' => 'custom',
+                ],
+                'ai' => [
+                    'active' => true,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_last_modified_prefix',
+            [
+                'label'       => __('Last Modified Prefix Text', 'essential-addons-elementor'),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => __('Updated: ', 'essential-addons-elementor'),
+                'placeholder' => __('Updated: ', 'essential-addons-elementor'),
+                'condition'   => [
+                    'eael_post_list_post_meta' => 'yes',
+                    'eael_post_list_show_last_modified' => 'yes',
+                ],
+                'separator'    => 'after',
+                'ai' => [
+                    'active' => true,
+                ],
+            ]
+        );
+
         $this->add_control(
             'eael_post_list_post_title',
             [
@@ -665,7 +833,7 @@ class Post_List extends Widget_Base
                     'eael_post_list_post_excerpt' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -698,7 +866,7 @@ class Post_List extends Widget_Base
                     'eael_show_read_more_button' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -774,7 +942,7 @@ class Post_List extends Widget_Base
                     'eael_post_list_post_cat' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -940,7 +1108,7 @@ class Post_List extends Widget_Base
         $this->start_controls_section(
             'eael_section_post_list_style',
             [
-                'label' => __('Post List Style', 'essential-addons-elementor'),
+                'label' => __('Post List', 'essential-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -1039,7 +1207,7 @@ class Post_List extends Widget_Base
         $this->start_controls_section(
             'eael_section_post_list_topbar_style',
             [
-                'label' => __('Topbar Style', 'essential-addons-elementor'),
+                'label' => __('Topbar', 'essential-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'eael_post_list_topbar' => 'yes',
@@ -1223,7 +1391,7 @@ class Post_List extends Widget_Base
                 'label' => __('Navigation Style', 'essential-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
-                    'eael_post_list_pagination' => 'yes',
+                    'eael_post_list_pagination' => [ 'yes', 'navigation' ],
                 ],
             ]
         );
@@ -1371,10 +1539,294 @@ class Post_List extends Widget_Base
         );
         $this->end_controls_section();
 
+        // Pagination Style Section
+        $this->start_controls_section(
+            'eael_section_post_list_pagination_style',
+            [
+                'label' => __('Pagination', 'essential-addons-elementor'),
+                'tab' => Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'eael_post_list_pagination' => 'pagination',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'eael_post_list_pagination_alignment',
+            [
+                'label' => __('Alignment', 'essential-addons-elementor'),
+                'type' => Controls_Manager::CHOOSE,
+                'options' => [
+                    'left' => [
+                        'title' => __('Left', 'essential-addons-elementor'),
+                        'icon' => 'eicon-text-align-left',
+                    ],
+                    'center' => [
+                        'title' => __('Center', 'essential-addons-elementor'),
+                        'icon' => 'eicon-text-align-center',
+                    ],
+                    'right' => [
+                        'title' => __('Right', 'essential-addons-elementor'),
+                        'icon' => 'eicon-text-align-right',
+                    ],
+                ],
+                'default' => 'center',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination' => 'text-align: {{VALUE}};',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name' => 'eael_post_list_pagination_typography',
+                'label' => __('Typography', 'essential-addons-elementor'),
+                'selector' => '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers',
+            ]
+        );
+
+        // Pagination Container Styling
+        $this->add_control(
+            'eael_post_list_pagination_container_heading',
+            [
+                'label' => __('Container', 'essential-addons-elementor'),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_container_bg_color',
+            [
+                'label' => __('Background', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination ul.page-numbers' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'eael_post_list_pagination_container_padding',
+            [
+                'label' => esc_html__('Padding', 'essential-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination ul.page-numbers' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_container_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'essential-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'range' => [
+                    'px' => [
+                        'max' => 50,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination ul.page-numbers' => 'border-radius: {{SIZE}}px;',
+                ],
+            ]
+        );
+
+        // Page Items Styling
+        $this->add_control(
+            'eael_post_list_pagination_items_heading',
+            [
+                'label' => __('Page Items', 'essential-addons-elementor'),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        // State-based Color Controls using Tabs
+        $this->start_controls_tabs('eael_post_list_pagination_colors');
+
+        // Normal State Tab
+        $this->start_controls_tab(
+            'eael_post_list_pagination_normal',
+            [
+                'label' => __('Normal', 'essential-addons-elementor'),
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_color',
+            [
+                'label' => __('Color', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#333333',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        // Page Items Background
+        $this->add_control(
+            'eael_post_list_pagination_items_bg_color',
+            [
+                'label' => __('Background', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#f5f5f5',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        // Hover State Tab
+        $this->start_controls_tab(
+            'eael_post_list_pagination_hover',
+            [
+                'label' => __('Hover', 'essential-addons-elementor'),
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_hover_color',
+            [
+                'label' => __('Color', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers:hover, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers:hover' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_hover_bg_color',
+            [
+                'label' => __('Background', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#e0e0e0',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers:hover, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers:hover' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        // Active State Tab
+        $this->start_controls_tab(
+            'eael_post_list_pagination_active',
+            [
+                'label' => __('Active', 'essential-addons-elementor'),
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_active_color',
+            [
+                'label' => __('Color', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers.current, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers.current' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_active_bg_color',
+            [
+                'label' => __('Background', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#333333',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers.current, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers.current' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
+
+        $this->add_responsive_control(
+            'eael_post_list_pagination_padding',
+            [
+                'label' => esc_html__('Padding', 'essential-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'default' => [
+                    'top' => '8',
+                    'right' => '12',
+                    'bottom' => '8',
+                    'left' => '12',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'eael_post_list_pagination_margin',
+            [
+                'label' => esc_html__('Margin', 'essential-addons-elementor'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'default' => [
+                    'top' => '0',
+                    'right' => '5',
+                    'bottom' => '0',
+                    'left' => '0',
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_post_list_pagination_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'essential-addons-elementor'),
+                'type' => Controls_Manager::SLIDER,
+                'default' => [
+                    'size' => 3,
+                ],
+                'range' => [
+                    'px' => [
+                        'max' => 50,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers' => 'border-radius: {{SIZE}}px;',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'eael_post_list_pagination_border',
+                'label' => __('Border', 'essential-addons-elementor'),
+                'selector' => '{{WRAPPER}} .eael-post-list-pagination .page-numbers a.page-numbers, {{WRAPPER}} .eael-post-list-pagination .page-numbers span.page-numbers',
+            ]
+        );
+
+        $this->end_controls_section();
+
         $this->start_controls_section(
             'eael_post_list_featured_typography',
             [
-                'label' => __('Featured Post Style', 'essential-addons-elementor'),
+                'label' => __('Featured Post', 'essential-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'eael_post_list_layout_type!' => 'advanced',
@@ -2133,7 +2585,7 @@ class Post_List extends Widget_Base
         $this->start_controls_section(
             'category_style_section',
             [
-                'label' => __('Category Style', 'essential-addons-elementor'),
+                'label' => __('Category', 'essential-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     //                    'eael_post_list_layout_type' => 'advanced',
@@ -2284,7 +2736,7 @@ class Post_List extends Widget_Base
         $this->start_controls_section(
             'form_style_section',
             [
-                'label' => __('Search Form Style', 'essential-addons-elementor'),
+                'label' => __('Search Form', 'essential-addons-elementor'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'eael_post_list_layout_type' => 'advanced',
@@ -2337,6 +2789,72 @@ class Post_List extends Widget_Base
         do_action('eael/controls/read_more_button_style', $this);
     }
 
+    /**
+     * Render featured post meta dates (published and last modified) based on settings
+     *
+     * @param array $settings Widget settings
+     * @return void
+     */
+    public function render_featured_post_meta_dates($settings)
+    {
+        if ($settings['eael_post_list_featured_meta'] !== 'yes') {
+            return;
+        }
+
+        $published_date = '<span class="eael-post-published-date"><i class="far fa-calendar-alt"></i> ' . get_the_date(get_option('date_format')) . '</span>';
+        $last_modified_date = Helper::get_last_modified_date($settings);
+        $position = $settings['eael_post_list_last_modified_position'];
+
+        echo '<div class="meta">';
+        echo '<span><i class="fas fa-user"></i><a href="' . esc_url( get_author_posts_url(get_the_author_meta('ID')) ) . '">' . get_the_author() . '</a></span>';
+
+        switch ($position) {
+            case 'before_date':
+                if ($last_modified_date) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo $last_modified_date . ' ';
+                }
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo $published_date;
+                break;
+            case 'after_date':
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo $published_date;
+                if ($last_modified_date) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo ' ' . $last_modified_date;
+                }
+                break;
+            case 'separate_line':
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo $published_date;
+                if ($last_modified_date) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo '<br>' . $last_modified_date;
+                }
+                break;
+            case 'replace_date':
+                if ($last_modified_date) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo $last_modified_date;
+                } else {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo $published_date;
+                }
+                break;
+            default:
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo $published_date;
+                if ($last_modified_date) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    echo ' ' . $last_modified_date;
+                }
+                break;
+        }
+
+        echo '</div>';
+    }
+
     protected function render()
     {
         $settings = $this->get_settings_for_display();
@@ -2362,6 +2880,7 @@ class Post_List extends Widget_Base
             'eael_post_list_featured_excerpt_length' => $settings['eael_post_list_featured_excerpt_length'],
             'featured_posts' => $settings['featured_posts'],
             'eael_post_list_pagination' => $settings['eael_post_list_pagination'],
+            'eael_post_list_pagination_display' => $settings['eael_post_list_pagination_display'],
             'eael_post_list_layout_type' => $settings['eael_post_list_layout_type'],
             'eael_post_list_post_cat' => $settings['eael_post_list_post_cat'],
             'eael_post_list_author_meta' => $settings['eael_post_list_author_meta'],
@@ -2370,6 +2889,12 @@ class Post_List extends Widget_Base
             'eael_post_list_read_more_text' => $settings['eael_post_list_read_more_text'],
             'eael_post_list_excerpt_expanison_indicator'    => $settings['eael_post_list_excerpt_expanison_indicator'],
             'eael_post_featured_image_size' => $settings['eael_post_featured_image_size'],
+            // Last Modified Date settings
+            'eael_post_list_show_last_modified' => $settings['eael_post_list_show_last_modified'],
+            'eael_post_list_last_modified_position' => $settings['eael_post_list_last_modified_position'],
+            'eael_post_list_last_modified_format' => $settings['eael_post_list_last_modified_format'],
+            'eael_post_list_last_modified_custom_format' => $settings['eael_post_list_last_modified_custom_format'],
+            'eael_post_list_last_modified_prefix' => $settings['eael_post_list_last_modified_prefix'],
         ];
 
         $link_settings = [
@@ -2408,10 +2933,28 @@ class Post_List extends Widget_Base
 	            $template = $this->get_template($this->get_settings('eael_post_list_layout_type'));
                 $dir_name = method_exists( $this, 'get_temp_dir_name' ) ? $this->get_temp_dir_name( $this->get_filename_only($template) ) : "pro";
 
+                // Get all active breakpoints dynamically
+                $breakpoints = Helper::get_all_active_breakpoints();
+
+                // Collect layout settings for all breakpoints
+                $layout_settings = [];
+                foreach ($breakpoints as $breakpoint_key => $breakpoint_data) {
+                    $setting_key = $breakpoint_key === 'desktop' ? 'eael_post_list_topbar_layout' : 'eael_post_list_topbar_layout_' . $breakpoint_key;
+                    $default_value = in_array($breakpoint_key, ['mobile', 'mobile_extra']) ? 'vertical' : 'horizontal';
+                    $layout_settings[$breakpoint_key] = !empty($settings[$setting_key]) ? sanitize_text_field($settings[$setting_key]) : $default_value;
+                }
+
+                // Start with base classes and default desktop layout
+                $default_layout = !empty($settings['eael_post_list_topbar_layout']) ? sanitize_text_field($settings['eael_post_list_topbar_layout']) : 'horizontal';
+                $category_classes = [
+                    'post-categories',
+                    'eael-categories-layout-' . $default_layout, // Default layout class for non-JS fallback
+                ];
+
                 $this->add_render_attribute(
                     'post-categories-attributes',
                     [
-                        'class' => [ "post-categories" ],
+                        'class' => $category_classes,
                         'data-nonce' => wp_create_nonce( 'load_more' ),
                         'data-page-id' => $this->page_id,
                         'data-widget-id' => $this->get_id(),
@@ -2423,6 +2966,8 @@ class Post_List extends Widget_Base
                         'data-scroll-on-pagination'=> esc_attr( $eael_post_list_scroll_on_pagination ),
                         'data-scroll-offset'=> esc_attr( $eael_post_list_scroll_offset ),
                         'data-template' => wp_json_encode(['dir'   => $dir_name, 'file_name' => $this->get_filename_only($template), 'name' => $this->process_directory_name()], 1),
+                        'data-breakpoints' => wp_json_encode($breakpoints),
+                        'data-layout-settings' => wp_json_encode($layout_settings),
                     ]
                 );
                 echo '<div '; $this->print_render_attribute_string( 'post-categories-attributes' );  echo '>
@@ -2488,15 +3033,8 @@ class Post_List extends Widget_Base
 						                    <a href="' . esc_url(get_category_link($category[0]->term_id)) . '">' . esc_html($category[0]->name) . '</a>
 						                </div>';
                 }
-                if ($settings['eael_post_list_featured_meta'] === 'yes') {
-                    echo '<div class="meta">
-				                                <span>
-				                                    <i class="fas fa-user"></i>
-				                                    <a href="' . esc_url( get_author_posts_url(get_the_author_meta('ID')) ) . '">' . get_the_author() . '</a>
-				                                </span>
-				                                <span><i class="far fa-calendar-alt"></i>' . get_the_date(get_option('date_format')) . '</span>
-				                          </div>';
-                }
+                // Render featured post meta dates using the new helper function
+                $this->render_featured_post_meta_dates($settings);
 
                 $content = '';
                 if ($settings['eael_post_list_featured_title'] == 'yes' && !empty($settings['eael_post_list_title_tag'])) {
@@ -2521,15 +3059,8 @@ class Post_List extends Widget_Base
 						                    <a href="' . esc_url(get_category_link($category[0]->term_id)) . '">' . esc_html($category[0]->name) . '</a>
 						                </div>';
                 }
-                if ($settings['eael_post_list_featured_meta'] === 'yes') {
-                    echo '<div class="meta">
-				                                <span>
-				                                    <i class="fas fa-user"></i>
-				                                    <a href="' . esc_url( get_author_posts_url(get_the_author_meta('ID')) ) . '">' . get_the_author() . '</a>
-				                                </span>
-				                                <span><i class="far fa-calendar-alt"></i>' . get_the_date(get_option('date_format')) . '</span>
-				                            </div>';
-                }
+                // Render featured post meta dates using the new helper function
+                $this->render_featured_post_meta_dates($settings);
 
                 if ($settings['eael_post_list_featured_title'] == 'yes' && !empty($settings['eael_post_list_title_tag'])) {
                     $title = '<' . \Essential_Addons_Elementor\Classes\Helper::eael_validate_html_tag( $settings['eael_post_list_title_tag'] ) . ' class="eael-post-list-title">
@@ -2558,8 +3089,25 @@ class Post_List extends Widget_Base
             unset( $args['tax_query'] );
         }
 
+        // Apply Query ID hook if set
+        $query_id = !empty($settings['query_id']) ? sanitize_text_field($settings['query_id']) : '';
+        $query_filter_callback = null;
+        if (!empty($query_id)) {
+            $query_filter_callback = function($wp_query) use ($query_id) {
+                do_action("eael/query/{$query_id}", $wp_query, $this);
+            };
+            add_action('pre_get_posts', $query_filter_callback);
+        }
+
+        $query = null;
         if (file_exists($template)) {
             $query = new \WP_Query($args);
+
+            // Remove Query ID hook after query execution
+            if (!empty($query_id) && $query_filter_callback) {
+                remove_action('pre_get_posts', $query_filter_callback);
+            }
+
             if ($query->have_posts()) {
                 $iterator = 0;
 
@@ -2579,48 +3127,149 @@ class Post_List extends Widget_Base
         echo '</div>
 		</div>';
 
-        if ($settings['eael_post_list_pagination'] === 'yes') {
-            $eael_post_list_pagination_prev_icon = (isset($settings['__fa4_migrated']['eael_post_list_pagination_prev_icon_new']) || empty($settings['eael_post_list_pagination_prev_icon']) ? $settings['eael_post_list_pagination_prev_icon_new']['value'] : $settings['eael_post_list_pagination_prev_icon']);
-            $eael_post_list_pagination_next_icon = (isset($settings['__fa4_migrated']['eael_post_list_pagination_next_icon_new']) || empty($settings['eael_post_list_pagination_next_icon']) ? $settings['eael_post_list_pagination_next_icon_new']['value'] : $settings['eael_post_list_pagination_next_icon']);
-	        $dir_name = method_exists( $this, 'get_temp_dir_name' ) ? $this->get_temp_dir_name( $this->get_filename_only($template) ) : "pro";
-            
+        // Render pagination based on type - support backward compatibility
+        $pagination_type = $settings['eael_post_list_pagination'];
+        if ($pagination_type === 'yes' || $pagination_type === 'navigation' || $pagination_type === 'pagination') {
+            // Treat 'yes' as 'navigation' for backward compatibility
+            if ($pagination_type === 'yes') {
+                $pagination_type = 'navigation';
+            }
+
+            $dir_name = method_exists( $this, 'get_temp_dir_name' ) ? $this->get_temp_dir_name( $this->get_filename_only($template) ) : "pro";
+
+            if ($pagination_type === 'navigation') {
+                // Render navigation (prev/next buttons)
+                $this->render_navigation_pagination($settings, $args, $data_settings, $dir_name, $eael_post_list_scroll_on_pagination, $eael_post_list_scroll_offset);
+            } elseif ($pagination_type === 'pagination') {
+                // Render pagination (page numbers)
+                $this->render_page_number_pagination($settings, $args, $data_settings, $dir_name, $eael_post_list_scroll_on_pagination, $eael_post_list_scroll_offset, $query);
+            }
+        }
+    }
+
+    /**
+     * Render navigation pagination (prev/next buttons)
+     */
+    protected function render_navigation_pagination($settings, $args, $data_settings, $dir_name, $scroll_on_pagination, $scroll_offset) {
+        $eael_post_list_pagination_prev_icon = (isset($settings['__fa4_migrated']['eael_post_list_pagination_prev_icon_new']) || empty($settings['eael_post_list_pagination_prev_icon']) ? $settings['eael_post_list_pagination_prev_icon_new']['value'] : $settings['eael_post_list_pagination_prev_icon']);
+        $eael_post_list_pagination_next_icon = (isset($settings['__fa4_migrated']['eael_post_list_pagination_next_icon_new']) || empty($settings['eael_post_list_pagination_next_icon']) ? $settings['eael_post_list_pagination_next_icon_new']['value'] : $settings['eael_post_list_pagination_next_icon']);
+
+        $this->add_render_attribute(
+            'post-list-pagination-attributes',
+            [
+                'data-nonce'                => wp_create_nonce( 'load_more' ),
+                'class'                     => [ 'post-list-pagination' ],
+                'data-widget-id'            => esc_attr( $this->get_id() ),
+                'data-widget'               => esc_attr( $this->get_id() ),
+                'data-page-id'              => esc_attr( $this->page_id ),
+                'data-class'                => get_class($this),
+                'data-args'                 => http_build_query($args),
+                'data-settings'             => http_build_query($data_settings),
+                'data-page'                 => '1',
+                'data-scroll-on-pagination' => esc_attr( $scroll_on_pagination ),
+                'data-scroll-offset'        => esc_attr( $scroll_offset ),
+                'data-template'             => wp_json_encode(['dir' => $dir_name, 'file_name' => $this->get_filename_only($this->get_template($this->get_settings('eael_post_list_layout_type'))), 'name' => $this->process_directory_name()], 1),
+            ]
+        );
+
+        echo '<div '; $this->print_render_attribute_string( 'post-list-pagination-attributes' ); echo '>
+            <button class="btn btn-prev-post" id="post-nav-prev-' . esc_attr( $this->get_id() ) . '" disabled="true" aria-label="previous">';
+                if (isset($settings['__fa4_migrated']['eael_post_list_pagination_prev_icon_new']) || empty($settings['eael_post_list_pagination_prev_icon'])) {
+                    Icons_Manager::render_icon( $settings['eael_post_list_pagination_prev_icon_new'], [ 'aria-hidden' => 'true' ] );
+                } else {
+                    echo '<span class="' . esc_attr( $settings['eael_post_list_pagination_prev_icon'] ) . '"></span>';
+                }
+            echo '</button>';
+            echo '<button class="btn btn-next-post" id="post-nav-next-' . esc_attr( $this->get_id() ) . '" aria-label="next">';
+                if (isset($settings['__fa4_migrated']['eael_post_list_pagination_next_icon_new']) || empty($settings['eael_post_list_pagination_next_icon'])) {
+                    Icons_Manager::render_icon( $settings['eael_post_list_pagination_next_icon_new'], [ 'aria-hidden' => 'true' ] );
+                } else {
+                    echo '<span class="' . esc_attr( $settings['eael_post_list_pagination_next_icon'] ) . '"></span>';
+                }
+            echo '</button>
+        </div>';
+    }
+
+    /**
+     * Render page number pagination
+     */
+    protected function render_page_number_pagination($settings, $args, $data_settings, $dir_name, $scroll_on_pagination, $scroll_offset, $query) {
+        if (!$query || !$query->have_posts()) {
+            return;
+        }
+
+        $total_pages = $query->max_num_pages;
+        if ($total_pages <= 1) {
+            return;
+        }
+
+        $this->add_render_attribute(
+            'post-list-pagination-wrapper',
+            [
+                'class' => [ 'eael-post-list-pagination' ],
+                'data-nonce'                => wp_create_nonce( 'load_more' ),
+                'data-widget-id'            => esc_attr( $this->get_id() ),
+                'data-widget'               => esc_attr( $this->get_id() ),
+                'data-page-id'              => esc_attr( $this->page_id ),
+                'data-class'                => get_class($this),
+                'data-args'                 => http_build_query($args),
+                'data-settings'             => http_build_query($data_settings),
+                'data-page'                 => '1',
+                'data-max-pages'            => esc_attr( $total_pages ),
+                'data-scroll-on-pagination' => esc_attr( $scroll_on_pagination ),
+                'data-scroll-offset'        => esc_attr( $scroll_offset ),
+                'data-template'             => wp_json_encode(['dir' => $dir_name, 'file_name' => $this->get_filename_only($this->get_template($this->get_settings('eael_post_list_layout_type'))), 'name' => $this->process_directory_name()], 1),
+                'data-pagination-type'      => $settings['eael_post_list_pagination'],
+            ]
+        );
+
+        if( 'pagination' === $settings['eael_post_list_pagination'] ) {
             $this->add_render_attribute(
-                'post-list-pagination-attributes',
+                'post-list-pagination-wrapper',
                 [
-                    'data-nonce'                => wp_create_nonce( 'load_more' ),
-                    'class'                     => [ 'post-list-pagination' ],
-                    'data-widget-id'            => esc_attr( $this->get_id() ),
-                    'data-widget'               => esc_attr( $this->get_id() ),
-                    'data-page-id'              => esc_attr( $this->page_id ),
-                    'data-class'                => get_class($this),
-                    'data-args'                 => http_build_query($args),
-                    'data-settings'             => http_build_query($data_settings),
-                    'data-page'                 => '1',
-                    'data-scroll-on-pagination' => esc_attr( $eael_post_list_scroll_on_pagination ),
-                    'data-scroll-offset'        => esc_attr( $eael_post_list_scroll_offset ),
-                    'data-template'             => wp_json_encode(['dir' => $dir_name, 'file_name' => $this->get_filename_only($template), 'name' => $this->process_directory_name()], 1),
+                    'data-pagination-mode' => $settings['eael_post_list_pagination_display']
                 ]
             );
-            $eael_post_list_pagination_prev_icon = (isset($settings['__fa4_migrated']['eael_post_list_pagination_prev_icon_new']) || empty($settings['eael_post_list_pagination_prev_icon']) ? $settings['eael_post_list_pagination_prev_icon_new']['value'] : $settings['eael_post_list_pagination_prev_icon']);
-            $eael_post_list_pagination_next_icon = (isset($settings['__fa4_migrated']['eael_post_list_pagination_next_icon_new']) || empty($settings['eael_post_list_pagination_next_icon']) ? $settings['eael_post_list_pagination_next_icon_new']['value'] : $settings['eael_post_list_pagination_next_icon']);
-
-            echo '<div '; $this->print_render_attribute_string( 'post-list-pagination-attributes' ); echo '>
-                <button class="btn btn-prev-post" id="post-nav-prev-' . esc_attr( $this->get_id() ) . '" disabled="true" aria-label="previous">';
-                    if (isset($settings['__fa4_migrated']['eael_post_list_pagination_prev_icon_new']) || empty($settings['eael_post_list_pagination_prev_icon'])) {
-                        Icons_Manager::render_icon( $settings['eael_post_list_pagination_prev_icon_new'], [ 'aria-hidden' => 'true' ] );
-                    } else {
-                        echo '<span class="' . esc_attr( $settings['eael_post_list_pagination_prev_icon'] ) . '"></span>';
-                    }               
-                echo '</button>';
-                echo '<button class="btn btn-next-post" id="post-nav-next-' . esc_attr( $this->get_id() ) . '" aria-label="next">';
-                    if (isset($settings['__fa4_migrated']['eael_post_list_pagination_next_icon_new']) || empty
-                    ($settings['eael_post_list_pagination_next_icon'])) {
-                        Icons_Manager::render_icon( $settings['eael_post_list_pagination_next_icon_new'], [ 'aria-hidden' => 'true' ] );
-                    } else {
-                        echo '<span class="' . esc_attr( $settings['eael_post_list_pagination_next_icon'] ) . '"></span>';
-                    }
-                echo '</button>
-			</div>';
         }
+        echo '<div '; $this->print_render_attribute_string( 'post-list-pagination-wrapper' ); echo '>';
+
+        $pagination_config = [
+            'base' => add_query_arg('paged', '%#%'),
+            'format' => '',
+            'current' => 0,
+            'total' => $total_pages,
+            'type' => 'array',
+            'show_all' => true,
+            'prev_next' => false,
+            'add_args' => false,
+        ];
+
+        $pagination_links = paginate_links($pagination_config);
+
+        if ($pagination_links) {
+            echo '<ul class="eael-page-numbers page-numbers">';
+            $total_pages = count($pagination_links);
+            foreach ($pagination_links as $key => $link) {
+                if (preg_match('/paged=(\d+)/', $link, $matches)) {
+                    $page_num = $matches[1];
+                    $pagination_links[$key] = str_replace([ '<a ' , '</a>' ], [ '<span href="" data-page="' . esc_attr($page_num) . '"', '</span>' ], $link);
+                }
+
+                if( $key === 0 ) {
+                    $pagination_links[$key] = str_replace('class="page-numbers', 'class="page-numbers current', $pagination_links[$key]);
+                }
+                if( $key === 8 && 'collapsed' === $settings['eael_post_list_pagination_display'] ) {
+                    echo '<span class="page-numbers dots dots-1">...</span>';
+                }
+
+                if( $key >= 7 && $key < $total_pages - 1 && 'collapsed' === $settings['eael_post_list_pagination_display'] ) {
+                    $pagination_links[$key] = str_replace('<span ', '<span style="display: none;" ', $pagination_links[$key]);
+                }
+                echo $pagination_links[$key];
+            }
+            echo '</ul>';
+        }
+
+        echo '</div>';
     }
 }

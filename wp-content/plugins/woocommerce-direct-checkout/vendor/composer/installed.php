@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'quadlayers/woocommerce-direct-checkout',
-        'pretty_version' => 'v3.6.2',
-        'version' => '3.6.2.0',
-        'reference' => '74196c986037a47dfabbddb03b0c9c5874afc8bb',
+        'pretty_version' => 'v3.6.6',
+        'version' => '3.6.6.0',
+        'reference' => 'bf929ecfa2b37338ccaf2fffbda2285e8861190c',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'automattic/jetpack-assets' => array(
-            'pretty_version' => 'v4.3.22',
-            'version' => '4.3.22.0',
-            'reference' => 'a8e17dfcefa0001f39bf2eeb173414372a182bac',
+            'pretty_version' => 'v4.3.32',
+            'version' => '4.3.32.0',
+            'reference' => 'e78fdf43e5de4ab80d183c3c36bd40eb8fc46a28',
             'type' => 'jetpack-library',
             'install_path' => __DIR__ . '/../../jetpack_vendor/automattic/jetpack-assets',
             'aliases' => array(),
@@ -56,9 +56,9 @@
             'dev_requirement' => false,
         ),
         'quadlayers/woocommerce-direct-checkout' => array(
-            'pretty_version' => 'v3.6.2',
-            'version' => '3.6.2.0',
-            'reference' => '74196c986037a47dfabbddb03b0c9c5874afc8bb',
+            'pretty_version' => 'v3.6.6',
+            'version' => '3.6.6.0',
+            'reference' => 'bf929ecfa2b37338ccaf2fffbda2285e8861190c',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

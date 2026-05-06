@@ -343,8 +343,8 @@
   line-height: 1.6;
 }
 
-.eael-content-timeline-content img,
-.eael-horizontal-timeline-item__card-inner img {
+.eael-content-timeline-content img:not(:is(.eael-timeline-excerpt img)),
+.eael-horizontal-timeline-item__card-inner img:not(:is(.eael-timeline-excerpt img)) {
   margin: 1em 0 0;
 }
 
@@ -572,46 +572,14 @@
   }
 }
 
-.content-timeline-layout-left.date-position-inside .eael-content-timeline-content,
-.content-timeline-layout-right.date-position-inside .eael-content-timeline-content {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-}
-
 .content-timeline-layout-left.date-position-inside .eael-content-timeline-content .eael-date,
 .content-timeline-layout-right.date-position-inside .eael-content-timeline-content .eael-date {
   position: static;
-  -webkit-box-ordinal-group: 2;
-      -ms-flex-order: 1;
-          order: 1;
-}
-
-.content-timeline-layout-left.date-position-inside .eael-content-timeline-content .eael-timeline-title,
-.content-timeline-layout-right.date-position-inside .eael-content-timeline-content .eael-timeline-title {
-  -webkit-box-ordinal-group: 4;
-      -ms-flex-order: 3;
-          order: 3;
-}
-
-.content-timeline-layout-left.date-position-inside .eael-content-timeline-content p,
-.content-timeline-layout-right.date-position-inside .eael-content-timeline-content p {
-  -webkit-box-ordinal-group: 4;
-      -ms-flex-order: 3;
-          order: 3;
 }
 
 .content-timeline-layout-left.date-position-inside .eael-content-timeline-content .eael-read-more,
 .content-timeline-layout-right.date-position-inside .eael-content-timeline-content .eael-read-more {
-  -ms-flex-item-align: start;
-      align-self: flex-start;
-  -webkit-box-ordinal-group: 4;
-      -ms-flex-order: 3;
-          order: 3;
+  float: left;
 }
 
 .content-timeline-layout-left.date-position-inside .eael-content-timeline-content ul,
@@ -622,6 +590,10 @@
       -ms-flex-order: 3;
           order: 3;
   padding-left: 20px;
+}
+
+.content-timeline-layout-left.date-position-inside .eael-content-timeline-content .eael-date {
+  text-align: left;
 }
 
 .content-timeline-layout-left.date-position-outside .eael-content-timeline-content .eael-read-more,

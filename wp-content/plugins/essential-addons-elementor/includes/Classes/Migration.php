@@ -27,7 +27,13 @@ class Migration
         $this->set_default_values();
 
         // make lite version available
-        set_transient('eael_install_lite', true, 1800);
+        if(function_exists('wp_get_environment_type')){
+            if (wp_get_environment_type() !== 'development') {
+                set_transient('eael_install_lite', true, 1800);
+            }
+        } else {
+            set_transient('eael_install_lite', true, 1800);
+        }
     }
 
     /**

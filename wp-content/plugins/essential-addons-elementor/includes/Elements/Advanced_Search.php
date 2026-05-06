@@ -123,9 +123,18 @@ class Advanced_Search extends Widget_Base {
 		);
 
 		$this->add_control(
+			'Seacrh_among_heading',
+			[
+				'label' => esc_html__( 'Search Among', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
 			'search_among_taxonomies',
 			[
-				'label'        => esc_html__( 'Search Among Taxonomies', 'essential-addons-elementor' ),
+				'label'        => esc_html__( 'Taxonomies', 'essential-addons-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'no',
@@ -136,7 +145,7 @@ class Advanced_Search extends Widget_Base {
 			$this->add_control(
 				'search_among_sku',
 				[
-					'label'        => esc_html__( 'Search Among SKU', 'essential-addons-elementor' ),
+					'label'        => esc_html__( 'SKU', 'essential-addons-elementor' ),
 					'type'         => Controls_Manager::SWITCHER,
 					'return_value' => 'yes',
 					'default'      => 'no',
@@ -145,19 +154,46 @@ class Advanced_Search extends Widget_Base {
 		}
 
 		$this->add_control(
+			'include_current_page',
+			[
+				'label'        => esc_html__( 'Include Current Page', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'Yes', 'essential-addons-elementor' ),
+				'label_off'    => __( 'No', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'no',
+				'description'  => esc_html__( 'Include the current page in search results when relevant to the search query.', 'essential-addons-elementor' )
+			]
+		);
+
+		$this->add_control(
+		    'post__not_in',
+		    [
+			    'label'       => __( 'Exclude Posts', 'essential-addons-elementor' ),
+			    'type'        => 'eael-select2',
+			    'label_block' => true,
+			    'multiple'    => true,
+			    'source_name' => 'eael_adv_search_post_list',
+			    'source_type' => 'any',
+				'descrition' => __( 'Selected posts (posts, pages, products, etc.) will be excluded from search results.', 'essential-addons-elementor'  )
+		    ]
+	    );
+		
+		$this->add_control(
 			'show_initial_result',
 			[
-				'label'   => esc_html__( 'Show Initial Result ', 'essential-addons-elementor' ),
+				'label'   => esc_html__( 'Initial Results Count', 'essential-addons-elementor' ),
 				'type'    => Controls_Manager::NUMBER,
 				'min'     => 1,
 				'default' => '5',
+				'separator' => 'before',
 			]
 		);
 
 		$this->add_control(
 			'show_category_list',
 			[
-				'label'        => esc_html__( 'Show Category List', 'essential-addons-elementor' ),
+				'label'        => esc_html__( 'Category List', 'essential-addons-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Show', 'essential-addons-elementor' ),
 				'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
@@ -171,8 +207,6 @@ class Advanced_Search extends Widget_Base {
             [
                 'label'        => esc_html__( 'Use Include & Exclude for Result', 'essential-addons-elementor' ),
                 'type'         => Controls_Manager::SWITCHER,
-                'label_on'     => __( 'Show', 'essential-addons-elementor' ),
-                'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
                 'return_value' => 'yes',
                 'default'      => 'no',
             ]
@@ -181,7 +215,7 @@ class Advanced_Search extends Widget_Base {
 		$this->add_control(
 			'show_category_search_result',
 			[
-				'label'        => esc_html__( 'Show Category Result', 'essential-addons-elementor' ),
+				'label'        => esc_html__( 'Category Result', 'essential-addons-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Show', 'essential-addons-elementor' ),
 				'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
@@ -191,12 +225,18 @@ class Advanced_Search extends Widget_Base {
 		);
 
 		$this->add_control(
+			'_heading_popular_keyword',
+			[
+				'label' => esc_html__( 'Popular Keywords', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+		$this->add_control(
 			'show_popular_keyword',
 			[
-				'label'        => esc_html__( 'Show Popular Keywords', 'essential-addons-elementor' ),
+				'label'        => esc_html__( 'Show', 'essential-addons-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Show', 'essential-addons-elementor' ),
-				'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 			]
@@ -205,7 +245,7 @@ class Advanced_Search extends Widget_Base {
 		$this->add_control(
 			'total_number_of_popular_search',
 			[
-				'label'     => esc_html__( 'Popular Keywords', 'essential-addons-elementor' ),
+				'label'     => esc_html__( 'Count', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::NUMBER,
 				'min'       => 1,
 				'default'   => 5,
@@ -247,19 +287,20 @@ class Advanced_Search extends Widget_Base {
 		$this->add_control(
 			'show_content_image',
 			[
-				'label'        => esc_html__( 'Show Content Image', 'essential-addons-elementor' ),
+				'label'        => esc_html__( 'Content Image', 'essential-addons-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Show', 'essential-addons-elementor' ),
 				'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
+				'separator' => 'before',
 			]
 		);
 
 		$this->add_control(
 			'show_search_result_all_results',
 			[
-				'label'        => esc_html__( 'Show Total Results', 'essential-addons-elementor' ),
+				'label'        => esc_html__( 'Total Results', 'essential-addons-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Show', 'essential-addons-elementor' ),
 				'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
@@ -271,7 +312,7 @@ class Advanced_Search extends Widget_Base {
 		$this->add_control(
 			'show_search_button',
 			[
-				'label'        => esc_html__( 'Show Search Button', 'essential-addons-elementor' ),
+				'label'        => esc_html__( 'Search Button', 'essential-addons-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __( 'Show', 'essential-addons-elementor' ),
 				'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
@@ -283,10 +324,8 @@ class Advanced_Search extends Widget_Base {
 		$this->add_control(
 			'result_on_new_tab',
 			[
-				'label'        => esc_html__( 'Open Result Link on New Tab', 'essential-addons-elementor' ),
+				'label'        => esc_html__( 'Result Link on New Tab', 'essential-addons-elementor' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __( 'Yes', 'essential-addons-elementor' ),
-				'label_off'    => __( 'No', 'essential-addons-elementor' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 				'description'  => esc_html__( 'Open search result\'s link on a new tab on click', 'essential-addons-elementor' )
@@ -297,13 +336,69 @@ class Advanced_Search extends Widget_Base {
 			$this->add_control(
 				'show_product_price',
 				[
-					'label'        => esc_html__( 'Show Product Price', 'essential-addons-elementor' ),
+					'label'        => esc_html__( 'Product Price', 'essential-addons-elementor' ),
+					'type'         => Controls_Manager::SWITCHER,
+					'label_on'     => __( 'Show', 'essential-addons-elementor' ),
+					'label_off'    => __( 'Hide', 'essential-addons-elementor' ),
+					'return_value' => 'yes',
+					'default'      => 'no',
+					'description'  => esc_html__( 'Show product price with product title.', 'essential-addons-elementor' )
+				]
+			);
+		}
+
+		if ( is_multisite() && is_super_admin() && is_main_site() ) {
+			$this->add_control(
+				'multisite_search_heading',
+				[
+					'label' => esc_html__( 'Multisite Search', 'essential-addons-elementor' ),
+					'type'  => Controls_Manager::HEADING,
+					'separator' => 'before',
+				]
+			);
+
+			$this->add_control(
+				'enable_multisite_search',
+				[
+					'label'        => esc_html__( 'Enable Multisite Search', 'essential-addons-elementor' ),
 					'type'         => Controls_Manager::SWITCHER,
 					'label_on'     => __( 'Yes', 'essential-addons-elementor' ),
 					'label_off'    => __( 'No', 'essential-addons-elementor' ),
 					'return_value' => 'yes',
 					'default'      => 'no',
-					'description'  => esc_html__( 'Show product price with product title.', 'essential-addons-elementor' )
+					'description'  => esc_html__( 'Search across multiple sites in the network.', 'essential-addons-elementor' )
+				]
+			);
+
+			$this->add_control(
+				'multisite_search_sites',
+				[
+					'label'       => esc_html__( 'Select Sites', 'essential-addons-elementor' ),
+					'type'        => Controls_Manager::SELECT2,
+					'multiple'    => true,
+					'label_block' => true,
+					'options'     => $this->get_multisite_list(),
+					'default'     => [],
+					'condition'   => [
+						'enable_multisite_search' => 'yes',
+					],
+					'description' => esc_html__( 'Leave empty to search all sites in the network.', 'essential-addons-elementor' )
+				]
+			);
+
+			$this->add_control(
+				'multisite_show_site_name',
+				[
+					'label'        => esc_html__( 'Show Site Name in Results', 'essential-addons-elementor' ),
+					'type'         => Controls_Manager::SWITCHER,
+					'label_on'     => __( 'Yes', 'essential-addons-elementor' ),
+					'label_off'    => __( 'No', 'essential-addons-elementor' ),
+					'return_value' => 'yes',
+					'default'      => 'yes',
+					'condition'    => [
+						'enable_multisite_search' => 'yes',
+					],
+					'description'  => esc_html__( 'Display the site name with each search result.', 'essential-addons-elementor' )
 				]
 			);
 		}
@@ -326,7 +421,7 @@ class Advanced_Search extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'Enter Search Keyword', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -338,7 +433,7 @@ class Advanced_Search extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'All Categories', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -350,7 +445,7 @@ class Advanced_Search extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'Search', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -373,7 +468,7 @@ class Advanced_Search extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'Popular Keywords', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -405,7 +500,7 @@ class Advanced_Search extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'Categories', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -437,7 +532,7 @@ class Advanced_Search extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'View All Results', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -450,7 +545,7 @@ class Advanced_Search extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'Total [post_count] Results', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -462,7 +557,7 @@ class Advanced_Search extends Widget_Base {
 				'type'    => Controls_Manager::TEXT,
 				'default' => __( 'No Record Found', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -1964,6 +2059,39 @@ class Advanced_Search extends Widget_Base {
 		return $list;
 	}
 
+	public function get_multisite_list() {
+		if ( ! is_multisite() || ! is_super_admin() || ! is_main_site() ) {
+			return [];
+		}
+
+		$list = get_transient( 'eael_adv_search_multisite_list' );
+		if ( $list && is_array( $list ) ) {
+			return $list;
+		}
+
+		$sites = get_sites( array(
+			'public'   => 1,
+			'archived' => 0,
+			'mature'   => 0,
+			'spam'     => 0,
+			'deleted'  => 0,
+			'number'   => 50, // Limit to 100 sites for performance
+		) );
+
+		$list = [];
+		if ( ! empty( $sites ) ) {
+			foreach ( $sites as $site ) {
+				$site_details = get_blog_details( $site->blog_id );
+				if ( $site_details ) {
+					$list[ $site->blog_id ] = $site_details->blogname . ' (' . $site_details->domain . $site_details->path . ')';
+				}
+			}
+			set_transient( 'eael_adv_search_multisite_list', $list, 30 * MINUTE_IN_SECONDS );
+		}
+
+		return $list;
+	}
+
 	public function get_post_term_list( $post_list = [] ) {
         $settings = $this->get_settings_for_display();
 
@@ -2010,7 +2138,12 @@ class Advanced_Search extends Widget_Base {
 			'show_search_result_all_results' => 'yes' === $settings[ 'show_search_result_all_results' ] ? 1 : 0,
 			'result_on_new_tab'              => $settings[ 'result_on_new_tab' ],
 			'show_product_price'             => isset( $settings[ 'show_product_price' ] ) ? $settings[ 'show_product_price' ] : '',
+			'include_current_page'           => isset( $settings[ 'include_current_page' ] ) ? $settings[ 'include_current_page' ] : 'no',
 		];
+
+		if( ! empty( $settings[ 'post__not_in' ] ) ) {
+			$args['post__not_in'] = $settings[ 'post__not_in' ];
+		}
 
 		if( ! $is_archive ){
 			$args['current_post_id'] = get_the_ID();
@@ -2033,6 +2166,16 @@ class Advanced_Search extends Widget_Base {
 
 		if ( !empty( $settings[ 'eael_adv_search_post_list' ] ) ) {
 			$args[ 'post_type' ] = $settings[ 'eael_adv_search_post_list' ];
+		}
+
+		if ( is_multisite() && is_main_site() ) {
+			$enable_multisite_search = isset( $settings[ 'enable_multisite_search' ] ) ? $settings[ 'enable_multisite_search' ] : 'no';
+
+			if ( 'yes' === $enable_multisite_search ) {
+				$args[ 'enable_multisite_search' ] = $enable_multisite_search;
+				$args[ 'multisite_search_sites' ] = isset( $settings[ 'multisite_search_sites' ] ) ? $settings[ 'multisite_search_sites' ] : [];
+				$args[ 'multisite_show_site_name' ] = isset( $settings[ 'multisite_show_site_name' ] ) ? $settings[ 'multisite_show_site_name' ] : 'yes';
+			}
 		}
 
 		$form_style = 'eael-advanced-search-form-style-' . $settings[ 'eael_adv_search_style' ];
@@ -2072,7 +2215,10 @@ class Advanced_Search extends Widget_Base {
 					<?php if ( $settings[ 'show_category_list' ] == 'yes' ): ?>
                         <div class="eael-advance-search-select">
                             <span class="icon fas fa-chevron-down"></span>
-							<?php echo $this->cate_list_render(); ?> <!-- Already escaped -->
+							<?php
+								// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+								echo $this->cate_list_render();
+							?>
                         </div>
 					<?php endif; ?>
                     <?php if ( $settings['show_search_button'] === 'yes' ): ?>
@@ -2082,7 +2228,10 @@ class Advanced_Search extends Widget_Base {
 
 				<?php $this->render_popular_keyword( $settings ); ?>
 
-				<?php echo $this->search_result_render( $settings ); ?> <!-- Already escaped -->
+				<?php
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+					echo $this->search_result_render( $settings );
+				?>
             </div>
         </div>
 
@@ -2187,7 +2336,12 @@ class Advanced_Search extends Widget_Base {
 					$tag = Helper::eael_validate_html_tag( $settings['eael_popular_search_text_tag'] );
 					echo '<' . esc_attr( $tag ) . ' class="eael-advanced-search-popular-keyword-text">' . wp_kses( $settings['popular_search_text'], Helper::eael_allowed_tags() ) . '</'. esc_attr( $tag ) .'>';
 				} ?>
-                <div class="eael-popular-keyword-content"><?php printf("%s", $lists); ?></div> <!-- Already escaped -->
+                <div class="eael-popular-keyword-content">
+					<?php 
+						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						printf("%s", $lists);
+					?>
+				</div>
             </div>
 		<?php endif; ?>
 		<?php

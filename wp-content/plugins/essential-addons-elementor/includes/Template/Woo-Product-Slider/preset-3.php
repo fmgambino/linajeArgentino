@@ -41,7 +41,7 @@ $reverse = ($settings['eael_product_slider_column_reverse'] == 'yes') ? 'eael-re
 
 if ( true === wc_get_loop_product_visibility( $product->get_id() ) || $product->is_visible() ) {
     ?>
-    <li <?php post_class( ['product', 'swiper-slide'] ); ?>>
+    <div <?php post_class( ['product', 'swiper-slide'] ); ?>>
         <div class="eael-product-slider <?php echo esc_attr( $reverse );?>">
             <div class="product-image-wrap">
                 <div class="image-wrap">
@@ -113,12 +113,12 @@ if ( true === wc_get_loop_product_visibility( $product->get_id() ) || $product->
                             </a>
                         </li>
 		            <?php } ?>
-                    <li class="view-details" title="Details"><?php echo '<a aria-label="view_details_' . $product->get_id() . '" href="' . esc_url( $product->get_permalink() ) . '"><i class="fas fa-link"></i></a>'; ?></li>
+                    <li class="view-details" title="Details"><?php echo '<a aria-label="view_details_' . esc_attr( $product->get_id() ) . '" href="' . esc_url( $product->get_permalink() ) . '"><i class="fas fa-link"></i></a>'; ?></li>
                 </ul>
 
                 <div class="eael-add-to-cart-button"><?php woocommerce_template_loop_add_to_cart(); ?></div>
             </div>
         </div>
-    </li>
+    </div>
     <?php
 }

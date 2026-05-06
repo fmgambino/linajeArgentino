@@ -141,12 +141,15 @@ trait Instagram_Feed
         }
 
         if ($items = $instagram_data['data']) {
-            $items = array_splice($items, ($page * $settings['eael_instafeed_image_count']['size']),
-                $settings['eael_instafeed_image_count']['size']);
+            // Get max count across all active breakpoints
+            $max_count = $this->get_max_count_across_breakpoints($settings);
+
+            $items = array_splice($items, ($page * $max_count), $max_count);
 
 	        $pattern        = '/#\w+/';
 			$user_hash_tags = $settings['eael_instafeed_hashtags'] ? explode(',', $settings['eael_instafeed_hashtags']) : [];
 	        $user_hash_tags = array_map('trim', $user_hash_tags);
+            $item_index = 0;
             foreach ($items as $item) {
 	            if ( !empty( $user_hash_tags ) ){
 		            $caption = ! empty( $item['caption'] ) ? $item['caption'] : '';
@@ -166,19 +169,27 @@ trait Instagram_Feed
 //                $img_alt_content = __('Photo by', 'essential-addons-elementor') . $img_alt_posted_by . __(' on ', 'essential-addons-elementor') . $img_alt_posted_on;
                 $img_alt_content = __('Photo by ', 'essential-addons-elementor') . $img_alt_posted_by;
 
+                $is_linked = false;
+                $target = '';
                 if ('yes' === $settings['eael_instafeed_link']) {
+                    $is_linked = true;
                     $target = ($settings['eael_instafeed_link_target']) ? 'target=_blank' : 'target=_self';
-                } else {
-                    $item['permalink'] = '#';
-                    $target = '';
                 }
 
                 $image_src = ($item['media_type'] == 'VIDEO') ? $item['thumbnail_url'] : $item['media_url'];
                 $caption_length = ( ! empty( $settings['eael_instafeed_caption_length'] ) & $settings['eael_instafeed_caption_length'] > 0 )  ? $settings['eael_instafeed_caption_length'] : 60;
-                
+
+                // Add index-based class for responsive visibility
+                $item_class = 'eael-instafeed-item eael-instafeed-item-' . ($item_index + 1);
+
                 if ($settings['eael_instafeed_layout'] == 'overlay') {
-                    $html .= '<a href="' . $item['permalink'] . '" ' . esc_attr($target) . ' class="eael-instafeed-item">
-                        <div class="eael-instafeed-item-inner">
+                    if ( $is_linked ) {
+                        $html .= '<a href="' . $item['permalink'] . '" ' . esc_attr($target) . ' class="' . esc_attr($item_class) . '">';
+                    } else {
+                        $html .= '<div class="eael-instafeed-item">';
+                    }
+
+                    $html .= '   <div class="eael-instafeed-item-inner">
                             <img alt="' . $img_alt_content . '" class="eael-instafeed-img" src="' . $image_src . '">
 
                             <div class="eael-instafeed-caption">
@@ -208,11 +219,15 @@ trait Instagram_Feed
                     $html .= '</div>';
                     $html .= '</div>
                             </div>
-                        </div>
-                    </a>';
+                        </div>';
+                    if ( $is_linked ) {
+                        $html .= '</a>';
+                    } else {
+                        $html .= '</div>';
+                    }
                 } else {
 
-                    $html .= '<div class="eael-instafeed-item">
+                    $html .= '<div class="' . esc_attr($item_class) . '">
                         <div class="eael-instafeed-item-inner">
                             <header class="eael-instafeed-item-header clearfix">
                                <div class="eael-instafeed-item-user clearfix">';
@@ -230,9 +245,14 @@ trait Instagram_Feed
                         $html .= '<span class="eael-instafeed-post-time"><i class="far fa-clock" aria-hidden="true"></i> ' . gmdate("d M Y",
                             strtotime($item['timestamp'])) . '</span>';
                     }
-                    $html .= '</header>
-                            <a href="' . $item['permalink'] . '" ' . esc_attr($target) . ' class="eael-instafeed-item-content">
-                                <img alt="' . $img_alt_content . '" class="eael-instafeed-img" src="' . $image_src . '">';
+                    $html .= '</header>';
+                    if ( $is_linked ) {
+                        $html .= '<a href="' . $item['permalink'] . '" ' . esc_attr($target) . ' class="eael-instafeed-item-content">';
+                    } else {
+                        $html .= '<div class="eael-instafeed-item-content">';
+                    }
+
+                    $html .= '<img alt="' . $img_alt_content . '" class="eael-instafeed-img" src="' . $image_src . '">';
 
                     if ($settings['eael_instafeed_card_style'] == 'inner' && $settings['eael_instafeed_caption'] && !empty($item['caption'])) {
                         $html .= '<div class="eael-instafeed-caption">
@@ -243,8 +263,13 @@ trait Instagram_Feed
                                         </div>
                                     </div>';
                     }
-                    $html .= '</a>
-                            <div class="eael-instafeed-item-footer">
+                    if ( $is_linked ) {
+                        $html .= '</a>';
+                    } else {
+                        $html .= '</div>';
+                    }
+                    
+                    $html .= '<div class="eael-instafeed-item-footer">
                                 <div class="clearfix">';
                     if ($settings['eael_instafeed_card_style'] == 'inner' && $settings['eael_instafeed_date']) {
                         $html .= '<span class="eael-instafeed-post-time"><i class="far fa-clock" aria-hidden="true"></i> ' . gmdate("d M Y",
@@ -259,12 +284,16 @@ trait Instagram_Feed
                         </div>
                     </div>';
                 }
+                $item_index++;
             }
         }
 
         if (isset($_REQUEST['action']) && $_REQUEST['action'] == 'instafeed_load_more') {
+            // Use max count for pagination calculation
+            $count_for_pagination = $this->get_max_count_across_breakpoints($settings);
+
             $data = [
-                'num_pages' => ceil(count($instagram_data['data']) / $settings['eael_instafeed_image_count']['size']),
+                'num_pages' => ceil(count($instagram_data['data']) / $count_for_pagination),
                 'html' => $html,
             ];
 
@@ -272,5 +301,24 @@ trait Instagram_Feed
         }
 
         return $html;
+    }
+
+    /**
+     * Get maximum count across all active breakpoints
+     */
+    protected function get_max_count_across_breakpoints($settings) {
+        $max_count = isset($settings['eael_instafeed_image_count']['size']) ? $settings['eael_instafeed_image_count']['size'] : 12;
+
+        // Get active breakpoints from Elementor
+        $active_breakpoints = \Elementor\Plugin::$instance->breakpoints->get_active_breakpoints();
+
+        foreach ($active_breakpoints as $breakpoint_key => $breakpoint) {
+            $key = 'eael_instafeed_image_count_' . $breakpoint_key;
+            if (isset($settings[$key]['size']) && $settings[$key]['size'] > $max_count) {
+                $max_count = $settings[$key]['size'];
+            }
+        }
+
+        return $max_count;
     }
 }

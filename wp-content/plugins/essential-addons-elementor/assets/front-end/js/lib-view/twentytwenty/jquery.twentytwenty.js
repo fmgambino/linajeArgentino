@@ -1,3 +1,42 @@
+/**
+ * eatwentytwenty.js
+ * 
+ * Extended version of the original "TwentyTwenty" jQuery plugin.
+ * Use with caution when upgrading or modifying, since this file contains
+ * custom modifications (e.g., external API access and auto-slide support).
+ * 
+ * Purpose:
+ *   Provides a responsive before/after image comparison slider.
+ * 
+ * Features:
+ * - Horizontal and vertical orientation support.
+ * - Draggable or hover-based slider movement.
+ * - Click-to-move option.
+ * - Auto-slide animation support (extended).
+ * - Labels and overlay support for "Before" and "After".
+ * - Fully responsive – recalculates on window resize.
+ * - External API access (added in this version) via jQuery .data():
+ *      - animateSlider(state, startPct) → Animates slider to "before" or "after".
+ *      - adjustSlider(pct) → Directly positions slider at percentage (0–1).
+ *      - getSliderPercentage(x, y) → Calculates slider percentage from coordinates.
+ * 
+ * Usage:
+ *   // Initialize
+ *   $("#my-slider").eatwentytwenty({ orientation: "horizontal" });
+ * 
+ *   // Get API
+ *   let api = $("#my-slider").data("eatwentytwenty");
+ * 
+ *   // Control externally
+ *   api.animateSlider("after", 0.5);
+ *   api.adjustSlider(0.3);
+ * 
+ * NOTE:
+ * - This is NOT the vanilla TwentyTwenty plugin.
+ * - If you update from the original TwentyTwenty source, carefully merge changes.
+ * 
+ */
+
 (function($){
 
   $.fn.eatwentytwenty = function(options) {
@@ -9,7 +48,10 @@
       no_overlay: false,
       move_slider_on_hover: false,
       move_with_handle_only: true,
-      click_to_move: false
+      click_to_move: false,
+      autoSlide: false,
+      autoSlideSpeed: 1000,
+      autoSlidePause: 500,
     }, options);
 
     return this.each(function() {
@@ -19,7 +61,6 @@
       var sliderOrientation = options.orientation;
       var beforeDirection = (sliderOrientation === 'vertical') ? 'down' : 'left';
       var afterDirection = (sliderOrientation === 'vertical') ? 'up' : 'right';
-
 
       container.wrap("<div class='twentytwenty-wrapper twentytwenty-" + sliderOrientation + "'></div>");
       if(!options.no_overlay) {
@@ -36,8 +77,15 @@
       afterImg.addClass("twentytwenty-after");
 
       var overlay = container.find(".twentytwenty-overlay");
-      overlay.append("<div class='twentytwenty-before-label' data-content='"+options.before_label+"'></div>");
-      overlay.append("<div class='twentytwenty-after-label' data-content='"+options.after_label+"'></div>");
+      $("<div>", {
+        "class": "twentytwenty-before-label",
+        "data-content": options.before_label
+      }).appendTo(overlay);
+
+      $("<div>", {
+        "class": "twentytwenty-after-label",
+        "data-content": options.after_label
+      }).appendTo(overlay);
 
       var calcOffset = function(dimensionPct) {
         var w = beforeImg.width();
@@ -51,14 +99,14 @@
       };
 
       var adjustContainer = function(offset) {
-      	if (sliderOrientation === 'vertical') {
+        if (sliderOrientation === 'vertical') {
           beforeImg.css("clip", "rect(0,"+offset.w+","+offset.ch+",0)");
           afterImg.css("clip", "rect("+offset.ch+","+offset.w+","+offset.h+",0)");
-      	}
-      	else {
+        }
+        else {
           beforeImg.css("clip", "rect(0,"+offset.cw+","+offset.h+",0)");
           afterImg.css("clip", "rect(0,"+offset.w+","+offset.h+","+offset.cw+")");
-    	}
+        }
         container.css("height", offset.h);
       };
 
@@ -68,13 +116,19 @@
         adjustContainer(offset);
       };
 
-      // Return the number specified or the min/max number if it outside the range given.
       var minMaxNumber = function(num, min, max) {
         return Math.max(min, Math.min(max, num));
       };
 
-      // Calculate the slider percentage based on the position.
       var getSliderPercentage = function(positionX, positionY) {
+        // Ensure offset and dimension variables are initialized
+        if (offsetX === 0 && offsetY === 0 && imgWidth === 0 && imgHeight === 0) {
+          offsetX = container.offset().left;
+          offsetY = container.offset().top;
+          imgWidth = beforeImg.width();
+          imgHeight = beforeImg.height();
+        }
+
         var sliderPercentage = (sliderOrientation === 'vertical') ?
           (positionY-offsetY)/imgHeight :
           (positionX-offsetX)/imgWidth;
@@ -82,8 +136,12 @@
         return minMaxNumber(sliderPercentage, 0, 1);
       };
 
-
       $(window).on("resize.eatwentytwenty", function(e) {
+        // Update offset and dimensions on resize
+        offsetX = container.offset().left;
+        offsetY = container.offset().top;
+        imgWidth = beforeImg.width();
+        imgHeight = beforeImg.height();
         adjustSlider(sliderPct);
       });
 
@@ -91,13 +149,9 @@
       var offsetY = 0;
       var imgWidth = 0;
       var imgHeight = 0;
+      var slideHandle;
+
       var onMoveStart = function(e) {
-        if (((e.distX > e.distY && e.distX < -e.distY) || (e.distX < e.distY && e.distX > -e.distY)) && sliderOrientation !== 'vertical') {
-          e.preventDefault();
-        }
-        else if (((e.distX < e.distY && e.distX < -e.distY) || (e.distX > e.distY && e.distX > -e.distY)) && sliderOrientation === 'vertical') {
-          e.preventDefault();
-        }
         container.addClass("active");
         offsetX = container.offset().left;
         offsetY = container.offset().top;
@@ -111,7 +165,7 @@
         }
       };
       var onMoveEnd = function() {
-          container.removeClass("active");
+        container.removeClass("active");
       };
 
       var moveTarget = options.move_with_handle_only ? slider : container;
@@ -143,6 +197,54 @@
           sliderPct = getSliderPercentage(e.pageX, e.pageY);
           adjustSlider(sliderPct);
         });
+      }
+
+      // --- Exposed method ---
+      function animateSlider(state, startPct, step) {
+        clearInterval(slideHandle);
+        var pct = startPct;
+        var step = step/10000 || 0.001;
+        var interval = 1;
+        
+        if (state === 'before') {
+          slideHandle = setInterval(function() {
+            pct -= step;
+            adjustSlider(pct);
+            if (pct <= 0) clearInterval(slideHandle);
+          }, interval);
+        } else {
+          slideHandle = setInterval(function() {
+            pct += step;
+            adjustSlider(pct);
+            if (pct >= 1) clearInterval(slideHandle);
+          }, interval);
+        }
+      }
+
+      // Initialize offset and dimension variables
+      var initializeOffsetAndDimensions = function() {
+        offsetX = container.offset().left;
+        offsetY = container.offset().top;
+        imgWidth = beforeImg.width();
+        imgHeight = beforeImg.height();
+      };
+
+      // --- Store API for external use ---
+      container.data("eatwentytwenty", {
+        animateSlider: animateSlider,
+        adjustSlider: adjustSlider,
+        getSliderPercentage: getSliderPercentage,
+        initializeOffsetAndDimensions: initializeOffsetAndDimensions
+      });
+
+      // Initialize dimensions after images are loaded
+      beforeImg.on('load', function() {
+        initializeOffsetAndDimensions();
+      });
+
+      // If images are already loaded, initialize immediately
+      if (beforeImg[0].complete) {
+        initializeOffsetAndDimensions();
       }
 
       $(window).trigger("resize.eatwentytwenty");

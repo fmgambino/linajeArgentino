@@ -272,7 +272,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Collapsed Label', 'essential-addons-elementor' ),
 				'type'    => Controls_Manager::TEXT,
-				'ai'      => [ 'active' => false ],
+				'ai'      => [ 'active' => true ],
 				'default' => esc_html__( 'See More', 'essential-addons-elementor' ),
 				'condition' => [
 					'eael_mcpt_collaps_feature' => 'yes'
@@ -300,7 +300,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Expanded Label', 'essential-addons-elementor' ),
 				'type'    => Controls_Manager::TEXT,
-				'ai'      => [ 'active' => false ],
+				'ai'      => [ 'active' => true ],
 				'default' => esc_html__( 'See Less', 'essential-addons-elementor' ),
 				'condition' => [
 					'eael_mcpt_collaps_feature' => 'yes'
@@ -372,7 +372,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 			[
 				'label'     => '',
 				'type' 	    => Controls_Manager::TEXT,
-				'ai'   	    => [ 'active' => false, ],
+				'ai'   	    => [ 'active' => true, ],
 				'label_block' => true,
 				'condition' => [
 					'eael_mcpt_icon_type' => 'text',
@@ -457,7 +457,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 				'label'   => esc_html__( 'Title', 'essential-addons-elementor'),
 				'type'    => Controls_Manager::TEXT,
 				'default' => esc_html__( 'Feature', 'essential-addons-elementor'),
-				'ai' 	  => [ 'active' => false ],
+				'ai' 	  => [ 'active' => true ],
 			]
 		);
 
@@ -531,7 +531,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 				'label'   => 'Name',
 				'type'    => Controls_Manager::TEXT,
 				'default' => 'Package',
-				'ai'      => [ 'active' => false, ],
+				'ai'      => [ 'active' => true, ],
 			]
 		);
 
@@ -588,7 +588,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 			[
 				'label'   => esc_html__( 'Featured Text Label', 'essential-addons-elementor' ),
 				'type'    => Controls_Manager::TEXT,
-				'ai' 	  => [ 'active' => false ],
+				'ai' 	  => [ 'active' => true ],
 				'separator' => 'after',
 				'default' => esc_html__( 'Best Value', 'essential-addons-elementor' ),
 				'condition' => [
@@ -603,7 +603,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 				'label'   => esc_html__( 'Currency', 'essential-addons-elementor' ),
 				'default' => '$',
 				'type'    => Controls_Manager::TEXT,
-				'ai' 	  => [ 'active' => false, ],
+				'ai' 	  => [ 'active' => true, ],
 			]
 		);
 
@@ -675,7 +675,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 				'label'   => esc_html__( 'Period (Per)', 'essential-addons-elementor' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => esc_html__( 'month', 'essential-addons-elementor' ),
-				'ai' 	  => [ 'active' => false, ],
+				'ai' 	  => [ 'active' => true, ],
 			]
 		);
 
@@ -685,7 +685,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 				'label'   => esc_html__( 'Period Separator', 'essential-addons-elementor' ),
 				'type'    => Controls_Manager::TEXT,
 				'default' => '/',
-				'ai' 	  => [ 'active' => false, ],
+				'ai' 	  => [ 'active' => true, ],
 			]
 		);
 
@@ -707,7 +707,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 				'label'   => esc_html__( 'Text', 'essential-addons-elementor' ),
 				'default' => esc_html__( 'Buy Now', 'essential-addons-elementor' ),
 				'type'    => Controls_Manager::TEXT,
-				'ai' 	  => [ 'active' => false, ],
+				'ai' 	  => [ 'active' => true, ],
 				'condition' => [
 					"eael_mcpt_package_enable_button" => 'yes',
 				]
@@ -1864,6 +1864,32 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 			]
 		);
 
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'     => 'eael_mcpt_feature_package_border',
+				'selector' => '{{WRAPPER}} .eael-multicolumn-pricing-table-wrapper .eael-mcpt-package:not(.eael-mcpt-title-cell)',
+				'condition' => [
+					'eael_mcpt_layout' => 'retro-layout',
+				]
+			]
+		);
+
+		$this->add_responsive_control(
+			'eael_mcpt_feature_package_border_radius',
+			[
+				'label' => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'selectors' => [
+					'{{WRAPPER}} .eael-multicolumn-pricing-table-wrapper .eael-mcpt-package:not(.eael-mcpt-title-cell)' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'eael_mcpt_layout' => 'retro-layout',
+				]
+			]
+		);
+
 		$this->add_control(
 			'eael_mcpt_feature_package_heading',
 			[
@@ -2667,7 +2693,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 			echo '</div>';
 		}
 		?>
-		<div class="eael-mcpt-cell eael-mcpt-package<?php echo " elementor-repeater-item-{$pack_id}" . ( $is_recomended ? " eael-mcpt-featured" : '' ); ?>">
+		<div class="eael-mcpt-cell eael-mcpt-package<?php echo " elementor-repeater-item-" . esc_attr( $pack_id ) . ( $is_recomended ? " eael-mcpt-featured" : '' ); ?>">
 			<?php
 				$is_marquee = isset( $settings['eael_mcpt_package_title_effect'] ) && 'marquee' === $settings['eael_mcpt_package_title_effect'];
 				if ( $is_marquee ) {
@@ -2723,6 +2749,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 
 			<?php
 			if( 'retro-layout' === $settings['eael_mcpt_layout'] ) {
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo $this->get_buy_button_html( $package, $pack_id );
 			}
 			?>
@@ -2741,8 +2768,7 @@ class Multicolumn_Pricing_Table extends Widget_Base {
 			}
 
 			if ( isset( $feature['eael_mcpt_feature_show_content'] ) && 'yes' === $feature['eael_mcpt_feature_show_content'] ) {
-				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped;
-				echo '<div class="eael-mcpt-feature-content">' . $this->parse_text_editor( $feature['eael_mcpt_feature_content'] ) . '</div>';
+				echo '<div class="eael-mcpt-feature-content">' . $this->parse_text_editor( wp_kses( $feature['eael_mcpt_feature_content'], Helper::eael_allowed_tags() ) ) . '</div>';
 			}
 
 			if ( isset( $feature['eael_mcpt_feature_content_position'] ) && 'left' === $feature['eael_mcpt_feature_content_position'] && ! empty( $feature['eael_mcpt_feature_icon'] ) ) {

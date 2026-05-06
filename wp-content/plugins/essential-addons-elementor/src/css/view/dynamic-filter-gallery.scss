@@ -4,6 +4,59 @@
 			display: none !important;
 		}
 	}
+
+	// Left filter position layout
+	&.eael-filter-position-left {
+		display: flex;
+		align-items: flex-start;
+		gap: 20px;
+
+		.eael-filter-gallery-control {
+			flex: 0 0 200px;
+			width: 200px;
+			margin-bottom: 0;
+
+			ul {
+				display: flex;
+				flex-direction: column;
+				margin: 0;
+				text-align: left;
+
+				li {
+					display: block;
+					margin: 0 0 10px 0;
+					text-align: left;
+				}
+			}
+		}
+
+		.eael-filter-gallery-container {
+			flex: 1;
+		}
+
+		// Responsive adjustments
+		@media (max-width: 768px) {
+			flex-direction: column;
+
+			.eael-filter-gallery-control {
+				flex: none;
+				width: 100%;
+				margin-bottom: 20px;
+
+				ul {
+					flex-direction: row;
+					flex-wrap: wrap;
+					text-align: center;
+
+					li {
+						display: inline-block;
+						margin: 0 5px 10px 0;
+						text-align: center;
+					}
+				}
+			}
+		}
+	}
 }
 .dynamic-gallery-item {
     float: left;
@@ -30,6 +83,7 @@
 
 .eael-load-more-button-wrap.dynamic-filter-gallery-loadmore {
 	display: flex;
+	width: 100%;
 }
 
 .dynamic-filter-gallery-loadmore .eael-load-more-button {

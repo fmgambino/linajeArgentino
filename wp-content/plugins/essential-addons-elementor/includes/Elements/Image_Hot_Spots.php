@@ -186,7 +186,7 @@ class Image_Hot_Spots extends Widget_Base
                     'label_block'     => true,
                     'default'         => 'Go',
                     'ai' => [
-                        'active' => false,
+                        'active' => true,
                     ],
                 ]
             );
@@ -960,14 +960,24 @@ class Image_Hot_Spots extends Widget_Base
                 $i = 1;
                 foreach ($settings['hot_spots'] as $index => $item) :
 	                if ( $item['hotspot_type'] === 'icon' ) {
-		                $icon = ( ( isset( $item['__fa4_migrated']['hotspot_icon_new'] ) || empty( $item['hotspot_icon'] ) ) ? \Essential_Addons_Elementor\Classes\Helper::get_render_icon($item['hotspot_icon_new'], ['class'=>'eael-hotspot-icon eael-hotspot-tooltip']) : '<i class="eael-hotspot-icon eael-hotspot-tooltip '.esc_attr($item['hotspot_icon']).'"></i>' );
+		                $icon = ( ( isset( $item['__fa4_migrated']['hotspot_icon_new'] ) || empty( $item['hotspot_icon'] ) ) ? Helper::get_render_icon($item['hotspot_icon_new'], ['class'=>'eael-hotspot-icon eael-hotspot-tooltip']) : '<i class="eael-hotspot-icon eael-hotspot-tooltip '.esc_attr($item['hotspot_icon']).'"></i>' );
+                        if( 'svg' === $item['hotspot_icon_new']['library'] && !empty( $item['hotspot_icon_new']['value']['url'] ) ) {
+                            $icon = [];
+                            $icon['url'] = $item['hotspot_icon_new']['value']['url'];
+                            $alt_text = '';
+                            if ( isset( $item['hotspot_icon_new']['value']['id'] ) ) {
+                                $alt_text = get_post_meta($item['hotspot_icon_new']['value']['id'], '_wp_attachment_image_alt', true);
+                            } 
+
+                            $icon['alt'] = $alt_text ? $alt_text : $item['hotspot_text'];
+                        }
 	                }
 
                     $this->add_render_attribute('hotspot' . $i, 'class', 'eael-hot-spot-wrap elementor-repeater-item-' . esc_attr($item['_id']));
 
 	                if ( $item['tooltip'] == 'yes' && $item['tooltip_content'] != '' ) {
 		                $this->add_render_attribute( 'hotspot' . $i, 'class', 'eael-hot-spot-tooptip' );
-		                $tipso_content = wp_kses( '<span class="eael-single-tooltip eael-tooltip-' . $this->get_id() . '">' . $this->parse_text_editor( $item['tooltip_content'] ) . '</span>', \Essential_Addons_Elementor\Classes\Helper::eael_allowed_tags() );
+		                $tipso_content = '<span class="eael-single-tooltip eael-tooltip-' . $this->get_id() . '">' . $this->parse_text_editor( wp_kses( $item['tooltip_content'], Helper::eael_allowed_tags() ) ) . '</span>';
 		                $this->add_render_attribute( 'hotspot' . $i, 'data-tipso', $tipso_content );
 	                }
 
@@ -1040,7 +1050,7 @@ class Image_Hot_Spots extends Widget_Base
                                 if (isset($icon['url'])) {
                                     printf('<span class="eael-hotspot-icon-wrap">
                                         <img class="eael-hotspot-icon eael-hotspot-tooltip hotspot-svg-icon" src="%1$s" alt="%2$s" />
-                                        </span>', esc_url($icon['url']), esc_attr(get_post_meta($icon['id'], '_wp_attachment_image_alt', true)));
+                                        </span>', esc_url($icon['url']), esc_attr($icon['alt']));
                                 } else {
                                     echo '<span class="eael-hotspot-icon-wrap">'. wp_kses( $icon, Helper::eael_allowed_icon_tags() ) .'</span>';
                                 }
@@ -1053,7 +1063,10 @@ class Image_Hot_Spots extends Widget_Base
                 <?php $i++;
                 endforeach; ?>
 
-                <?php echo Group_Control_Image_Size::get_attachment_image_html( $settings ); ?>
+                <?php
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo Group_Control_Image_Size::get_attachment_image_html( $settings );
+                ?>
             </div>
         </div>
 <?php

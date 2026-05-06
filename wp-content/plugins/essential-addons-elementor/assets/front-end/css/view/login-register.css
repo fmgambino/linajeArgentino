@@ -2,11 +2,6 @@
 /* Login Register Pro Style
 /*------------------------------*/
 /*-----Form Specific---*/
-.eael-lr-form-wrapper {
-  /* Password Strength Meter */
-  /* Webkit based browsers */
-  /* Gecko based browsers */
-}
 .eael-lr-form-wrapper.lr-icon-showing .eael-lr-form-group {
   position: relative;
 }
@@ -71,6 +66,9 @@
             transform: rotate(360deg);
   }
 }
+.eael-lr-form-wrapper {
+  /* Password Strength Meter */
+}
 .eael-lr-form-wrapper meter {
   /* Reset the default appearance */
   display: block;
@@ -93,6 +91,9 @@
   background: none;
   background-color: rgba(0, 0, 0, 0.1);
 }
+.eael-lr-form-wrapper {
+  /* Webkit based browsers */
+}
 .eael-lr-form-wrapper meter[value="0"]::-webkit-meter-optimum-value,
 .eael-lr-form-wrapper meter[value="1"]::-webkit-meter-optimum-value,
 .eael-lr-form-wrapper meter[value="2"]::-webkit-meter-optimum-value {
@@ -103,6 +104,9 @@
 }
 .eael-lr-form-wrapper meter[value="4"]::-webkit-meter-optimum-value {
   background: #008000;
+}
+.eael-lr-form-wrapper {
+  /* Gecko based browsers */
 }
 .eael-lr-form-wrapper meter[value="0"]::-moz-meter-bar,
 .eael-lr-form-wrapper meter[value="1"]::-moz-meter-bar,
@@ -138,8 +142,17 @@
 .eael-pass-notice.strong {
   color: #5cb85c;
 }
-.lr-social-login-container {
+.lr-social-login-container.bottom {
   margin-top: 1rem;
+}
+.lr-social-login-container.top {
+  margin-bottom: 1rem;
+}
+.lr-social-login-container.top .lr-separator {
+  margin-bottom: 1rem;
+}
+.lr-social-login-container.top .eael-facebook {
+  padding-bottom: 10px;
 }
 .lr-social-login-container .lr-separator {
   width: 100%;
@@ -182,4 +195,99 @@
 }
 .lr-social-login-container .eael-social-button.eael-facebook {
   width: 190px;
+}
+.eael-animated-character-wrapper {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto 1em;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.eael-animated-character-wrapper .eael-svg-container {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  padding-bottom: 100%;
+}
+.eael-animated-character-wrapper .eael-svg-container div {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  padding-bottom: 100%;
+}
+.eael-animated-character-wrapper .eael-character-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.eael-animated-character-wrapper.eael-yeti:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: inherit;
+  height: inherit;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  border: solid 2.5px #217093;
+  border-radius: 50%;
+}
+.eael-animated-character-wrapper .eael-animated-character {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  overflow: visible;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer {
+  width: 100%;
+  height: 100%;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer > div {
+  width: 100%;
+  height: 100%;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG {
+  width: 100%;
+  height: 100%;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .face {
+  fill: #DDF1FA;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .bodyBGnormal,
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .bodyBGchanged {
+  fill: #FFFFFF;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .eyeL circle:first-child,
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .eyeR circle:first-child {
+  fill: #3a5e77;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .hair,
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .earHair path {
+  fill: #FFFFFF;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG > circle:first-child {
+  fill: #a9ddf3;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .earL .outerEar,
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .earR .outerEar {
+  fill: #DDF1FA;
+}
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .armL,
+.eael-animated-character-wrapper .eael-animated-character .svgContainer .mySVG .armR {
+  fill: #DDF1FA;
+}
+.eael-animated-character-wrapper .eael-animated-character.eael-pickachu .pickachu-svg {
+  width: 100%;
+  height: 100%;
+  overflow: inherit;
 }

@@ -199,10 +199,9 @@
   text-transform: uppercase;
   padding: 5px 15px;
 }
-.eael-pricing.style-4:hover,
-.eael-pricing.style-5:hover {
+.eael-pricing.eael-pricing-box-shadow.style-4:hover, .eael-pricing.eael-pricing-box-shadow.style-5:hover {
   -webkit-box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+          box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
   -webkit-transition: 0.5s;
   transition: 0.5s;
 }
@@ -518,10 +517,6 @@
 .eael-pricing.style-5 .eael-pricing-item .eael-pricing-image .eael-pricing-tag .price-period {
   font-size: 13px;
   font-weight: 600;
-}
-.eael-pricing.style-5 .eael-pricing-item:hover {
-  -webkit-box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
 }
 .eael-pricing-content-align-left .eael-pricing.style-5 .body,
 .eael-pricing-content-align-left .eael-pricing.style-5 .header {

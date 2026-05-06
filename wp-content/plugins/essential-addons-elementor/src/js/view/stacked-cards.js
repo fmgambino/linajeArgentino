@@ -1,11 +1,24 @@
 var StackedCardHandler = function ($scope, $) {
-   window.onbeforeunload = function () {
-      window.scrollTo({
-         top: 0,
-         behavior: "smooth",
-         duration: 400,
-      });
-   };
+   // window.onbeforeunload = function () {
+   //    window.scrollTo({
+   //       top: 0,
+   //       behavior: "smooth",
+   //       duration: 400,
+   //    });
+   // };
+
+   window.addEventListener("pageshow", function (event) {
+      if (
+         event.persisted ||
+         (performance.getEntriesByType &&
+            performance.getEntriesByType("navigation")[0]?.type === "reload")
+      ) {
+         window.scrollTo({
+            top: 0,
+            behavior: "smooth",
+         });
+      }
+   });
 
    gsap.registerPlugin(ScrollTrigger);
 
@@ -25,10 +38,28 @@ var StackedCardHandler = function ($scope, $) {
    //Setup hover effects for all cards
    setupHoverEffects($scope, $);
 
-   if ("vertical" === cardStyle) {
-      initVerticalCards(elements, scrollTriggerConfig);
-   } else if ("horizontal" === cardStyle) {
-      inithorizontalCards(elements, scrollTriggerConfig);
+   // Initialize ScrollTrigger with proper timing to handle early scroll scenarios
+   const initializeWidget = () => {
+      if ("vertical" === cardStyle) {
+         initVerticalCards(elements, scrollTriggerConfig);
+      } else if ("horizontal" === cardStyle) {
+         inithorizontalCards(elements, scrollTriggerConfig);
+      }
+
+      // Refresh ScrollTrigger after initialization
+      ScrollTrigger.refresh();
+   };
+
+   // Check if document is already loaded
+   if (document.readyState === "complete") {
+      // Page already loaded, initialize immediately
+      initializeWidget();
+   } else {
+      // Wait for window load event to ensure all resources are available
+      window.addEventListener("load", function onLoad() {
+         window.removeEventListener("load", onLoad);
+         initializeWidget();
+      });
    }
 };
 
@@ -86,61 +117,31 @@ const createVerticalAnimation = (cards) => {
       const prevCard = cards[index - 1];
       const isLastCard = index === cards.length - 1;
 
-      if (index > 0) {
-         window.addEventListener("resize", () => {
-            ScrollTrigger.refresh();
-         });
+      // Add animation for all cards synchronously (no async load wrapper)
+      animation.to(
+         card,
+         {
+            opacity: 1,
+            y: isLastCard
+               ? (animatedCard.y || 0) + dataTranslate
+               : animatedCard.y || 0,
+            duration: 1,
+            ease: "Power2.out",
+         },
+         index
+      );
+
+      if (prevCard) {
          animation.to(
-            card,
+            prevCard,
             {
-               opacity: 1,
-               y: isLastCard
-                  ? (animatedCard.y || 0) + dataTranslate
-                  : animatedCard.y || 0,
-               duration: 1,
-               ease: "Power2.out",
+               ...animatedCard,
             },
             index
          );
-         // animation.to(cards[index - 1], { ...animatedCard }, index);
-         if (prevCard) {
-            animation.to(
-               prevCard,
-               {
-                  ...animatedCard,
-               },
-               index
-            );
-         }
-      } else {
-         window.addEventListener("load", () => {
-            window.addEventListener("resize", () => {
-               ScrollTrigger.refresh();
-            });
-
-            animation.to(
-               card,
-               {
-                  opacity: 1,
-                  y: animatedCard.y || 0,
-                  duration: 1,
-                  ease: "Power2.out",
-               },
-               index
-            );
-            // animation.to(cards[index - 1], { ...animatedCard }, index);
-            if (prevCard) {
-               animation.to(
-                  prevCard,
-                  {
-                     ...animatedCard,
-                  },
-                  index
-               );
-            }
-         });
       }
    });
+
    return animation;
 };
 
@@ -203,9 +204,6 @@ const setupResponsiveHorizontalCards = (cards, timeline) => {
          let spacer = 0;
          gsap.set(card, { backgroundColor: bgColor });
          if (index > 0) {
-            window.addEventListener("resize", () => {
-               ScrollTrigger.refresh();
-            });
             timeline.fromTo(
                card,
                {
@@ -238,9 +236,6 @@ const setupResponsiveHorizontalCards = (cards, timeline) => {
 
          gsap.set(card, { backgroundColor: bgColor });
          if (index > 0) {
-            window.addEventListener("resize", () => {
-               ScrollTrigger.refresh();
-            });
             timeline.fromTo(
                card,
                {
@@ -274,9 +269,6 @@ const setupResponsiveHorizontalCards = (cards, timeline) => {
 
          gsap.set(card, { backgroundColor: bgColor });
          if (index > 0) {
-            window.addEventListener("resize", () => {
-               ScrollTrigger.refresh();
-            });
             timeline.fromTo(
                card,
                {

@@ -9,7 +9,7 @@ var ImageComparisonHandler = function ($scope, $) {
 		no_overlay: $img_comp.data("overlay") == "yes" ? false : true,
 		move_slider_on_hover: $img_comp.data("onhover") == "yes" ? true : false,
 		move_with_handle_only: true,
-		click_to_move: $img_comp.data("onclick") == "yes" ? true : false
+		click_to_move: $img_comp.data("onclick") == "yes" ? true : false,
 	};
 
     var $tabContainer = $('.eael-advance-tabs'),
@@ -28,7 +28,7 @@ var ImageComparisonHandler = function ($scope, $) {
 				if ( container.length < 1 ) {
 					container = $img_comp.closest('.elementor-widget-eael-image-comparison');
 				} 
-				container.html($img_comp);
+				// container.html($img_comp);
 
 				$img_comp.eatwentytwenty($options);
 			});
@@ -44,8 +44,41 @@ var ImageComparisonHandler = function ($scope, $) {
 		if ( container.length < 1 ) {
 			container = $img_comp.closest('.elementor-widget-eael-image-comparison');
 		} 
-		container.html($img_comp);
+		// container.html($img_comp);
 		$img_comp.eatwentytwenty($options);
+
+		var buttonWrapper = $scope.find('.eael-img-comp-toggle-btns');
+		if( buttonWrapper.length ) {
+			var $button = buttonWrapper.find('.eael-img-comp-toggle-btn');
+
+			$button.on('click', function () {
+				$button.removeClass('active');
+				$(this).addClass('active');
+				let state = $(this).data('state');
+				let eatwentytwenty = $img_comp.data('eatwentytwenty');
+				let handle = $img_comp.find('.twentytwenty-handle');
+
+				// Get handle position relative to the container for accurate percentage calculation
+				let handleOffset = handle.offset();
+				let containerOffset = $img_comp.offset();
+				let relativeX = handleOffset.left - containerOffset.left;
+				let relativeY = handleOffset.top - containerOffset.top;
+
+				// Add the container offset back to get the correct coordinates for getSliderPercentage
+				let absoluteX = relativeX + containerOffset.left;
+				let absoluteY = relativeY + containerOffset.top;
+
+				// Move slider to "after"
+				eatwentytwenty.animateSlider(state, eatwentytwenty.getSliderPercentage(absoluteX, absoluteY), buttonWrapper.data('step'));
+
+				var index = $(this).index();
+				if (index === 1) {
+					buttonWrapper.addClass('after-active');
+				} else {
+					buttonWrapper.removeClass('after-active');
+				}
+			});
+		}
 	});
 };
 

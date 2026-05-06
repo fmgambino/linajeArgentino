@@ -14,6 +14,8 @@ class Bootstrap
     use \Essential_Addons_Elementor\Pro\Traits\Core;
     use \Essential_Addons_Elementor\Pro\Traits\Extender;
     use \Essential_Addons_Elementor\Pro\Traits\Filterable_Gallery_Extender;
+    use \Essential_Addons_Elementor\Pro\Traits\Business_Reviews_Extender;
+    use \Essential_Addons_Elementor\Pro\Traits\Login_Register_Extender;
     use \Essential_Addons_Elementor\Pro\Traits\Enqueue;
     use \Essential_Addons_Elementor\Pro\Traits\Helper;
     use \Essential_Addons_Elementor\Pro\Traits\Instagram_Feed;
@@ -66,6 +68,7 @@ class Bootstrap
         add_filter('eael_progressbar_general_style_condition', [$this, 'progressbar_general_style_condition']);
         add_filter('eael_progressbar_line_fill_stripe_condition', [$this, 'progressbar_line_fill_stripe_condition']);
         add_filter('eael_circle_style_general_condition', [$this, 'circle_style_general_condition']);
+        add_filter('eael_liquid_glass_effect_filter', [$this, 'eael_liquid_glass_effect_filter']); // Liquid Glass Effect
         add_filter('eael_fg_caption_styles', [$this, 'eael_filterable_gallery_styles']); //Filterable Gallery
         add_filter('eael_pricing_table_styles', [$this, 'add_pricing_table_styles']);
         add_filter('pricing_table_subtitle_field_for', [$this, 'pricing_table_subtitle_field']);
@@ -78,6 +81,53 @@ class Bootstrap
         add_filter('eael/advanced-data-table/table_html/integration/tablepress', [$this, 'advanced_data_table_tablepress_integration'], 10, 1);
         add_filter('eael/event-calendar/integration', [$this, 'event_calendar_eventon_integration'], 10, 2);
         add_filter('eael_team_member_style_presets_condition', [$this, 'team_member_presets_condition']);
+
+        // Liquid Glass Effect Extensions        
+        add_action('eael_liquid_glass_effect_noise_action', [ $this, 'eael_liquid_glass_effect_noise_settings' ], 10, 1 );
+        add_action('eael_liquid_glass_effect_svg_pro', [ $this, 'eael_liquid_glass_effect_svg_pro' ], 10, 2 );
+        
+        add_action('eael_liquid_glass_effect_bg_color_effect4', [$this, 'eael_liquid_glass_effect_bg_color_effect_pro'], 10, 3 );
+        add_action('eael_liquid_glass_effect_bg_color_effect5', [$this, 'eael_liquid_glass_effect_bg_color_effect_pro'], 10, 3 );
+        add_action('eael_liquid_glass_effect_bg_color_effect6', [$this, 'eael_liquid_glass_effect_bg_color_effect_pro'], 10, 3 );
+        
+        add_action('eael_liquid_glass_effect_blur_effect3', [$this, 'eael_liquid_glass_effect3_backdrop_filter_blur'], 10, 3 );
+        add_action('eael_liquid_glass_effect_saturate_effect3', [$this, 'eael_liquid_glass_effect3_backdrop_filter_saturate'], 10, 3 );
+        add_action('eael_liquid_glass_effect_border_radius_effect3', [$this, 'eael_liquid_glass_effect_border_radius_pro'], 10, 3 );
+        add_action('eael_liquid_glass_effect_backdrop_filter_effect4', [$this, 'eael_liquid_glass_effect_backdrop_filter_pro'], 10, 3 );
+        add_action('eael_liquid_glass_effect_backdrop_filter_effect5', [$this, 'eael_liquid_glass_effect_backdrop_filter_pro'], 10, 3 );
+        add_action('eael_liquid_glass_effect_backdrop_filter_effect6', [$this, 'eael_liquid_glass_effect_backdrop_filter_pro'], 10, 3 );
+        
+        // Liquid Glass Effect
+        add_action('eael_wd_liquid_glass_effect_noise_action', [$this, 'eael_wd_liquid_glass_effect_noise_settings'], 10, 1 );
+        add_action('eael_wd_liquid_glass_effect_noise_action_rear', [$this, 'eael_wd_liquid_glass_effect_noise_settings_back'], 10, 1 );
+        add_action('eael_wd_liquid_glass_effect_svg_pro', [ $this, 'eael_wd_liquid_glass_effect_svg_pro' ], 10, 3 );
+        add_action('eael_wd_liquid_glass_effect_svg_pro_back', [ $this, 'eael_wd_liquid_glass_effect_svg_pro_back' ], 10, 3 );
+        add_action('eael_wd_liquid_glass_effect_bg_color_effect4', [$this, 'eael_wd_liquid_glass_effect_bg_color_effect'], 10, 4 );
+        add_action('eael_wd_liquid_glass_effect_bg_color_effect5', [$this, 'eael_wd_liquid_glass_effect_bg_color_effect'], 10, 4 );
+        add_action('eael_wd_liquid_glass_effect_bg_color_effect6', [$this, 'eael_wd_liquid_glass_effect_bg_color_effect'], 10, 4 );
+        
+        // Liquid Glass Effect for flip box rear
+        add_action('eael_wd_liquid_glass_effect_bg_color_rear_effect4', [$this, 'eael_wd_liquid_glass_effect_bg_color_effect_rear'], 10, 4 );
+        add_action('eael_wd_liquid_glass_effect_bg_color_rear_effect5', [$this, 'eael_wd_liquid_glass_effect_bg_color_effect_rear'], 10, 4 );
+        add_action('eael_wd_liquid_glass_effect_bg_color_rear_effect6', [$this, 'eael_wd_liquid_glass_effect_bg_color_effect_rear'], 10, 4 );
+        
+        add_action('eael_wd_liquid_glass_effect_backdrop_filter_rear_effect4', [$this, 'eael_wd_liquid_glass_effect_backdrop_filter_effect_rear'], 10, 4 );
+        add_action('eael_wd_liquid_glass_effect_backdrop_filter_rear_effect5', [$this, 'eael_wd_liquid_glass_effect_backdrop_filter_effect_rear'], 10, 4 );
+        add_action('eael_wd_liquid_glass_effect_backdrop_filter_rear_effect6', [$this, 'eael_wd_liquid_glass_effect_backdrop_filter_effect_rear'], 10, 4 );
+
+        add_action('eael_wd_liquid_glass_effect_backdrop_filter_effect4', [$this, 'eael_wd_liquid_glass_effect_backdrop_filter_effect'], 10, 4 );
+        add_action('eael_wd_liquid_glass_effect_backdrop_filter_effect5', [$this, 'eael_wd_liquid_glass_effect_backdrop_filter_effect'], 10, 4 );
+        add_action('eael_wd_liquid_glass_effect_backdrop_filter_effect6', [$this, 'eael_wd_liquid_glass_effect_backdrop_filter_effect'], 10, 4 );
+
+        // Advanced Tab
+        add_filter( 'eael_adv_tab_glassey_class', [$this, 'eael_adv_tab_glassey_class'], 10, 2 );
+        add_filter('eael_adv_tab_styles', [$this, 'eael_adv_tab_liquid_glass_effect']);
+        add_action('eael_adv_tab_liquid_glass_effect_tab_bar', [$this, 'eael_adv_tab_liquid_glass_effect_tab_bar']);
+
+        // Advanced Accordion Media Type 
+        add_filter('eael_adv_accordion_styles', [$this, 'eael_adv_accordion_styles_function']);
+        add_action( 'eael_adv_accordion_media_type', [$this, 'eael_adv_accordion_media_type'], 10, 2 );
+        add_action( 'eael_adv_accordion_media_type_controls', [$this, 'eael_adv_accordion_media_type_controls'] );
 
         //Extended actions
         add_action('eael_section_data_table_enabled', [$this, 'data_table_sorting']);
@@ -100,8 +150,10 @@ class Bootstrap
         add_action('eael_premium_support_link', [$this, 'add_eael_premium_support_link'], 10, 5);
         add_action('eael_additional_support_links', [$this, 'add_eael_additional_support_links'], 10, 5);
         add_action('eael_manage_license_action_link', [$this, 'add_manage_linces_action_link'], 10, 5);
-        add_action('eael_creative_button_pro_controls', [$this, 'add_creative_button_controls'], 10, 1);
-        add_action('eael_creative_button_style_pro_controls', [$this, 'add_creative_button_style_pro_controls'], 10, 5);
+        add_action('eael_creative_button/hover/background_color/selectors', [$this, 'eael_creative_button_hover_background_color_selectors'] );
+        add_action('eael_creative_button/hover/gradient_background/selector', [$this, 'eael_creative_button_hover_gradient_background_selector'] );
+        add_action('eael_creative_button/normal/background_color/selectors', [$this, 'eael_creative_button_background_color_selectors'] );
+        add_action('eael_creative_button/normal/gradient_background/selector', [$this, 'eael_creative_button_gradient_background_selector'] );
         add_action('wp_ajax_eael_ajax_post_search', [$this, 'ajax_post_search']);
         add_action('wp_ajax_nopriv_eael_ajax_post_search', [$this, 'ajax_post_search']);
         add_action('eael/team_member_circle_controls', [$this, 'add_team_member_circle_presets']);
@@ -127,15 +179,17 @@ class Bootstrap
         add_action('eael_woo_checkout_pro_enabled_tabs_styles', [$this, 'add_woo_checkout_section_styles']);
         add_action('eael_woo_checkout_pro_enabled_steps_btn_styles', [$this, 'add_woo_checkout_steps_btn_styles']);
 
-        add_action('eael/login-register/after-general-controls', [$this, 'lr_init_content_ajax_controls']);
+        add_action('eael/login-register/after-general-controls', [$this, 'lr_init_content_after_general_content']);
         add_action('eael/login-register/after-init-login-button-style', [$this, 'lr_init_content_login_spinner_controls']);
         add_action('eael/login-register/after-init-register-button-style', [$this, 'lr_init_content_register_spinner_controls']);
         add_action('eael/login-register/after-login-controls-section', [$this, 'lr_init_content_social_login_controls']);
-        add_action('eael/login-register/after-login-footer', [$this, 'lr_print_social_login']);
-        add_action('eael/login-register/after-register-footer', [$this, 'lr_print_social_login_on_register']);
+        add_action('eael/login-register/render_social_login_for_login_form', [$this, 'lr_print_social_login']);
+        add_action('eael/login-register/render_social_login_for_register_form', [$this, 'lr_print_social_login_on_register']);
         add_action('eael/login-register/after-style-controls', [$this, 'lr_init_style_social_controls']);
         add_action('eael/login-register/after-style-controls', [$this, 'lr_init_style_pass_strength_controls']);
         add_action('eael/login-register/mailchimp-integration', [$this, 'lr_init_mailchimp_integration_controls']);
+        add_action('eael/login-register/mailchimp_user_consent_field', [$this, 'lr_init_mailchimp_user_consent_input']);
+        add_action('elementor/element/eael-login-register/section_style_form_labels/before_section_end', [$this, 'lr_init_mailchimp_user_consent_input_style']);
         add_action('eael/login-register/after-register-options-controls', [$this, 'lr_init_content_pass_strength_controls']);
         add_action('eael/login-register/after-pass-visibility-controls', [$this, 'lr_init_content_icon_controls']);
         add_filter('eael/login-register/scripts', [$this, 'lr_load_pro_scripts']);
@@ -145,6 +199,16 @@ class Bootstrap
         add_action('eael/login-register/after-password-field', [$this, 'lr_show_password_strength_meter']);
         add_action('eael/login-register/mailchimp-integration-action', [$this, 'login_register_mailchimp_integration_subscribe'], 10, 3);
         add_filter('eael/login-register/register-user-password-validation', [$this, 'lr_register_user_password_validation'], 10, 3);
+        add_action('eael/login-register/after-login', [$this, 'login_webhook_trigger'], 10, 3);
+        add_action('eael/login-register/after-insert-user', [$this, 'register_webhook_trigger'], 10, 3);
+
+        // Initialize Login Register Extender hooks for animated character
+        $this->init_login_register_hooks();
+
+        // Image Masking
+        add_action('eael/image_masking/morphing_controls', [$this, 'eael_image_masking_morphing_controls']);
+        add_filter('eael/image_masking/morphing_options', [$this, 'eael_image_masking_morphing_options'], 10, 3);
+        add_action('eael/image-masking/image_control', [$this, 'eael_image_masking_image_control'], 10, 3);
 
         // ajax
         add_action('wp_ajax_woo_checkout_post_code_validate', [$this, 'eael_woo_checkout_post_code_validate']);
@@ -160,25 +224,28 @@ class Bootstrap
 		//adv search
 	    add_action('wp_ajax_fetch_search_result', array($this, 'fetch_search_result'));
 	    add_action('wp_ajax_nopriv_fetch_search_result', array($this, 'fetch_search_result'));
-
+        
         // localize script
         add_filter('eael/localize_objects', [$this, 'script_localizer']);
-
+        
         // pro scripts
         add_action('eael/before_enqueue_scripts', [$this, 'before_enqueue_scripts']);
-
+        
 	    // init plugin licensing
-	    add_action( 'init', [ $this, 'eael_init_plugin_licensing' ] );
-
+        $this->eael_init_plugin_licensing();
+        
 	    if ( is_admin() ) {
-		    // Core
+            // Core
 		    add_filter( 'plugin_action_links_' . EAEL_PRO_PLUGIN_BASENAME, array( $this, 'insert_plugin_links' ) );
             add_filter( 'elementor/document/save/data', [ $this, 'eael_manage_elementor_saved_data' ] );
+            add_action('wp_ajax_eael_get_figma_file_content', [$this, 'get_figma_file_content']);
 	    }
 
         if ( function_exists( 'WC' ) ) {
             add_action('init', [ $this, 'register_wca_custom_endpoints' ] );
         }
+
+        $this->init_business_reviews_hooks();
     }
 
     // push pro widgets in lite

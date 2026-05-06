@@ -96,7 +96,7 @@ class Flip_Carousel extends Widget_Base {
 				'label_block' => false,
 				'default' => 400,
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -128,7 +128,7 @@ class Flip_Carousel extends Widget_Base {
 					'eael_flip_carousel_start_from!' => 'true'
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -171,7 +171,7 @@ class Flip_Carousel extends Widget_Base {
 					'eael_flip_carousel_autoplay' => 'true'
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -337,7 +337,7 @@ class Flip_Carousel extends Widget_Base {
                 'label_block' => true,
                 'default' => esc_html__( '', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );

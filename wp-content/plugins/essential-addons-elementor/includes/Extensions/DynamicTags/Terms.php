@@ -164,12 +164,15 @@ class Terms extends Tag {
         foreach ( $term_query->terms as $term ) {
             $term_link = get_term_link( $term->term_id, $term->taxonomy );
             if ( 'yes' === $settings['enable_link'] ) {
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                 echo '<a href="' . esc_url( $term_link ) . '">' . $this->get_term_by_format( $term->term_id ) . '</a>';
             } else {
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                 echo $this->get_term_by_format( $term->term_id );
             }
             
             if ( $i < $count ) {
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                 echo $this->separator( $settings['separator'] );
             }
             

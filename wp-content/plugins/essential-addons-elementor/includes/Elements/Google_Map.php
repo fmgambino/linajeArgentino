@@ -132,7 +132,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_type' => ['basic']
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -148,7 +148,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_address_type' => ['coordinates']
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -164,7 +164,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_address_type' => ['coordinates']
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -180,7 +180,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_type' => ['static'],
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -195,7 +195,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_type' => ['static'],
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -258,7 +258,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_type' => ['overlay'],
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -273,7 +273,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_type' => ['overlay'],
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -289,7 +289,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_type' => ['panorama'],
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -304,7 +304,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_type' => ['panorama'],
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -344,7 +344,7 @@ class Google_Map extends Widget_Base
 				'label_block' => true,
 				'default' => esc_html__('Google Map Title', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -445,7 +445,7 @@ class Google_Map extends Widget_Base
                 'label_block' => true,
                 'default' => esc_html__( '28.948790', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -458,7 +458,7 @@ class Google_Map extends Widget_Base
                 'label_block' => true,
                 'default' => esc_html__( '-81.298843', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -471,7 +471,7 @@ class Google_Map extends Widget_Base
                 'label_block' => true,
                 'default' => esc_html__( 'Marker Title', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -588,7 +588,7 @@ class Google_Map extends Widget_Base
 					'enable_marker_search' => 'yes',
 					'eael_google_map_type' => 'marker'
 				],
-				'ai' 	  => [ 'active' => false ],
+				'ai' 	  => [ 'active' => true ],
                 'dynamic' => [ 'active' => true ],
 			]
 		);
@@ -619,7 +619,7 @@ class Google_Map extends Widget_Base
                 'label_block' => true,
                 'default' => esc_html__( '#', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -631,7 +631,7 @@ class Google_Map extends Widget_Base
                 'type' => Controls_Manager::TEXT,
                 'label_block' => true,
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -643,7 +643,7 @@ class Google_Map extends Widget_Base
                 'type' => Controls_Manager::TEXT,
                 'label_block' => true,
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -709,7 +709,7 @@ class Google_Map extends Widget_Base
 				'label_block' => false,
 				'default' => esc_html__('-12.044012922866312', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -721,7 +721,7 @@ class Google_Map extends Widget_Base
 				'label_block' => false,
 				'default' => esc_html__('-77.02470665341184', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -741,7 +741,7 @@ class Google_Map extends Widget_Base
 				'label_block' => false,
 				'default' => esc_html__('-12.090814532191756', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -753,7 +753,7 @@ class Google_Map extends Widget_Base
 				'label_block' => false,
 				'default' => esc_html__('-77.02271108990476', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -870,7 +870,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_center_point' => 'custom',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -885,7 +885,7 @@ class Google_Map extends Widget_Base
 					'eael_google_map_center_point' => 'custom',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -1589,9 +1589,10 @@ class Google_Map extends Widget_Base
 		<?php if (!empty($settings['eael_google_map_type'])) : ?>
 		
 			<?php if( isset( $settings['enable_marker_search'] ) && 'yes' === $settings['enable_marker_search'] ){
-				echo "<div class='eael-google-map-marker-search' id='eael-google-map-" . $this->get_id() ."-search'>";
-				echo "<input type='text' id='eael-google-map-" . $this->get_id() ."-markers-input' placeholder='". esc_attr( $settings['marker_search_text'] ) ."'>";
-				echo "<ul id='eael-google-map-" . $this->get_id() ."-markers'></ul>";
+				$section_id = $this->get_id();
+				echo "<div class='eael-google-map-marker-search' id='eael-google-map-" . esc_attr( $section_id ) ."-search'>";
+				echo "<input type='text' id='eael-google-map-" . esc_attr( $section_id ) ."-markers-input' placeholder='". esc_attr( $settings['marker_search_text'] ) ."'>";
+				echo "<ul id='eael-google-map-" . esc_attr( $section_id ) ."-markers'></ul>";
 				echo "</div>";
 			} ?>
 

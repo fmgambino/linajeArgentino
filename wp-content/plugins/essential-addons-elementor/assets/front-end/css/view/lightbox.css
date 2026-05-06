@@ -412,6 +412,30 @@ button.mfp-close {
   cursor: pointer;
 }
 
+.eael-trigger-text {
+  cursor: pointer;
+  color: #007cba;
+  text-decoration: underline;
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.eael-trigger-text:hover {
+  color: #005a87;
+  text-decoration: none;
+}
+
+.eael-trigger-text:focus {
+  outline: 1px dotted;
+  outline-offset: 2px;
+}
+
 .mfp-newspaper.mfp-removing.mfp-bg {
   opacity: 0;
 }

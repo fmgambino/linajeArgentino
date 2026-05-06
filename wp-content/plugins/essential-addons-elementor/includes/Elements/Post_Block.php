@@ -297,8 +297,8 @@ class Post_Block extends Widget_Base
             [
                 'label'       => esc_html__('Expansion Indicator', 'essential-addons-for-elementor-lite'),
                 'type'        => Controls_Manager::TEXT,
-                'dynamic'     => [ 'active'      =>true ],
-                'ai'          => [ 'active'      =>false ],
+                'dynamic'     => [ 'active'      => true ],
+                'ai'          => [ 'active'      => true ],
                 'label_block' => false,
                 'default'     => esc_html__('...', 'essential-addons-for-elementor-lite'),
                 'condition'   => [
@@ -331,8 +331,8 @@ class Post_Block extends Widget_Base
             [
                 'label'     => __('Text', 'essential-addons-for-elementor-lite'),
                 'type'      => Controls_Manager::TEXT,
-                'dynamic'   => [ 'active'      =>true ],
-                'ai'        => ['active'       =>false],
+                'dynamic'   => [ 'active'      => true ],
+                'ai'        => ['active'       => true],
                 'default'   => __('Read More', 'essential-addons-for-elementor-lite'),
                 'condition' => [
                     'eael_show_read_more_button' => 'yes',
@@ -1514,10 +1514,11 @@ class Post_Block extends Widget_Base
         $template = $this->get_template($template_name );
         $settings['loadable_file_name'] = $this->get_filename_only($template);
 	    $found_posts = 0;
+        $offset = ! empty( $settings['post_offset'] )  ? intval( $settings['post_offset'] ) : 0;
         if (file_exists($template)) {
             $query = new \WP_Query($args);
             if ($query->have_posts()) {
-	            $found_posts      = $query->found_posts;
+	            $found_posts      = $query->found_posts - $offset;
 	            $max_page         = ceil( $found_posts / absint( $args['posts_per_page'] ) );
 	            $args['max_page'] = $max_page;
                 while ($query->have_posts()) {

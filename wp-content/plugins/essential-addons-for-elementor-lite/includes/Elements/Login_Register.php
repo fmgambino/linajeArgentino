@@ -995,6 +995,7 @@ class Login_Register extends Widget_Base {
 			] );
 
 			$this->add_control( 'enable_webhook', [
+				/* translators: %s: Pro icon */
 				'label'   => sprintf( __( 'Enable Webhook %s', 'essential-addons-for-elementor-lite' ), '<i class="eael-pro-labe eicon-pro-icon"></i>' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'classes' => 'eael-pro-control',
@@ -6627,12 +6628,13 @@ class Login_Register extends Widget_Base {
 							foreach ( $this->ds['register_fields'] as $f_index => $field ) :
 								$field_type = $field['field_type'];
 								$dynamic_field_name = "{$field_type}_exists";
+								if( ! isset( $$dynamic_field_name ) ){
+									$$dynamic_field_name = 0;
+								}
 								$$dynamic_field_name ++; //NOTE, double $$ intentional. Dynamically update the var check eg. $username_exists++ to prevent user from using the same field twice
 								// is same field repeated?
-								if( isset( $$dynamic_field_name ) ){
-									if ( $$dynamic_field_name > 1 ) {
-										$repeated_f_labels[] = $f_labels[ $field_type ];
-									}
+								if ( $$dynamic_field_name > 1 ) {
+									$repeated_f_labels[] = $f_labels[ $field_type ];
 								}
 
 								if ( 'password' === $field_type ) {

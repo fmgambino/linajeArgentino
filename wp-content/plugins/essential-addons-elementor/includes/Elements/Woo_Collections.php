@@ -166,7 +166,7 @@ class Woo_Collections extends Widget_Base
                 'default' => __('Collections', 'essential-addons-elementor'),
                 'separator' => 'before',
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -193,7 +193,7 @@ class Woo_Collections extends Widget_Base
                     'eael_woo_collections_is_show_badge'    => 'yes'
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );

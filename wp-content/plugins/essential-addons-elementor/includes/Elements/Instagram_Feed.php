@@ -86,7 +86,7 @@ class Instagram_Feed extends Widget_Base {
                 'label'       => esc_html__('Access Token', 'essential-addons-elementor'),
                 'type'        => Controls_Manager::TEXT,
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
                 'label_block' => true,
                 'description' => '<a href="https://essential-addons.com/elementor/docs/instagram-feed/" class="eael-btn" target="_blank">Get Access Token</a>',
@@ -132,7 +132,7 @@ class Instagram_Feed extends Widget_Base {
             ]
         );
 
-        $this->add_control(
+        $this->add_responsive_control(
             'eael_instafeed_image_count',
             [
                 'label'   => esc_html__('Max Visible Images', 'essential-addons-elementor'),
@@ -218,7 +218,7 @@ class Instagram_Feed extends Widget_Base {
 			    'label'       => esc_html__( 'Filter By HashTags', 'essential-addons-elementor' ),
 			    'type'        => Controls_Manager::TEXT,
 			    'placeholder' => '#tag1, #tag2, #tag3',
-			    'ai'          => [ 'active' => false ],
+			    'ai'          => [ 'active' => true ],
 			    'label_block' => true,
 			    'separator'   => 'before'
 		    ]
@@ -364,7 +364,7 @@ class Instagram_Feed extends Widget_Base {
                     'eael_instafeed_layout'        => 'card',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -400,7 +400,7 @@ class Instagram_Feed extends Widget_Base {
                     'eael_instafeed_pagination' => 'yes'
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -765,25 +765,38 @@ class Instagram_Feed extends Widget_Base {
         ]);
 
 	    if ( \Elementor\Plugin::instance()->editor->is_edit_mode() ) {
+		    $editor_settings = [
+			    'eael_instafeed_access_token'       => $settings['eael_instafeed_access_token'],
+			    'eael_instafeed_data_cache_limit'   => $settings['eael_instafeed_data_cache_limit'],
+			    'eael_instafeed_image_count'        => $settings['eael_instafeed_image_count'],
+			    'eael_instafeed_caption_length'        => ! empty( $settings['eael_instafeed_caption_length'] ) ? $settings['eael_instafeed_caption_length'] : 60,
+			    'eael_instafeed_sort_by'            => $settings['eael_instafeed_sort_by'],
+			    'eael_instafeed_link'               => $settings['eael_instafeed_link'],
+			    'eael_instafeed_link_target'        => $settings['eael_instafeed_link_target'],
+			    'eael_instafeed_layout'             => $settings['eael_instafeed_layout'],
+			    'eael_instafeed_overlay_style'      => $settings['eael_instafeed_overlay_style'],
+			    'eael_instafeed_caption'            => $settings['eael_instafeed_caption'],
+			    'eael_instafeed_date'               => $settings['eael_instafeed_date'],
+			    'eael_instafeed_show_profile_image' => $settings['eael_instafeed_show_profile_image'],
+			    'eael_instafeed_profile_image'      => $settings['eael_instafeed_profile_image'],
+			    'eael_instafeed_show_username'      => $settings['eael_instafeed_show_username'],
+			    'eael_instafeed_username'           => $settings['eael_instafeed_username'],
+			    'eael_instafeed_card_style'         => $settings['eael_instafeed_card_style'],
+		    ];
+
+		    // Add responsive image count settings for all active breakpoints
+		    $active_devices = Plugin::$instance->breakpoints->get_active_devices_list();
+		    foreach ($active_devices as $device) {
+			    if ($device !== 'desktop') {
+				    $responsive_key = 'eael_instafeed_image_count_' . $device;
+				    if (isset($settings[$responsive_key])) {
+					    $editor_settings[$responsive_key] = $settings[$responsive_key];
+				    }
+			    }
+		    }
+
 		    $this->add_render_attribute( 'load-more', [
-			    'data-settings' => http_build_query( [
-				    'eael_instafeed_access_token'       => $settings['eael_instafeed_access_token'],
-				    'eael_instafeed_data_cache_limit'   => $settings['eael_instafeed_data_cache_limit'],
-				    'eael_instafeed_image_count'        => $settings['eael_instafeed_image_count'],
-				    'eael_instafeed_caption_length'        => ! empty( $settings['eael_instafeed_caption_length'] ) ? $settings['eael_instafeed_caption_length'] : 60,
-				    'eael_instafeed_sort_by'            => $settings['eael_instafeed_sort_by'],
-				    'eael_instafeed_link'               => $settings['eael_instafeed_link'],
-				    'eael_instafeed_link_target'        => $settings['eael_instafeed_link_target'],
-				    'eael_instafeed_layout'             => $settings['eael_instafeed_layout'],
-				    'eael_instafeed_overlay_style'      => $settings['eael_instafeed_overlay_style'],
-				    'eael_instafeed_caption'            => $settings['eael_instafeed_caption'],
-				    'eael_instafeed_date'               => $settings['eael_instafeed_date'],
-				    'eael_instafeed_show_profile_image' => $settings['eael_instafeed_show_profile_image'],
-				    'eael_instafeed_profile_image'      => $settings['eael_instafeed_profile_image'],
-				    'eael_instafeed_show_username'      => $settings['eael_instafeed_show_username'],
-				    'eael_instafeed_username'           => $settings['eael_instafeed_username'],
-				    'eael_instafeed_card_style'         => $settings['eael_instafeed_card_style'],
-			    ] )
+			    'data-settings' => http_build_query( $editor_settings )
 		    ] );
 	    }
         ?>
@@ -806,6 +819,9 @@ class Instagram_Feed extends Widget_Base {
             <?php
         }
 
+        // Generate responsive visibility CSS
+        $this->render_responsive_visibility_css($settings);
+
         if (Plugin::instance()->editor->is_edit_mode()) {
             echo '<script type="text/javascript">
                 jQuery(document).ready(function($) {
@@ -820,10 +836,10 @@ class Instagram_Feed extends Widget_Base {
                                 columnWidth: ".eael-instafeed-item",
                             }
                         };
-                        
+
                         // init isotope
                         $instagram_gallery = $(".eael-instafeed", $scope).isotope($settings);
-                    
+
                         // layout gal, while images are loading
                         $instagram_gallery.imagesLoaded().progress(function() {
                             $instagram_gallery.isotope("layout");
@@ -836,5 +852,56 @@ class Instagram_Feed extends Widget_Base {
                 });
             </script>';
         }
+    }
+
+    protected function render_responsive_visibility_css($settings) {
+        $widget_id = $this->get_id();
+        $breakpoints = Plugin::$instance->breakpoints->get_active_breakpoints();
+        $active_devices = Plugin::$instance->breakpoints->get_active_devices_list(['reverse' => true]);
+
+        $css = '<style>';
+
+        // Process each active device
+        foreach ($active_devices as $device) {
+            $control_key = 'eael_instafeed_image_count' . ($device !== 'desktop' ? '_' . $device : '');
+
+            // Skip if no count is set for this device
+            if (!isset($settings[$control_key]['size'])) {
+                continue;
+            }
+
+            $count = intval($settings[$control_key]['size'] ?? 0);
+            $selector = '.elementor-element-' . esc_attr($widget_id);
+
+            // Generate visibility rules
+            $visibility_rules = $this->generate_visibility_rules($selector, $count);
+
+            // Wrap in media query for non-desktop devices
+            if ($device === 'desktop') {
+                $css .= $visibility_rules;
+            } elseif (isset($breakpoints[$device])) {
+                $media_query = $this->get_media_query($breakpoints[$device]);
+                $css .= $media_query . '{' . $visibility_rules . '}';
+            }
+        }
+
+        $css .= '</style>';
+
+        echo $css;
+    }
+
+    protected function generate_visibility_rules($selector, $count) {
+        $rules = $selector . ' .eael-instafeed-item{display:inline-block;}';
+        for ($i = $count + 1; $i <= 100; $i++) {
+            $rules .= $selector . ' .eael-instafeed-item-' . $i . '{display:none;}';
+        }
+        return $rules;
+    }
+
+    protected function get_media_query($breakpoint) {
+        $value = $breakpoint->get_value();
+        $direction = $breakpoint->get_direction();
+        $bound = $direction === 'max' ? 'max-width' : 'min-width';
+        return '@media(' . $bound . ':' . $value . 'px)';
     }
 }

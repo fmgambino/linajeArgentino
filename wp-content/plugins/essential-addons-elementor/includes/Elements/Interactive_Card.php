@@ -58,8 +58,15 @@ class Interactive_Card extends Widget_Base
         if( Plugin::$instance->editor->is_edit_mode() ) {
             return false;
         }
-        $front_content_type       = $this->get_settings('eael_interactive_card_text_type');
-        $back_content_type       = $this->get_settings('eael_interactive_card_rear_text_type');
+
+        $settings = $this->get_data( 'settings' );
+
+        if ( empty( $settings ) || ! is_array( $settings ) ) {
+            return false;
+        }
+
+        $front_content_type = sanitize_text_field( $settings['eael_interactive_card_text_type'] ?? '' );
+        $back_content_type  = sanitize_text_field( $settings['eael_interactive_card_rear_text_type'] ?? '' );
         $is_dynamic_content = 'template' === $front_content_type || 'template' === $back_content_type;
 
         return $is_dynamic_content;
@@ -125,7 +132,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_is_show_front_panel_cover',
 			[
 				'label' => __('Show Cover Image', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'type' => Controls_Manager::SWITCHER,
 				'label_on' => __('Show', 'essential-addons-elementor'),
 				'label_off' => __('Hide', 'essential-addons-elementor'),
 				'return_value' => 'yes',
@@ -169,7 +176,7 @@ class Interactive_Card extends Widget_Base
 					'eael_interactive_card_style' => 'text-card',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -206,7 +213,7 @@ class Interactive_Card extends Widget_Base
 				],
 				'dynamic' => ['active' => true],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -232,13 +239,13 @@ class Interactive_Card extends Widget_Base
 		$this->add_control(
 			'eael_interactive_card_text_type',
 			[
-				'label'                 => __('Content Type', 'essential-addons-elementor'),
-				'type'                  => Controls_Manager::SELECT,
-				'options'               => [
+				'label'   => __('Content Type', 'essential-addons-elementor'),
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'content',
+				'options' => [
 					'content'       => __('Content', 'essential-addons-elementor'),
 					'template'      => __('Saved Templates', 'essential-addons-elementor'),
 				],
-				'default'               => 'content',
 			]
 		);
 
@@ -258,11 +265,11 @@ class Interactive_Card extends Widget_Base
 		$this->add_control(
 			'eael_interactive_card_front_panel_content',
 			[
-				'label' => esc_html__('Content', 'essential-addons-elementor'),
-				'type' => Controls_Manager::WYSIWYG,
+				'label'       => esc_html__('Content', 'essential-addons-elementor'),
+				'type'        => Controls_Manager::WYSIWYG,
 				'label_block' => true,
-				'default' => esc_html__('A new concept of showing content in your web page with more interactive way.', 'essential-addons-elementor'),
-				'condition' => [
+				'default'     => esc_html__('A new concept of showing content in your web page with more interactive way.', 'essential-addons-elementor'),
+				'condition'   => [
 					'eael_interactive_card_style' => 'text-card',
 					'eael_interactive_card_text_type' => 'content'
 				],
@@ -284,7 +291,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_is_show_front_panel_btn_icon',
 			[
 				'label' => __('Show Button Icon', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'type' => Controls_Manager::SWITCHER,
 				'label_on' => __('Show', 'essential-addons-elementor'),
 				'label_off' => __('Hide', 'essential-addons-elementor'),
 				'return_value' => 'yes',
@@ -306,7 +313,7 @@ class Interactive_Card extends Widget_Base
 					'eael_interactive_card_style' => 'text-card',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -314,7 +321,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_front_panel_btn_icon_alignment',
 			[
 				'label' => __('Button Icon Alignment', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'type' => Controls_Manager::CHOOSE,
 				'options' => [
 					'left' => [
 						'title' => __('Left', 'essential-addons-elementor'),
@@ -361,7 +368,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_front_panel_btn_icon',
 			[
 				'label' => __('Button Icon', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::ICONS,
+				'type' => Controls_Manager::ICONS,
 				'default' => [
 					'value' => 'fas fa-arrow-circle-right',
 					'library' => 'fa-solid',
@@ -457,7 +464,7 @@ class Interactive_Card extends Widget_Base
 				],
 				'dynamic' => ['active' => true],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -517,7 +524,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_is_show_rear_panel_btn_icon',
 			[
 				'label' => __('Show Button Icon', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::SWITCHER,
+				'type' => Controls_Manager::SWITCHER,
 				'label_on' => __('Show', 'essential-addons-elementor'),
 				'label_off' => __('Hide', 'essential-addons-elementor'),
 				'return_value' => 'yes',
@@ -538,7 +545,7 @@ class Interactive_Card extends Widget_Base
 					'eael_interactive_card_type' => 'img-grid'
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -565,7 +572,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_rear_panel_btn_icon_alignment',
 			[
 				'label' => __('Button Icon Alignment', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'type' => Controls_Manager::CHOOSE,
 				'options' => [
 					'left' => [
 						'title' => __('Left', 'essential-addons-elementor'),
@@ -613,7 +620,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_rear_panel_btn_icon',
 			[
 				'label' => __('Button Icon', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::ICONS,
+				'type' => Controls_Manager::ICONS,
 				'default' => [
 					'value' => 'fas fa-arrow-circle-left',
 					'library' => 'fa-solid',
@@ -675,7 +682,7 @@ class Interactive_Card extends Widget_Base
 					'eael_interactive_card_video_source' => 'youtube',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 
@@ -692,7 +699,7 @@ class Interactive_Card extends Widget_Base
 					'eael_interactive_card_video_source' => 'vimeo',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 
@@ -751,7 +758,7 @@ class Interactive_Card extends Widget_Base
 				'label_block' => false,
 				'default' => 400,
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -905,7 +912,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_front_panel_content_align',
 			[
 				'label' => __('Content Alignment', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'type' => Controls_Manager::CHOOSE,
 				'options' => [
 					'left' => [
 						'title' => __('Left', 'essential-addons-elementor'),
@@ -1057,7 +1064,7 @@ class Interactive_Card extends Widget_Base
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+			Group_Control_Border::get_type(),
 			[
 				'name' => 'eael_interactive_card_front_thumbnail_border',
 				'label' => __('Border', 'essential-addons-elementor'),
@@ -1078,7 +1085,7 @@ class Interactive_Card extends Widget_Base
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
+			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'eael_interactive_card_front_thumbnail_shadow',
 				'label' => __('Shadow', 'essential-addons-elementor'),
@@ -1106,7 +1113,7 @@ class Interactive_Card extends Widget_Base
 			'eael_interactive_card_rear_panel_content_align',
 			[
 				'label' => __('Content Alignment', 'essential-addons-elementor'),
-				'type' => \Elementor\Controls_Manager::CHOOSE,
+				'type' => Controls_Manager::CHOOSE,
 				'options' => [
 					'left' => [
 						'title' => __('Left', 'essential-addons-elementor'),
@@ -1185,7 +1192,7 @@ class Interactive_Card extends Widget_Base
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+			Group_Control_Border::get_type(),
 			[
 				'name' => 'eael_interactive_card_rear_thumbnail_border',
 				'label' => __('Border', 'essential-addons-elementor'),
@@ -1206,7 +1213,7 @@ class Interactive_Card extends Widget_Base
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
+			Group_Control_Box_Shadow::get_type(),
 			[
 				'name' => 'eael_interactive_card_rear_thumbnail_shadow',
 				'label' => __('Shadow', 'essential-addons-elementor'),
@@ -2186,6 +2193,7 @@ class Interactive_Card extends Widget_Base
 										$settings['eael_primary_templates'] = apply_filters( 'wpml_object_id', $settings['eael_primary_templates'], 'wp_template', true );
 									}
 
+									// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									echo Plugin::$instance->frontend->get_builder_content( $settings['eael_primary_templates'], true );
 								}
 								?>
@@ -2245,6 +2253,7 @@ class Interactive_Card extends Widget_Base
 											$settings['eael_primary_rear_templates'] = apply_filters( 'wpml_object_id', $settings['eael_primary_rear_templates'], 'wp_template', true );
 										}
 
+										// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 										echo Plugin::$instance->frontend->get_builder_content( $settings['eael_primary_rear_templates'], true );
 									}
 									?>
@@ -2288,6 +2297,7 @@ class Interactive_Card extends Widget_Base
 										$settings['eael_primary_rear_templates'] = apply_filters( 'wpml_object_id', $settings['eael_primary_rear_templates'], 'wp_template', true );
 									}
 
+									// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 									echo Plugin::$instance->frontend->get_builder_content( $settings['eael_primary_rear_templates'], true );
 								}
 								?>

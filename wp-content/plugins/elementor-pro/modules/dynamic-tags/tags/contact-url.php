@@ -2,14 +2,14 @@
 namespace ElementorPro\Modules\DynamicTags\Tags;
 
 use Elementor\Controls_Manager;
-use ElementorPro\Modules\DynamicTags\Tags\Base\Tag;
+use ElementorPro\Modules\DynamicTags\Tags\Base\Pro_Tag;
 use ElementorPro\Modules\DynamicTags\Module;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
 }
 
-class Contact_URL extends Tag {
+class Contact_URL extends Pro_Tag {
 
 	public function get_name() {
 		return 'contact-url';
@@ -21,6 +21,10 @@ class Contact_URL extends Tag {
 
 	public function get_group() {
 		return Module::ACTION_GROUP;
+	}
+
+	public function get_atomic_group() {
+		return Module::SITE_GROUP;
 	}
 
 	public function get_categories() {

@@ -133,12 +133,15 @@ class Posts extends Tag {
                 $wp_query->the_post();
                 
                 if ( 'none' === $settings['separator'] ) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     echo $this->get_post_by_format();
                 } else {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     echo '<a href=' . get_the_permalink() . '>' . $this->get_post_by_format() . '</a>';
                 }
 
                 if ($wp_query->current_post + 1 !== $wp_query->post_count) {
+                    // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
                     echo $this->separator($settings['separator']);
                 }
             }

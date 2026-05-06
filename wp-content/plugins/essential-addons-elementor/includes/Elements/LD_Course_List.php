@@ -2,6 +2,8 @@
 
 namespace Essential_Addons_Elementor\Pro\Elements;
 
+use Elementor\Plugin;
+
 // If this file is called directly, abort.
 if (!defined('ABSPATH')) {
     exit;
@@ -464,7 +466,7 @@ class LD_Course_List extends Widget_Base
                         'template_skin!' => ['layout__1' ]
                     ],
                     'ai' => [
-                        'active' => false,
+                        'active' => true,
                     ],
 		        ]
 	        );
@@ -518,7 +520,7 @@ class LD_Course_List extends Widget_Base
                         'change_button_text' => 'true'
                     ],
                     'ai' => [
-                        'active' => false,
+                        'active' => true,
                     ],
 		        ]
 	        );
@@ -574,7 +576,7 @@ class LD_Course_List extends Widget_Base
                         'eael_course_filter_show' => 'true',
                     ],
                     'ai' => [
-                        'active' => false,
+                        'active' => true,
                     ],
                 ]
             );
@@ -590,7 +592,7 @@ class LD_Course_List extends Widget_Base
                         'eael_course_filter_show' => 'true',
                     ],
                     'ai' => [
-                        'active' => false,
+                        'active' => true,
                     ],
                 ]
             );
@@ -675,7 +677,7 @@ class LD_Course_List extends Widget_Base
                         'change_ribbon_text' => 'true'
                     ],
                     'ai' => [
-                        'active' => false,
+                        'active' => true,
                     ],
                 ]
             );
@@ -692,7 +694,7 @@ class LD_Course_List extends Widget_Base
                         'change_ribbon_text' => 'true'
                     ],
                     'ai' => [
-                        'active' => false,
+                        'active' => true,
                     ],
                 ]
             );
@@ -714,6 +716,46 @@ class LD_Course_List extends Widget_Base
                         ]
                     ],
                     'default'   => 'false',
+                ]
+            );
+
+            $this->end_controls_section();
+
+            /**
+             * Additional Info section
+             * ----------------------------------------
+             */
+            $this->start_controls_section(
+                'section_additional_info',
+                [
+                    'label' => esc_html__('Additional Info', 'essential-addons-elementor')
+                ]
+            );
+
+            $this->add_control(
+                'eael_show_additional_info',
+                [
+                    'label' => __('Show Additional Info', 'essential-addons-elementor'),
+                    'type' => Controls_Manager::SWITCHER,
+                    'default' => '',
+                    'label_on' => __('Show', 'essential-addons-elementor'),
+                    'label_off' => __('Hide', 'essential-addons-elementor'),
+                    'return_value' => 'yes',
+                ]
+            );
+
+            $this->add_control(
+                'eael_additional_info_content',
+                [
+                    'label' => __('Content', 'essential-addons-elementor'),
+                    'type' => Controls_Manager::TEXTAREA,
+                    'description' => __('Add additional information (supports shortcodes like [acf field="field_name"]).', 'essential-addons-elementor'),
+                    'condition' => [
+                        'eael_show_additional_info' => 'yes',
+                    ],
+                    'dynamic' => [
+                        'active' => true,
+                    ],
                 ]
             );
 
@@ -1404,6 +1446,102 @@ class LD_Course_List extends Widget_Base
 
             $this->end_controls_section();
             # End of `Color & typography section`
+
+            /**
+             * Additional Info Style section
+             * ----------------------------------------
+             */
+            $this->start_controls_section(
+                'additional_info_style_section',
+                [
+                    'label' => esc_html__('Additional Info', 'essential-addons-elementor'),
+                    'tab' => Controls_Manager::TAB_STYLE,
+                    'condition' => [
+                        'eael_show_additional_info' => 'yes'
+                    ]
+                ]
+            );
+
+            $this->add_group_control(
+                Group_Control_Typography::get_type(),
+                [
+                    'name' => 'additional_info_typography',
+                    'label' => __('Typography', 'essential-addons-elementor'),
+                    'selector' => '{{WRAPPER}} .eael-learndash-wrapper .eael-learn-dash-course .eael-learn-dash-course-inner .eael-learn-dash-course-additional-info',
+                ]
+            );
+
+            $this->add_control(
+                'additional_info_color',
+                [
+                    'label' => esc_html__('Color', 'essential-addons-elementor'),
+                    'type' => Controls_Manager::COLOR,
+                    'default' => '#485771',
+                    'selectors' => [
+                        '{{WRAPPER}} .eael-learndash-wrapper .eael-learn-dash-course .eael-learn-dash-course-inner .eael-learn-dash-course-additional-info' => 'color: {{VALUE}};',
+                    ],
+                ]
+            );
+
+            $this->add_group_control(
+                Group_Control_Background::get_type(),
+                [
+                    'name' => 'additional_info_background',
+                    'label' => __('Background', 'essential-addons-elementor'),
+                    'types' => ['classic', 'gradient'],
+                    'exclude' => [
+                        'image',
+                    ],
+                    'selector' => '{{WRAPPER}} .eael-learndash-wrapper .eael-learn-dash-course .eael-learn-dash-course-inner .eael-learn-dash-course-additional-info',
+                ]
+            );
+
+            $this->add_responsive_control(
+                'additional_info_padding',
+                [
+                    'label' => esc_html__('Padding', 'essential-addons-elementor'),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'size_units' => ['px', 'em', '%'],
+                    'selectors' => [
+                        '{{WRAPPER}} .eael-learndash-wrapper .eael-learn-dash-course .eael-learn-dash-course-inner .eael-learn-dash-course-additional-info' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+
+            $this->add_responsive_control(
+                'additional_info_margin',
+                [
+                    'label' => esc_html__('Margin', 'essential-addons-elementor'),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'size_units' => ['px', 'em', '%'],
+                    'selectors' => [
+                        '{{WRAPPER}} .eael-learndash-wrapper .eael-learn-dash-course .eael-learn-dash-course-inner .eael-learn-dash-course-additional-info' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+
+            $this->add_group_control(
+                Group_Control_Border::get_type(),
+                [
+                    'name' => 'additional_info_border',
+                    'selector' => '{{WRAPPER}} .eael-learndash-wrapper .eael-learn-dash-course .eael-learn-dash-course-inner .eael-learn-dash-course-additional-info',
+                ]
+            );
+
+            $this->add_responsive_control(
+                'additional_info_border_radius',
+                [
+                    'label' => esc_html__('Border Radius', 'essential-addons-elementor'),
+                    'type' => Controls_Manager::DIMENSIONS,
+                    'size_units' => ['px', '%'],
+                    'selectors' => [
+                        '{{WRAPPER}} .eael-learndash-wrapper .eael-learn-dash-course .eael-learn-dash-course-inner .eael-learn-dash-course-additional-info' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    ],
+                ]
+            );
+
+            $this->end_controls_section();
+            # End of `Additional Info Style section`
 
             /**
              * Price ticker section
@@ -2638,10 +2776,10 @@ class LD_Course_List extends Widget_Base
         if (!empty($tags) && $settings['show_tags'] === 'true') {
             $i = 0; ?>
             <div class="eael-learn-dash-course-header">
-                <?php foreach ($tags as $tag) {
-                    if ($i == 3) break;
-                    if ($tag) {
-                        echo '<div class="course-tag">' . $tag->name . '</div>';
+                <?php foreach ( $tags as $tag ) {
+                    if ( $i == 3 ) break;
+                    if ( $tag ) {
+                        echo '<div class="course-tag">' . esc_html( $tag->name ) . '</div>';
                     }
                     $i++;
                 } ?>
@@ -2663,7 +2801,8 @@ class LD_Course_List extends Widget_Base
             'posts_per_page'   => ! empty( $settings['number_of_courses'] ) ? $settings['number_of_courses'] : 10, // needed for ld_get_mycourses()
             'nopaging'     => false, // needed for ld_get_mycourses()
             'orderby'   => $settings['orderby'],
-            'order' => $settings['order']
+            'order' => $settings['order'],
+            'suppress_filters' => false // Allow WPML to filter courses by current language
         ];
 
         if( ! empty( $settings['pagination'] ) && 'yes' === $settings['pagination'] ){
@@ -2771,12 +2910,12 @@ class LD_Course_List extends Widget_Base
 
     protected function get_course_filter_tabs($settings){
         ob_start();
-        $all_text = !empty($settings['eael_course_filter_all_label_text']) ? Helper::eael_wp_kses($settings['eael_course_filter_all_label_text']) : esc_html__('All', 'essential-addons-elementor'); 
+        $all_text = !empty( $settings['eael_course_filter_all_label_text'] ) ? $settings['eael_course_filter_all_label_text'] : __('All', 'essential-addons-elementor'); 
         ?>
         <div class="eael-learndash-filter-control">
             <ul>
                 <?php 
-                    echo '<li class="control active all" data-filter="*" >' . $all_text . '</li>';
+                    echo '<li class="control active all" data-filter="*" >' . wp_kses( $all_text, Helper::eael_allowed_tags() ) . '</li>';
 
                     if ( !empty($settings['course_category_name']) ) {
                         $filter_tab_cats = is_array($settings['course_category_name']) ? $settings['course_category_name'] : array($settings['course_category_name']);
@@ -2784,7 +2923,7 @@ class LD_Course_List extends Widget_Base
                         foreach ( $filter_tab_cats as $filter_tab_slug ) {
                             $course_cat_obj = get_term_by('slug', $filter_tab_slug, 'ld_course_category');
                             $course_cat_name = isset($course_cat_obj->name) ? $course_cat_obj->name : '';
-                            echo '<li class="control cat-' . esc_attr($filter_tab_slug) . '" data-filter=".cat-' . esc_attr($filter_tab_slug) .'" >' . $course_cat_name . '</li>';
+                            echo '<li class="control cat-' . esc_attr( $filter_tab_slug ) . '" data-filter=".cat-' . esc_attr( $filter_tab_slug ) .'" >' . esc_html( $course_cat_name  ) . '</li>';
                         }
                     }
 
@@ -2792,8 +2931,8 @@ class LD_Course_List extends Widget_Base
                         $filter_tab_tags = is_array($settings['course_tag']) ? $settings['course_tag'] : array($settings['course_tag']);
                         foreach ( $filter_tab_tags as $filter_tab_slug ) {
                             $course_tag_obj = get_term_by('slug', $filter_tab_slug, 'ld_course_tag');
-                            $course_tag_name = isset($course_tag_obj->name) ? $course_tag_obj->name : '';
-                            echo '<li class="control tag-' . esc_attr($filter_tab_slug) . '" data-filter=".tag-' . esc_attr($filter_tab_slug) .'" >' . $course_tag_name . '</li>';
+                            $course_tag_name = isset( $course_tag_obj->name ) ? $course_tag_obj->name : '';
+                            echo '<li class="control tag-' . esc_attr( $filter_tab_slug ) . '" data-filter=".tag-' . esc_attr( $filter_tab_slug ) .'" >' . esc_html( $course_tag_name ) . '</li>';
                         }
                     }
                 ?>
@@ -2811,11 +2950,14 @@ class LD_Course_List extends Widget_Base
         return array_intersect($course_ids, ld_get_mycourses(get_current_user_id()));
     }
 
-    protected function get_controlled_short_desc($desc = '', $length = 0)
+    protected function get_controlled_short_desc($desc = '', $length = 0, $shortcode_support = 'false')
     {
         if ($desc && $length) {
-
-            $desc = wp_strip_all_tags(strip_shortcodes($desc)); //Strips tags and images
+            if ( 'true' !== $shortcode_support ) {
+                $desc = wp_strip_all_tags(strip_shortcodes($desc)); //Strips tags and images
+            } else {
+                $desc = wp_strip_all_tags($desc);
+            }
             $words = explode(' ', $desc, $length + 1);
 
             if (count($words) > $length) :
@@ -2957,7 +3099,7 @@ class LD_Course_List extends Widget_Base
         
         if ($settings['pagination'] == 'yes' && self::$ld_course_list_fetched_count > $post_per_page ) { ?>
             <div class="eael-ld-course-list-loadmore-wrap">
-                <a href="#" <?php echo $this->get_render_attribute_string('load-more-button'); ?>>
+                <a href="#" <?php $this->print_render_attribute_string('load-more-button'); ?>>
                     <span class="eael-btn-loader"></span>
                     <?php if ($settings['button_icon_position'] == 'before') { ?>
                         <?php if ($icon_is_new || $icon_migrated) { ?>
@@ -2971,7 +3113,7 @@ class LD_Course_List extends Widget_Base
                         <?php } ?>
                     <?php } ?>
                     <span class="eael-ld-course-list-load-more-text">
-                        <?php echo Helper::eael_wp_kses($settings['load_more_text']); ?>
+                        <?php echo wp_kses( $settings['load_more_text'], Helper::eael_allowed_tags() ); ?>
                     </span>
                     <?php if ($settings['button_icon_position'] == 'after') { ?>
                         <?php if ($icon_is_new || $icon_migrated) { ?>
@@ -3083,6 +3225,7 @@ class LD_Course_List extends Widget_Base
 	            $access_list = count( $users );
                 $button_text = get_post_meta($course->ID, '_learndash_course_grid_custom_button_text', true);
                 $excerpt_length = $settings['excerpt_length'] ? $settings['excerpt_length'] : null;
+                $excerpt_shortcode_support = ! empty( $settings['eael_excerpt_shortcode_support'] ) ? $settings['eael_excerpt_shortcode_support'] : 'false';
                 
                 $tags = wp_get_post_terms($course->ID, 'ld_course_tag');
 	            $tags_as_string = '';
@@ -3168,11 +3311,11 @@ class LD_Course_List extends Widget_Base
 	            if ( file_exists( $file ) ) {
 		            require $file;
 	            } else {
-		            echo __( "Course layout file not found! It's must be removed \n", 'essential-addons-elementor' );
+		             esc_html_e( "Course layout file not found! It's must be removed \n", 'essential-addons-elementor' );
 	            }
             }
 
-            if (\Elementor\Plugin::instance()->editor->is_edit_mode()) { ?>
+            if ( Plugin::instance()->editor->is_edit_mode()) { ?>
                 <script type="text/javascript">
                     jQuery(document).ready(function($) {
                         $(".eael-learndash-wrapper").each(function() {
@@ -3300,14 +3443,19 @@ class LD_Course_List extends Widget_Base
 
         $html .= '</div>';
 
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo $html;
         
         ob_start();
         ?>
         <div class="clearfix">
-                <?php echo $this->render_loadmore_button() ?>
+                <?php 
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo $this->render_loadmore_button();
+                ?>
             </div>
         <?php
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo ob_get_clean(); 
     }
 

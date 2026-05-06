@@ -182,7 +182,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Hello', 'essential-addons-elementor' ),
                 'ai'        => [
-                        'active' => false
+                        'active' => true
                 ],
 				'condition' => [
 					'eael_thankyou_layout'       => [ 'preset-2' ],
@@ -233,7 +233,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Thank you !', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_thankyou_layout'       => [ 'preset-3' ],
@@ -417,7 +417,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Order Overview', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_overview_section_title' => 'yes',
@@ -447,7 +447,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Order number:', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_overview_number' => 'yes'
@@ -475,7 +475,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Date:', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_overview_date' => 'yes'
@@ -532,7 +532,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Email:', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_overview_email' => 'yes'
@@ -560,7 +560,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Total:', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_overview_total' => 'yes'
@@ -588,7 +588,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Payment Method:', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_overview_payment_method' => 'yes'
@@ -629,7 +629,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Downloads', 'essential-addons-elementor' ),
 				'separator' => 'after',
-				'ai'        => [ 'active' => false ],
+				'ai'        => [ 'active' => true ],
 				'condition' => [
 					'eael_thankyou_show_downloads_title' => 'yes'
 				]
@@ -655,7 +655,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Product', 'essential-addons-elementor' ),
 				'separator' => 'after',
-				'ai'        => [ 'active' => false ],
+				'ai'        => [ 'active' => true ],
 				'condition' => [
 					'eael_thankyou_show_product_column' => 'yes'
 				]
@@ -681,7 +681,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Downloads Remaining', 'essential-addons-elementor' ),
 				'separator' => 'after',
-				'ai'        => [ 'active' => false ],
+				'ai'        => [ 'active' => true ],
 				'condition' => [
 					'eael_thankyou_show_download_remaining_column' => 'yes'
 				]
@@ -707,7 +707,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Expires', 'essential-addons-elementor' ),
 				'separator' => 'after',
-				'ai'        => [ 'active' => false ],
+				'ai'        => [ 'active' => true ],
 				'condition' => [
 					'eael_thankyou_show_expires_column' => 'yes'
 				]
@@ -732,7 +732,7 @@ class Woo_Thank_You extends Widget_Base {
 				'label'     => esc_html__( 'Label', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Download', 'essential-addons-elementor' ),
-				'ai'        => [ 'active' => false ],
+				'ai'        => [ 'active' => true ],
 				'condition' => [
 					'eael_thankyou_download_column' => 'yes'
 				]
@@ -776,7 +776,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Order Details', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_details_title' => 'yes',
@@ -805,7 +805,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Product', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_table_heading' => 'yes'
@@ -820,7 +820,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Total', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_table_heading' => 'yes'
@@ -871,7 +871,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Quantity', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'separator' => 'after',
 				'condition' => [
@@ -901,7 +901,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Variation', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_table_heading' => 'yes',
@@ -949,7 +949,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Price', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_order_table_heading' => 'yes',
@@ -1029,7 +1029,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Billing Address', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_billing_title' => 'yes',
@@ -1079,7 +1079,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Mobile', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_billing_cell_no'         => 'yes',
@@ -1146,7 +1146,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Email', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_billing_email'            => 'yes',
@@ -1205,7 +1205,7 @@ class Woo_Thank_You extends Widget_Base {
 				'type'      => Controls_Manager::TEXT,
 				'default'   => esc_html__( 'Shipping Address', 'essential-addons-elementor' ),
 				'ai'        => [
-					'active' => false
+					'active' => true
 				],
 				'condition' => [
 					'eael_show_shipping_title' => 'yes',

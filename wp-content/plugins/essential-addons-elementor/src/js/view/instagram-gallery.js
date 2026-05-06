@@ -23,7 +23,9 @@ jQuery(window).on("elementor/frontend/init", function() {
             });
 
             let instaItem = document.querySelector('.eael-instafeed-square-img .eael-instafeed-item');
-            myObserver.observe(instaItem);
+            if( instaItem ){
+                myObserver.observe(instaItem);
+            }
         }
 
         if (!isEditMode) {

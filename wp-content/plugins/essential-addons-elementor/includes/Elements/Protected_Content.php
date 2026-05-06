@@ -176,7 +176,7 @@ class Protected_Content extends Widget_Base {
 				],
 				'dynamic'    => [ 'active' => true ],
 				'ai'         => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -192,7 +192,7 @@ class Protected_Content extends Widget_Base {
 					'eael_protected_content_protection_type' => 'password',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -208,7 +208,7 @@ class Protected_Content extends Widget_Base {
 					'eael_protected_content_protection_type' => 'password',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -270,6 +270,27 @@ class Protected_Content extends Widget_Base {
 				'condition'   => [
 					'eael_remember_cookie' => 'yes',
 				],
+			]
+		);
+
+		$this->add_control(
+			'eael_tab_id',
+			[
+				'label'       => esc_html__( 'Tab ID', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => '#tab-title-2',
+				'separator'   => 'before',
+				'label_block' => true,
+				'ai'          => [
+					'active' => true,
+				],
+				'dynamic'     => [
+					'active' => false,
+				],
+				'condition'   => [
+					'eael_protected_content_protection_type' => 'password'
+				],
+				'description' => __( 'If you use this inside tab. Enter the tab ID you want to open after successful unlock.', 'essential-addons-elementor' ),
 			]
 		);
 
@@ -349,7 +370,7 @@ class Protected_Content extends Widget_Base {
 					'active' => true,
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -440,7 +461,7 @@ class Protected_Content extends Widget_Base {
 			'eael_protected_content_general_message',
 			[
 				'label' => __( 'Permission Message', 'essential-addons-elementor' ),
-				'type' => \Elementor\Controls_Manager::HEADING,
+				'type' => Controls_Manager::HEADING,
 				'separator' => 'after',
 			]
 		);
@@ -520,7 +541,7 @@ class Protected_Content extends Widget_Base {
 			'eael_protected_content_error_message',
 			[
 				'label' => __( 'Error Message', 'essential-addons-elementor' ),
-				'type' => \Elementor\Controls_Manager::HEADING,
+				'type' => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
 		);
@@ -985,7 +1006,9 @@ class Protected_Content extends Widget_Base {
 						$settings['eael_protected_content_message_template'] = apply_filters( 'wpml_object_id', $settings['eael_protected_content_message_template'], 'wp_template', true );
 					}
 
-					\Essential_Addons_Elementor\Classes\Helper::eael_onpage_edit_template_markup( get_the_ID(), $settings['eael_protected_content_message_template'] );
+					Helper::eael_onpage_edit_template_markup( get_the_ID(), $settings['eael_protected_content_message_template'] );
+					
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo Plugin::$instance->frontend->get_builder_content( $settings['eael_protected_content_message_template'], true ); //Nothing to escape
 				}
 			}
@@ -996,13 +1019,12 @@ class Protected_Content extends Widget_Base {
 
 	protected function eael_render_content( $settings ) {
 		$editor_content = $this->get_settings_for_display( 'eael_protected_content_field' );
-		$editor_content = $this->parse_text_editor( $editor_content );
 		?>
         <div id="eael-protected-content-render-<?php echo esc_attr( $this->get_id() ); ?>" class="protected-content">
 			<?php
 			if ( 'content' === $settings[ 'eael_protected_content_type' ] ) {
 				if ( ! empty( $editor_content ) ) {
-					echo '<p>' . wp_kses( $editor_content, Helper::eael_allowed_tags() ) . '</p>';
+					echo '<p>' . $this->parse_text_editor( wp_kses( $editor_content, Helper::eael_allowed_tags() ) ) . '</p>';
 				}
 			} elseif ( 'template' === $settings[ 'eael_protected_content_type' ] ) {
 				if ( ! empty( $settings['eael_protected_content_template'] ) ) {
@@ -1011,7 +1033,9 @@ class Protected_Content extends Widget_Base {
 						$settings['eael_protected_content_template'] = apply_filters( 'wpml_object_id', $settings['eael_protected_content_template'], 'wp_template', true );
 					}
 
-					\Essential_Addons_Elementor\Classes\Helper::eael_onpage_edit_template_markup( get_the_ID(), $settings['eael_protected_content_template'] );
+					Helper::eael_onpage_edit_template_markup( get_the_ID(), $settings['eael_protected_content_template'] );
+
+					// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 					echo Plugin::$instance->frontend->get_builder_content( $settings['eael_protected_content_template'], true ); //Nothing to Escape 
 				}
 			}
@@ -1022,7 +1046,7 @@ class Protected_Content extends Widget_Base {
 
 	protected function render() {
 		$settings   = $this->get_settings_for_display();
-		$force_view = \Elementor\Plugin::$instance->editor->is_edit_mode() && $settings['eael_show_content'] === 'yes';
+		$force_view = Plugin::$instance->editor->is_edit_mode() && $settings['eael_show_content'] === 'yes';
 		if ( 'role' == $settings[ 'eael_protected_content_protection_type' ] ) :
 			?>
             <div class="eael-protected-content"> <?php
@@ -1073,12 +1097,12 @@ class Protected_Content extends Widget_Base {
 	public function get_block_pass_protected_form( $widget_id, $settings ) {
 		?>
         <div class="eael-password-protected-content-fields">
-            <form id ="eael_protected_content_form_<?php echo esc_attr( $widget_id ); ?>" name="eael_protected_content_form_<?php echo esc_attr( $widget_id ); ?>" method="post">
+            <form action="<?php echo !empty( $settings[ 'eael_tab_id' ] ) ? esc_attr( $settings[ 'eael_tab_id' ] ) : ''; ?>" id="eael_protected_content_form_<?php echo esc_attr( $widget_id ); ?>" name="eael_protected_content_form_<?php echo esc_attr( $widget_id ); ?>" method="post">
                 <input type="password" name="protection_password_<?php echo esc_attr( $widget_id ); ?>" class="eael-password"
-                       placeholder="<?php echo wp_kses( $settings[ 'protection_password_placeholder' ], Helper::eael_allowed_tags() ); ?>">
+                       placeholder="<?php echo esc_attr( $settings[ 'protection_password_placeholder' ] ); ?>">
                 <input type="hidden" name="eael_protected_content_nonce_<?php echo esc_attr( $widget_id ); ?>"
                        value="<?php echo esc_attr( wp_create_nonce( 'eael_protected_nonce' ) ); ?>">
-                <input type="submit" value="<?php echo wp_kses( $settings[ 'protection_password_submit_btn_txt' ], Helper::eael_allowed_tags() ); ?>"
+                <input type="submit" value="<?php echo esc_attr( $settings[ 'protection_password_submit_btn_txt' ] ); ?>"
                        class="eael-submit">
 				<?php
 
@@ -1110,9 +1134,9 @@ class Protected_Content extends Widget_Base {
 			$expire_time = (int)$this->get_settings( 'eael_remember_cookie_expire_time' ) * 60 * 1000;
 			echo "<script>
                 var expires = new Date();
-                var expires_time = expires.getTime() + parseInt(" . esc_html( $expire_time ) . ");
+                var expires_time = expires.getTime() + parseInt(" . esc_js( $expire_time ) . ");
                 expires.setTime(expires_time);
-                document.cookie = 'protection_password_{$this->get_id()}={$token};expires=' + expires.toUTCString();
+                document.cookie = 'protection_password_" . esc_js( $this->get_id() ) . "=" . esc_js( $token ) . ";expires=' + expires.toUTCString();
             </script>";
 		}
 	}
@@ -1131,7 +1155,7 @@ class Protected_Content extends Widget_Base {
 			?>
             <script>
                 jQuery(document).ready(function ($) {
-                    var id = "#<?php echo esc_attr( $form_id ); ?>";
+                    var id = "#<?php echo esc_js( $form_id ); ?>";
                     $('html, body').animate({
                         scrollTop: $(id).offset().top
                     }, 2000);

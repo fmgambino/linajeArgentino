@@ -316,6 +316,83 @@ class Skin_Five extends Skin_Base
             ]
         );
 
+        $this->start_controls_tabs(
+			'eael_advanced_menu_top_level_item_five_tabs'
+		);
+
+		$this->start_controls_tab(
+			'eael_advanced_menu_top_level_item_five_tab',
+			[
+				'label' => esc_html__( 'Default', 'essential-addons-elementor' ),
+			]
+		);
+
+        $this->add_control(
+            'eael_advanced_menu_item_color',
+            [
+                'label'     => __('Text Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#000000',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advanced-menu li > a' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu-toggle-text' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_advanced_menu_item_background',
+            [
+                'label'     => __('Background Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advanced-menu li > a' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'eael_advanced_menu_top_level_item_five_hover_tab',
+			[
+				'label' => esc_html__( 'Hover', 'essential-addons-elementor' ),
+			]
+		);
+
+        $this->add_control(
+            'eael_advanced_menu_item_color_hover',
+            [
+                'label'     => __('Text Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#ffcc0d',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advanced-menu li:hover > a' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu li.current-menu-item > a.eael-item-active' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu li.current-menu-ancestor > a.eael-item-active' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_advanced_menu_item_background_hover',
+            [
+                'label'     => __('Background Color', 'essential-addons-elementor'),
+                'type'      => Controls_Manager::COLOR,
+                'default'   => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advanced-menu li:hover > a' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu li.current-menu-item > a.eael-item-active' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu li.current-menu-ancestor > a.eael-item-active' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
         $this->add_control(
             'eael_advanced_menu_item_divider_heading',
             [
@@ -513,50 +590,6 @@ class Skin_Five extends Skin_Base
         );
 
         $this->add_control(
-            'eael_advanced_menu_item_color',
-            [
-                'label' => __('Text Color', 'essential-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#000000',
-                'selectors' => [
-                    '{{WRAPPER}} .eael-advanced-menu li > a' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu-toggle-text' => 'color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_item_background',
-            [
-                'label' => __('Background Color', 'essential-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '',
-                'selectors' => [
-                    '{{WRAPPER}} .eael-advanced-menu li > a' => 'background-color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_item_indicator_heading',
-            [
-                'label' => __('Dropdown Indicator', 'essential-addons-elementor'),
-                'type' => Controls_Manager::HEADING,
-
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_item_indicator_note',
-            [
-                'label' => __('Important Note', 'essential-addons-elementor'),
-                'show_label' => false,
-                'type' => Controls_Manager::RAW_HTML,
-                'raw' => __('<div style="font-size: 11px;font-style:italic;line-height:1.4;color:#a4afb7;">Following options are only available in the <span style="color:#d30c5c"><strong>Small</strong></span> screens for <span style="color:#d30c5c"><strong>Horizontal</strong></span> Layout, and all screens for <span style="color:#d30c5c"><strong>Vertical</strong></span> Layout</div>', 'essential-addons-elementor'),
-            ]
-        );
-
-        $this->add_control(
             'eael_advanced_menu_item_indicator_color',
             [
                 'label' => __('Color', 'essential-addons-elementor'),
@@ -600,54 +633,6 @@ class Skin_Five extends Skin_Base
             'eael_advanced_menu_top_level_item_hover',
             [
                 'label' => __('Hover', 'essential-addons-elementor'),
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_item_color_hover',
-            [
-                'label' => __('Text Color', 'essential-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ffcc0d',
-                'selectors' => [
-                    '{{WRAPPER}} .eael-advanced-menu li:hover > a' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu li.current-menu-item > a.eael-item-active' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu li.current-menu-ancestor > a.eael-item-active' => 'color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_item_background_hover',
-            [
-                'label' => __('Background Color', 'essential-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff',
-                'selectors' => [
-                    '{{WRAPPER}} .eael-advanced-menu li:hover > a' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu li.current-menu-item > a.eael-item-active' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu li.current-menu-ancestor > a.eael-item-active' => 'background-color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_item_indicator_hover_heading',
-            [
-                'label' => __('Dropdown Indicator', 'essential-addons-elementor'),
-                'type' => Controls_Manager::HEADING,
-
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_item_indicator_hover_note',
-            [
-                'label' => __('Important Note', 'essential-addons-elementor'),
-                'show_label' => false,
-                'type' => Controls_Manager::RAW_HTML,
-                'raw' => __('<div style="font-size: 11px;font-style:italic;line-height:1.4;color:#a4afb7;">Following options are only available in the <span style="color:#d30c5c"><strong>Small</strong></span> screens for <span style="color:#d30c5c"><strong>Horizontal</strong></span> Layout, and all screens for <span style="color:#d30c5c"><strong>Vertical</strong></span> Layout</div>', 'essential-addons-elementor'),
-
             ]
         );
 
@@ -759,12 +744,89 @@ class Skin_Five extends Skin_Base
             ]
         );
 
+        $this->start_controls_tabs(
+			'eael_advanced_menu_dropdown_item_five_tabs'
+		);
+
+		$this->start_controls_tab(
+			'eael_advanced_menu_dropdown_item_five_tab',
+			[
+				'label' => esc_html__( 'Default', 'essential-addons-elementor' ),
+			]
+		);
+
+        $this->add_control(
+            'eael_advanced_menu_dropdown_item_color',
+            [
+                'label' => __('Text Color', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffffff',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advanced-menu li ul li > a' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_advanced_menu_dropdown_item_background',
+            [
+                'label' => __('Background Color', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => 'rgba(0,0,0,0)',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advanced-menu li ul li > a' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'eael_advanced_menu_dropdown_item_five_hover_tab',
+			[
+				'label' => esc_html__( 'Hover', 'essential-addons-elementor' ),
+			]
+		);
+
+		$this->add_control(
+            'eael_advanced_menu_dropdown_item_color_hover',
+            [
+                'label' => __('Text Color', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => '#ffcc0d',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advanced-menu li ul li:hover > a' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu li ul li.current-menu-item > a.eael-item-active' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu li ul li.current-menu-ancestor > a.eael-item-active' => 'color: {{VALUE}}',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_advanced_menu_dropdown_item_background_hover',
+            [
+                'label' => __('Background Color', 'essential-addons-elementor'),
+                'type' => Controls_Manager::COLOR,
+                'default' => 'rgba(255,255,255,0)',
+                'selectors' => [
+                    '{{WRAPPER}} .eael-advanced-menu li ul li:hover > a' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu li ul li.current-menu-item > a.eael-item-active' => 'background-color: {{VALUE}}',
+                    '{{WRAPPER}} .eael-advanced-menu li ul li.current-menu-ancestor > a.eael-item-active' => 'background-color: {{VALUE}}',
+                ],
+            ]
+        );
+
+		$this->end_controls_tab();
+
+		$this->end_controls_tabs();
+
         $this->add_control(
             'eael_advanced_menu_dropdown_item_divider_color',
             [
                 'label' => __('Divider Color', 'essential-addons-elementor'),
                 'type' => Controls_Manager::COLOR,
                 'default' => '',
+                'separator' => 'before',
                 'selectors' => [
                     '{{WRAPPER}} .eael-advanced-menu.eael-advanced-menu-horizontal li ul li > a' => 'border-bottom-color: {{VALUE}}',
                     '{{WRAPPER}} .eael-advanced-menu.eael-advanced-menu-vertical li ul li > a' => 'border-bottom-color: {{VALUE}}',
@@ -857,49 +919,6 @@ class Skin_Five extends Skin_Base
         );
 
         $this->add_control(
-            'eael_advanced_menu_dropdown_item_color',
-            [
-                'label' => __('Text Color', 'essential-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ffffff',
-                'selectors' => [
-                    '{{WRAPPER}} .eael-advanced-menu li ul li > a' => 'color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_dropdown_item_background',
-            [
-                'label' => __('Background Color', 'essential-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => 'rgba(0,0,0,0)',
-                'selectors' => [
-                    '{{WRAPPER}} .eael-advanced-menu li ul li > a' => 'background-color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_dropdown_item_indicator_heading',
-            [
-                'label' => __('Dropdown Indicator', 'essential-addons-elementor'),
-                'type' => Controls_Manager::HEADING,
-
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_dropdown_item_indicator_note',
-            [
-                'label' => __('Important Note', 'essential-addons-elementor'),
-                'show_label' => false,
-                'type' => Controls_Manager::RAW_HTML,
-                'raw' => __('<div style="font-size: 11px;font-style:italic;line-height:1.4;color:#a4afb7;">Following options are only available in the <span style="color:#d30c5c"><strong>Small</strong></span> screens for <span style="color:#d30c5c"><strong>Horizontal</strong></span> Layout, and all screens for <span style="color:#d30c5c"><strong>Vertical</strong></span> Layout</div>', 'essential-addons-elementor'),
-            ]
-        );
-
-        $this->add_control(
             'eael_advanced_menu_dropdown_item_indicator_color',
             [
                 'label' => __('Color', 'essential-addons-elementor'),
@@ -945,54 +964,6 @@ class Skin_Five extends Skin_Base
             'eael_advanced_menu_dropdown_item_hover',
             [
                 'label' => __('Hover', 'essential-addons-elementor'),
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_dropdown_item_color_hover',
-            [
-                'label' => __('Text Color', 'essential-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => '#ffcc0d',
-                'selectors' => [
-                    '{{WRAPPER}} .eael-advanced-menu li ul li:hover > a' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu li ul li.current-menu-item > a.eael-item-active' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu li ul li.current-menu-ancestor > a.eael-item-active' => 'color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_dropdown_item_background_hover',
-            [
-                'label' => __('Background Color', 'essential-addons-elementor'),
-                'type' => Controls_Manager::COLOR,
-                'default' => 'rgba(255,255,255,0)',
-                'selectors' => [
-                    '{{WRAPPER}} .eael-advanced-menu li ul li:hover > a' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu li ul li.current-menu-item > a.eael-item-active' => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .eael-advanced-menu li ul li.current-menu-ancestor > a.eael-item-active' => 'background-color: {{VALUE}}',
-                ],
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_dropdown_item_indicator_hover_heading',
-            [
-                'label' => __('Dropdown Indicator', 'essential-addons-elementor'),
-                'type' => Controls_Manager::HEADING,
-
-            ]
-        );
-
-        $this->add_control(
-            'eael_advanced_menu_dropdown_item_indicator_hover_note',
-            [
-                'label' => __('Important Note', 'essential-addons-elementor'),
-                'show_label' => false,
-                'type' => Controls_Manager::RAW_HTML,
-                'raw' => __('<div style="font-size: 11px;font-style:italic;line-height:1.4;color:#a4afb7;">Following options are only available in the <span style="color:#d30c5c"><strong>Small</strong></span> screens for <span style="color:#d30c5c"><strong>Horizontal</strong></span> Layout, and all screens for <span style="color:#d30c5c"><strong>Vertical</strong></span> Layout</div>', 'essential-addons-elementor'),
-
             ]
         );
 

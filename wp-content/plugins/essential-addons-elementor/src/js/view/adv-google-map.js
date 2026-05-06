@@ -2,12 +2,24 @@ var AdvGoogleMap = function ($scope, $) {
   $scope = jQuery($scope);
   $ = typeof jQuery != 'undefined' ? jQuery : $;
   window.eaelHasMapAPI = window.google ? window.google : undefined;
-  
+
   if( !$scope.find(".eael-google-map").length ){
     return;
   }
-  
+
+  var $map = $scope.find(".eael-google-map");
+  var $thisMap = $map;
+
+  if ($thisMap.data('eael-map-initialized') === true) {
+    return;
+  }
+
+  if (!$thisMap.is(':visible') && !$thisMap.data('eael-force-init')) {
+    return;
+  }
+
   if (!window.eaelHasMapAPI) {
+    $thisMap.removeData('eael-map-pending');
     var $map_class = $scope.find(".eael-google-map").eq(0),
       $map_notice = $scope.find(".google-map-notice").eq(0);
 
@@ -25,11 +37,14 @@ var AdvGoogleMap = function ($scope, $) {
       padding: "15px",
       "border-radius": "3px",
     });
+    return;
   } else {
-    var $map = $scope.find(".eael-google-map"),
-      $thisMap = $("#" + $map.attr("id")),
-      $mapID = $thisMap.data("id"),
-      $searchBox = $scope.find("#eael-google-map-"+$mapID+"-markers"),
+    var $mapID = $thisMap.data("id");
+    var $uniqueMapID = $mapID + '-' + Date.now() + '-' + Math.random().toString(36).substring(2, 11);
+
+    $thisMap.attr('id', 'eael-google-map-' + $uniqueMapID);
+
+    var $searchBox = $scope.find("#eael-google-map-"+$mapID+"-markers"),
       $searchInput = $("#eael-google-map-"+$mapID+"-markers-input"),
       $mapType = $thisMap.data("map_type"),
       $mapAddressType = $thisMap.data("map_address_type"),
@@ -77,7 +92,7 @@ var AdvGoogleMap = function ($scope, $) {
       $map_center_lng = $thisMap.data("map-center-lng");
       
       var eaelMapHeader = new GMaps({
-        el: "#eael-google-map-" + $mapID,
+        el: "#eael-google-map-" + $uniqueMapID,
         lat: parseFloat($mapLat),
         lng: parseFloat($mapLng),
         zoom: $mapZoom,
@@ -87,6 +102,9 @@ var AdvGoogleMap = function ($scope, $) {
         fullscreenControl: $map_fullscreen_control,
         scrollwheel: $map_scroll_zoom,
       });
+
+      // Store map instance for cleanup
+      $thisMap.data('eael-map-instance', eaelMapHeader);
 
     if ($mapTheme != "") {
       eaelMapHeader.addStyle({
@@ -143,6 +161,9 @@ var AdvGoogleMap = function ($scope, $) {
           icon: iconHolder,
         });
       }
+
+      // Mark basic map as initialized
+      $thisMap.data('eael-map-initialized', true);
     } // end of basic map script
 
     if ("marker" == $mapType) {
@@ -152,7 +173,7 @@ var AdvGoogleMap = function ($scope, $) {
 
       if ($data.length > 0) {
         var MarkersMap = new GMaps({
-          el: "#eael-google-map-" + $mapID,
+          el: "#eael-google-map-" + $uniqueMapID,
           lat: $data[0].eael_google_map_marker_lat,
           lng: $data[0].eael_google_map_marker_lng,
           zoom: $mapZoom,
@@ -274,6 +295,9 @@ var AdvGoogleMap = function ($scope, $) {
           $('li', $searchBox).hide();
         });
       }
+
+      // Mark marker map as initialized
+      $thisMap.data('eael-map-initialized', true);
     } // end of multiple markers map
 
     if ("static" == $mapType) {
@@ -301,7 +325,10 @@ var AdvGoogleMap = function ($scope, $) {
 
       $("<img />")
         .attr("src", eaelStaticMapUrl)
-        .appendTo("#eael-google-map-" + $mapID);
+        .appendTo("#eael-google-map-" + $uniqueMapID);
+
+      // Mark static map as initialized
+      $thisMap.data('eael-map-initialized', true);
     } // End of static map
 
     if ("polyline" == $mapType) {
@@ -323,11 +350,14 @@ var AdvGoogleMap = function ($scope, $) {
       var path = JSON.parse(JSON.stringify($eael_polylines));
 
       var eaelPolylineMap = new GMaps({
-        el: "#eael-google-map-" + $mapID,
+        el: "#eael-google-map-" + $uniqueMapID,
         lat: $map_center_lat === undefined || $map_center_lat === '' ? path[0][0] : $map_center_lat,
         lng: $map_center_lng === undefined || $map_center_lng === '' ? path[0][1] : $map_center_lng,
         zoom: $mapZoom,
       });
+
+      // Store map instance for cleanup
+      $thisMap.data('eael-map-instance', eaelPolylineMap);
 
       eaelPolylineMap.drawPolyline({
         path: path,
@@ -375,6 +405,9 @@ var AdvGoogleMap = function ($scope, $) {
 
         eaelPolylineMap.setStyle("polyline_map_style");
       }
+
+      // Mark polyline map as initialized
+      $thisMap.data('eael-map-initialized', true);
     } // End of polyline map
 
     if ("polygon" == $mapType) {
@@ -401,11 +434,14 @@ var AdvGoogleMap = function ($scope, $) {
 
       if (path) {
         var map = new GMaps({
-          div: "#eael-google-map-" + $mapID,
+          div: "#eael-google-map-" + $uniqueMapID,
           lat: $map_center_lat === undefined || $map_center_lat === '' ? path[0][0] : $map_center_lat,
           lng: $map_center_lng === undefined || $map_center_lng === '' ? path[0][1] : $map_center_lng,
           zoom: $mapZoom,
         });
+
+        // Store map instance for cleanup
+        $thisMap.data('eael-map-instance', map);
 
         polygon = map.drawPolygon({
           paths: path,
@@ -416,6 +452,9 @@ var AdvGoogleMap = function ($scope, $) {
           fillOpacity: $mapStrokeFillOpacity,
         });
       }
+
+      // Mark polygon map as initialized
+      $thisMap.data('eael-map-initialized', true);
     } // End of polygon map
 
     if ("overlay" == $mapType) {
@@ -431,15 +470,21 @@ var AdvGoogleMap = function ($scope, $) {
         lng: $mapLng,
         content: contentHolder,
       });
+
+      // Mark overlay map as initialized
+      $thisMap.data('eael-map-initialized', true);
     } // End of overlay map
 
     if ("routes" == $mapType) {
       var routeMap = new GMaps({
-        el: "#eael-google-map-" + $mapID,
+        el: "#eael-google-map-" + $uniqueMapID,
         lat: $mapRoutesOriginLat,
         lng: $mapRoutesOriginLng,
         zoom: $mapZoom,
       });
+
+      // Store map instance for cleanup
+      $thisMap.data('eael-map-instance', routeMap);
 
       routeMap.drawRoute({
         origin: [$mapRoutesOriginLat, $mapRoutesOriginLng],
@@ -485,17 +530,29 @@ var AdvGoogleMap = function ($scope, $) {
           });
         });
       }
+
+      // Mark routes map as initialized
+      $thisMap.data('eael-map-initialized', true);
     } // End of map routers
 
     if ("panorama" == $mapType) {
       var eaelPanorama = GMaps.createPanorama({
-        el: "#eael-google-map-" + $mapID,
+        el: "#eael-google-map-" + $uniqueMapID,
         lat: $mapPanoramaLat,
         lng: $mapPanoramaLng,
       });
+
+      // Store map instance for cleanup
+      $thisMap.data('eael-map-instance', eaelPanorama);
     } // end of map panorama
+
+    // Mark map as initialized and remove pending flag
+    $thisMap.removeData('eael-map-pending');
+    $thisMap.removeData('eael-force-init');
+    $thisMap.data('eael-map-initialized', true);
   }
 };
+
 
 jQuery(window).on("elementor/frontend/init", function () {
   if (eael.elementStatusCheck('eaelGoogleMap')) {
@@ -507,30 +564,63 @@ jQuery(window).on("elementor/frontend/init", function () {
   );
   eael.hooks.addAction("ea-toggle-triggered", "ea", AdvGoogleMap);
   eael.hooks.addAction("ea-lightbox-triggered", "ea", AdvGoogleMap);
-  eael.hooks.addAction("ea-advanced-tabs-triggered", "ea", AdvGoogleMap);
-  eael.hooks.addAction("ea-advanced-accordion-triggered", "ea", AdvGoogleMap );
 
-  if( /iPhone/i.test(navigator.userAgent) ){
-    let checkVisibility = setInterval(function () {
-      let targetItems = jQuery(".eael-google-map:not(.eael-gmap-shown)");
-      targetItems.each(function () {
-          let $this = jQuery(this);
+  eael.hooks.addAction("ea-advanced-tabs-triggered", "ea", function($tabContent) {
+    setTimeout(function() {
+      $tabContent.find('.eael-google-map').each(function() {
+        var $thisMap = jQuery(this);
+        var isInitialized = $thisMap.data('eael-map-initialized');
+        var isPending = $thisMap.data('eael-map-pending');
 
-          if ( $this.is(":visible") ) {
-              $scope = $this.closest(".elementor-widget-eael-google-map");
-              $this.attr('style', 'position: relative;overflow: hidden;');
-              setTimeout(function(){
-                AdvGoogleMap( $scope, jQuery );
-                $this.attr('style', 'position: relative;overflow: hidden;');
-                $this.addClass('eael-gmap-shown');
-              }, 500 );
+        if (!isInitialized && !isPending) {
+          var $scope = $thisMap.closest('.elementor-widget-eael-google-map');
+          if ($scope.length) {
+            // Mark as pending to prevent multiple initializations
+            $thisMap.data('eael-map-pending', true);
+            // Force initialization even if not visible
+            $thisMap.data('eael-force-init', true);
+            AdvGoogleMap($scope, jQuery);
+            $thisMap.removeData('eael-force-init');
           }
+        }
       });
+    }, 100);
+  });
 
-      if( targetItems.length < 1 ){
-          clearInterval(checkVisibility);
-      }
-    }, 500);
-  }
+  eael.hooks.addAction("ea-advanced-accordion-triggered", "ea", function($accordionContent) {
+    setTimeout(function() {
+      $accordionContent.find('.eael-google-map').each(function() {
+        var $thisMap = jQuery(this);
+        // Only initialize if not already initialized
+        if (!$thisMap.data('eael-map-initialized')) {
+          var $scope = $thisMap.closest('.elementor-widget-eael-google-map');
+          if ($scope.length) AdvGoogleMap($scope, jQuery);
+        }
+      });
+    }, 100);
+  });
+
+  // iPhone fallback - enhanced to handle duplicate IDs from saved templates
+  let checkVisibility = setInterval(function () {
+    let targetItems = jQuery(".eael-google-map:not(.eael-gmap-shown)");
+    targetItems.each(function () {
+        let $this = jQuery(this);
+
+        if ( $this.is(":visible") && !$this.data('eael-map-initialized') && !$this.data('eael-map-pending') ) {
+            $scope = $this.closest(".elementor-widget-eael-google-map");
+            $this.attr('style', 'position: relative;overflow: hidden;');
+            $this.data('eael-map-pending', true);
+            setTimeout(function(){
+              AdvGoogleMap( $scope, jQuery );
+              $this.attr('style', 'position: relative;overflow: hidden;');
+              $this.addClass('eael-gmap-shown');
+            }, 500 );
+        }
+    });
+
+    if( targetItems.length < 1 ){
+        clearInterval(checkVisibility);
+    }
+  }, 500);
 
 });

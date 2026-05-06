@@ -9,6 +9,7 @@ use Essential_Addons_Elementor\Pro\Classes\Helper as ClassesHelper;
 trait Helper
 {
     use \Essential_Addons_Elementor\Template\Woocommerce\Checkout\Woo_Checkout_Helper;
+    use \Essential_Addons_Elementor\Pro\Traits\Dynamic_Filterable_Gallery;
 
     /**
      * Compare an installed plugins version
@@ -114,6 +115,13 @@ trait Helper
         if( !( !empty( $settings['eael_register_mailchimp_integration_enable'] ) && 'yes' === $settings['eael_register_mailchimp_integration_enable'] ) ){
             return;
         }
+
+        if( isset( $settings['eael_register_mailchimp_user_consent_enable'] ) && 'yes' === $settings['eael_register_mailchimp_user_consent_enable'] ) {
+            if( isset( $user_data['eael_lrmuc'] ) && 'yes' !== $user_data['eael_lrmuc'] ) {
+                return;
+            }
+        }
+
         $api_key = sanitize_text_field( get_option('eael_lr_mailchimp_api_key') );
         $list_id = !empty($settings['eael_mailchimp_lists']) ? sanitize_text_field( $settings['eael_mailchimp_lists'] ) : '';
 
@@ -450,6 +458,13 @@ trait Helper
 			wp_send_json_error( $err_msg );
 		}
 
+		if ( ! empty( $_POST['settings']['enable_multisite_search'] ) && 'yes' === sanitize_text_field( $_POST['settings']['enable_multisite_search'] ) ) {
+			if ( ! is_multisite() || ! is_main_site() ) {
+				$err_msg = __( 'Multisite search is only available on the main site', 'essential-addons-elementor' );
+				wp_send_json_error( $err_msg );
+			}
+		}
+
 		$search   = sanitize_text_field( trim( $_POST[ 's' ] ) );
 		$response = [];
 		if ( !empty( $_POST[ 'settings' ][ 'show_category' ] ) && strlen( $search ) > 2 ) {
@@ -461,20 +476,37 @@ trait Helper
 			if ( !empty( $_POST[ 'settings' ][ 'cat_id' ] ) ) {
 				$args[ 'include' ] = [ $_POST[ 'settings' ][ 'cat_id' ] ];
 			}
-			$args[ 'search' ]         = $search;
+			$args[ 'search' ] = $search;
+
+            if ( ! empty( $_POST[ 'settings' ][ 'exclude' ] ) ) {
+			    $args[ 'cat_exclude' ] = $_POST[ 'settings' ][ 'exclude' ];
+            }
+
 			$response[ 'cate_lists' ] = $this->get_terms_data( $args );
+		}
+
+		// Determine if current page should be excluded from search results
+		$exclude_current_page = true;
+		if ( !empty( $_POST[ 'settings' ][ 'include_current_page' ] ) && 'yes' === $_POST[ 'settings' ][ 'include_current_page' ] ) {
+			$exclude_current_page = false;
 		}
 
 		$post_args = [
 			's'                      => $search,
-			'posts_per_page'         => !empty( $_POST[ 'settings' ][ 'post_per_page' ] ) ? intval( $_POST[ 'settings' ][ 'post_per_page' ] ) : 5,
+			'posts_per_page'         => ! empty( $_POST['settings']['post_per_page'] ) ? intval( $_POST['settings']['post_per_page'] ) : 5,
 			'cache_results'          => false,
 			'update_post_meta_cache' => false,
 			'update_post_term_cache' => false,
 			'no_found_rows'          => true,
-			'post_status'            => ['publish','inherit'],
-			'post__not_in'            => !empty( $_POST[ 'settings' ][ 'current_post_id' ] ) ? [ intval( $_POST[ 'settings' ][ 'current_post_id' ] ) ] : [],
+			'post_status'            => ['publish'],
+			'post__not_in'           => ( $exclude_current_page && !empty( $_POST[ 'settings' ][ 'current_post_id' ] ) ) ? [ intval( $_POST[ 'settings' ][ 'current_post_id' ] ) ] : [],
+            'orderby'                => 'eael_post_type_priority',
+			'has_password'           => false,
 		];
+
+        if( ! empty( $_POST[ 'settings' ][ 'post__not_in' ] ) ) {
+            $post_args[ 'post__not_in' ] = array_merge( $post_args[ 'post__not_in' ], $_POST[ 'settings' ][ 'post__not_in' ] );
+        }
 
 		if ( ! empty( $_POST[ 'settings' ][ 'offset' ] ) ) {
 			$post_args[ 'offset' ] = $_POST[ 'settings' ][ 'offset' ];
@@ -507,7 +539,9 @@ trait Helper
         $post_args_all_posts = isset( $post_args ) && is_array( $post_args ) ? $post_args : array();
         $post_args_all_posts['posts_per_page'] = -1;
         $post_args_all_posts['fields'] = 'ids';
+		do_action( 'eael/advanced-search/before-query-all-posts', $post_args_all_posts );
     	$query_all_posts = new \WP_Query( $post_args_all_posts );
+		do_action( 'eael/advanced-search/after-query-all-posts', $post_args_all_posts, $query_all_posts );
         wp_reset_postdata();
 
         $filtered_post_ids = $query_all_posts->posts;
@@ -542,7 +576,8 @@ trait Helper
         }
 
         if ( ! empty( $_POST['settings']['search_among_sku'] ) && 'yes' === $_POST['settings']['search_among_sku'] ) {
-            $args = [
+            // Search for primary product SKUs
+            $product_args = [
                 'post_type'      => 'product',
                 'posts_per_page' => -1,
                 'fields' => 'ids',
@@ -555,10 +590,87 @@ trait Helper
                     ]
                 ]
             ];
-            
-            $query = new \WP_Query($args);
-            $filtered_post_ids = array_unique( array_merge( $query->posts, $filtered_post_ids ) );
+
+            $product_query = new \WP_Query($product_args);
+            $product_ids = $product_query->posts;
             wp_reset_postdata();
+
+            // Search for product variation SKUs
+            $variation_args = [
+                'post_type'      => 'product_variation',
+                'posts_per_page' => -1,
+                'fields' => 'ids',
+                'meta_query'     => [
+                    'relation' => 'OR',
+                    [
+                        'key'     => '_sku',
+                        'value'   => $search,
+                        'compare' => 'LIKE' // Allows partial SKU search
+                    ]
+                ]
+            ];
+
+            $variation_query = new \WP_Query($variation_args);
+            $variation_ids = $variation_query->posts;
+            wp_reset_postdata();
+
+            // Get parent product IDs from variations
+            $parent_product_ids = [];
+            if ( ! empty( $variation_ids ) ) {
+                foreach ( $variation_ids as $variation_id ) {
+                    $parent_id = wp_get_post_parent_id( $variation_id );
+                    if ( $parent_id ) {
+                        $parent_product_ids[] = $parent_id;
+                    }
+                }
+            }
+
+            // Combine all product IDs (primary products + parent products from variations)
+            $all_sku_product_ids = array_unique( array_merge( $product_ids, $parent_product_ids ) );
+            $filtered_post_ids = array_unique( array_merge( $all_sku_product_ids, $filtered_post_ids ) );
+        }
+
+        if ( is_multisite() && is_main_site() && ! empty( $_POST['settings']['enable_multisite_search'] ) && 'yes' === sanitize_text_field( $_POST['settings']['enable_multisite_search'] ) ) {
+            $sanitized_settings = [];
+            $unsanitized_settings = $_POST['settings'];
+            if ( ! empty( $unsanitized_settings['multisite_search_sites'] ) && is_array( $unsanitized_settings['multisite_search_sites'] ) ) {
+                $sanitized_settings['multisite_search_sites'] = array_map( 'intval', $unsanitized_settings['multisite_search_sites'] );
+            }
+            if ( ! empty( $unsanitized_settings['multisite_show_site_name'] ) ) {
+                $sanitized_settings['multisite_show_site_name'] = sanitize_text_field( $unsanitized_settings['multisite_show_site_name'] );
+            }
+
+            $sanitized_settings['post_per_page'] = ! empty( $unsanitized_settings['post_per_page'] ) ? intval( $unsanitized_settings['post_per_page'] ) : 5;
+            $sanitized_settings['post_type'] = ! empty( $unsanitized_settings['post_type'] ) ? sanitize_text_field( $unsanitized_settings['post_type'] ) : '';
+
+            $multisite_results = $this->fetch_multisite_search_results( $search, $sanitized_settings );
+            if ( ! empty( $multisite_results ) ) {
+                // Merge multisite results directly - they contain both post_id and site_id
+                // Don't use array_unique as different sites can have same post IDs
+                $filtered_post_ids = array_merge( $filtered_post_ids, $multisite_results );
+            }
+        }
+
+        // Additional security: Filter out posts user cannot read
+        if ( ! empty( $filtered_post_ids ) ) {
+            $filtered_post_ids = array_filter( $filtered_post_ids, function( $post_data ) {
+                $post_id = is_array( $post_data ) ? $post_data['post_id'] : $post_data;
+                $post = get_post( $post_id );
+
+                if ( ! $post || $post->post_status !== 'publish' ) {
+                    return false;
+                }
+
+                if ( post_password_required( $post ) ) {
+                    return false;
+                }
+
+                if ( $post->post_status === 'private' && ! current_user_can( 'read_private_posts' ) ) {
+                    return false;
+                }
+
+                return true;
+            });
         }
 
         if( $show_total_results ){
@@ -571,12 +683,31 @@ trait Helper
         if( ! empty( $filtered_post_ids ) ){
             $post_lists = '';
             $_offset = 0;
-            foreach( $filtered_post_ids as $post_id ){
+            $current_blog_id = get_current_blog_id();
+            $show_site_name = ! empty( $_POST['settings']['multisite_show_site_name'] ) && 'yes' === sanitize_text_field( $_POST['settings']['multisite_show_site_name'] );
+
+            foreach( $filtered_post_ids as $post_data ){
                 $_offset++;
                 if ( ! empty( $_POST[ 'settings' ][ 'offset' ] ) && $_offset <= ( $_POST[ 'settings' ][ 'offset' ] + 1 ) ) {
                     continue;
                 } else if ( empty( $_POST[ 'settings' ][ 'offset' ] ) && $_offset >= ( $post_args[ 'posts_per_page' ] + 1 ) ){
                     break;
+                }
+
+                // Handle both regular post IDs and multisite results
+                if ( is_array( $post_data ) && isset( $post_data['post_id'] ) && isset( $post_data['site_id'] ) ) {
+                    $post_id = $post_data['post_id'];
+                    $site_id = $post_data['site_id'];
+                    $is_multisite_result = true;
+                } else {
+                    $post_id = $post_data;
+                    $site_id = $current_blog_id;
+                    $is_multisite_result = false;
+                }
+
+                // Switch to the appropriate site for multisite results
+                if ( $is_multisite_result && $site_id !== $current_blog_id ) {
+                    switch_to_blog( $site_id );
                 }
 
                 $target_blank = 'yes' === $_POST['settings']['result_on_new_tab'] ? 'target="_blank"' : '';
@@ -592,7 +723,17 @@ trait Helper
 
                 if( $show_product_price && 'product' === get_post_type( $post_id ) ){
                     $product = wc_get_product( $post_id );
-                    $title .= ' ' . $product->get_price_html();
+                    if ( $product ) {
+                        $title .= ' ' . $product->get_price_html();
+                    }
+                }
+
+                // Add site name for multisite results
+                if ( $is_multisite_result && $show_site_name ) {
+                    $site_details = get_blog_details( $site_id );
+                    if ( $site_details ) {
+                        $title .= ' <span class="eael-search-site-name">(' . esc_html( $site_details->blogname ) . ')</span>';
+                    }
                 }
 
                 $title .= '</h4>';
@@ -600,6 +741,11 @@ trait Helper
 
                 $post_lists .= sprintf( '<div class="item-content">%s %s</div>', $title , $content );
 				$post_lists .= '</a>';
+
+                // Restore current blog if we switched
+                if ( $is_multisite_result && $site_id !== $current_blog_id ) {
+                    restore_current_blog();
+                }
             }
             $response['offset'] = isset( $post_args[ 'offset' ] ) ? $post_args[ 'offset' ] : 0;
             $response[ 'post_lists' ] = $post_lists;
@@ -618,6 +764,97 @@ trait Helper
 
         wp_send_json_success( $response );
 	}
+
+    /**
+     * Fetch search results from multiple sites in a multisite network
+     * @param string $search
+     * @param array $settings
+     * @return array
+     */
+    public function fetch_multisite_search_results( $search, $settings ) {
+        if ( ! is_multisite() || ! is_main_site() ) {
+            return [];
+        }
+
+        $multisite_post_ids = [];
+        $current_blog_id = get_current_blog_id();
+
+        $search = sanitize_text_field( $search );
+        if ( empty( $search ) || strlen( $search ) < 2 ) {
+            return [];
+        }
+
+        $sites_to_search = ! empty( $settings['multisite_search_sites'] ) ? $settings['multisite_search_sites'] : [];
+        if ( ! empty( $sites_to_search ) && is_array( $sites_to_search ) ) {
+            $sites_to_search = array_map( 'intval', $sites_to_search );
+            $sites_to_search = array_filter( $sites_to_search, function( $site_id ) {
+                return $site_id > 0 && get_blog_details( $site_id );
+            });
+        } else {
+            $sites_to_search = [];
+        }
+
+        $post_per_page = ! empty( $settings['post_per_page'] ) ? intval( $settings['post_per_page'] ) : 5;
+        $post_type = ! empty( $settings['post_type'] ) ? sanitize_text_field( $settings['post_type'] ) : '';
+
+        if ( empty( $sites_to_search ) ) {
+            $sites = get_sites( array(
+                'public'   => 1,
+                'archived' => 0,
+                'mature'   => 0,
+                'spam'     => 0,
+                'deleted'  => 0,
+                'number'   => 50,
+            ) );
+            $sites_to_search = wp_list_pluck( $sites, 'blog_id' );
+        }
+
+        foreach ( $sites_to_search as $site_id ) {
+            $site_id = intval( $site_id );
+            if ( $site_id === $current_blog_id ) {
+                continue;
+            }
+
+            switch_to_blog( $site_id );
+
+            $site_post_args = [
+                's'                      => $search,
+                'posts_per_page'         => $post_per_page,
+                'cache_results'          => false,
+                'update_post_meta_cache' => false,
+                'update_post_term_cache' => false,
+                'no_found_rows'          => true,
+                'post_status'            => ['publish'],
+                'fields'                 => 'ids',
+            ];
+
+            if ( ! empty( $post_type ) ) {
+                if ( post_type_exists( $post_type ) ) {
+                    $post_type_object = get_post_type_object( $post_type );
+                    if ( $post_type_object && $post_type_object->public ) {
+                        $site_post_args['post_type'] = $post_type;
+                    }
+                }
+            }
+
+            $site_query = new \WP_Query( $site_post_args );
+
+            if ( ! empty( $site_query->posts ) ) {
+                foreach ( $site_query->posts as $post_id ) {
+                    $multisite_post_ids[] = array(
+                        'post_id' => $post_id,
+                        'site_id' => $site_id,
+                    );
+                }
+            }
+
+            wp_reset_postdata();
+        }
+
+        restore_current_blog();
+
+        return $multisite_post_ids;
+    }
 
     /**
      * Highlight search keyword
@@ -723,9 +960,13 @@ update_option('linkon', $arr);
 		$term_lists = '';
 		if ( !empty( $terms ) && !is_wp_error( $terms ) ) {
 			foreach ( $terms as $term ) {
+                if( isset( $args['cat_exclude'] ) && ! empty( $args['cat_exclude'] ) && in_array( $term->term_id, $args['cat_exclude'] ) ) {
+                    continue;
+                }
+
 				$term_lists .= sprintf( '<li><a href="%s">%s</a></li>', esc_url( get_term_link( $term ) ), $term->name );
 			}
-			$term_lists = sprintf( "<ul>%s</ul>", $term_lists );
+			$term_lists = $term_lists ? sprintf( "<ul>%s</ul>", $term_lists ) : '';
 		}
 		return $term_lists;
 	}
@@ -828,5 +1069,82 @@ update_option('linkon', $arr);
         } );
 
         return $data;
+    }
+
+    /**
+     * Get JSON content from uploaded file
+     */
+    public function get_figma_file_content() {
+        // Verify nonce
+        if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'essential-addons-elementor')) {
+            wp_send_json_error('Invalid security token', 403);
+            return;
+        }
+
+        // Check user capabilities - require both edit_posts AND upload_files capabilities
+        if (!current_user_can('edit_posts') || !current_user_can('upload_files')) {
+            wp_send_json_error('Insufficient permissions', 403);
+            return;
+        }
+
+        // Check if file ID is provided
+        if (empty($_POST['file_id'])) {
+            wp_send_json_error('No file ID provided', 400);
+            return;
+        }
+
+        $file_id = intval($_POST['file_id']);
+
+        // Validate that the attachment exists
+        if (!get_post($file_id) || get_post_type($file_id) !== 'attachment') {
+            wp_send_json_error('Invalid file ID', 400);
+            return;
+        }
+
+        // File ownership validation - check if user owns the file or has edit_others_posts capability
+        $attachment_author = get_post_field('post_author', $file_id);
+        if ($attachment_author != get_current_user_id() && !current_user_can('edit_others_posts')) {
+            wp_send_json_error('Access denied to this file', 403);
+            return;
+        }
+
+        $file_path = get_attached_file($file_id);
+
+        if (!$file_path || !file_exists($file_path)) {
+            wp_send_json_error('File not found', 404);
+            return;
+        }
+
+        // Additional security: Validate file type is JSON
+        $file_extension = strtolower(pathinfo($file_path, PATHINFO_EXTENSION));
+        if ($file_extension !== 'json') {
+            wp_send_json_error('File must be a JSON file', 400);
+            return;
+        }
+
+        // Double-check with MIME type if available
+        $file_type = wp_check_filetype($file_path);
+        $allowed_types = ['application/json', 'text/plain'];
+        if (!empty($file_type['type']) && !in_array($file_type['type'], $allowed_types)) {
+            wp_send_json_error('File must be a JSON file', 400);
+            return;
+        }
+
+        // Get file content
+        $file_content = file_get_contents($file_path);
+
+        if (!$file_content) {
+            wp_send_json_error('Failed to read file content', 500);
+            return;
+        }
+
+        // Validate JSON
+        json_decode($file_content);
+        if (json_last_error() !== JSON_ERROR_NONE) {
+            wp_send_json_error('Invalid JSON format in the uploaded file', 400);
+            return;
+        }
+
+        wp_send_json_success($file_content);
     }
 }

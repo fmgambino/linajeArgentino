@@ -222,11 +222,6 @@ html {
   display: none;
 }
 
-.ea-woo-checkout.layout-multi-steps .layout-multi-steps-container {
-  /*marking active/completed steps green*/
-  /*The number of the step and the connector before it = green*/
-}
-
 .ea-woo-checkout.layout-multi-steps .layout-multi-steps-container .ms-tabs {
   padding: 0;
   margin: 0 0 30px 0;
@@ -279,6 +274,11 @@ html {
   left: -50%;
   top: 9px;
   z-index: 0;
+}
+
+.ea-woo-checkout.layout-multi-steps .layout-multi-steps-container {
+  /*marking active/completed steps green*/
+  /*The number of the step and the connector before it = green*/
 }
 
 .ea-woo-checkout.layout-multi-steps .layout-multi-steps-container .ms-tabs li.completed:before, .ea-woo-checkout.layout-multi-steps .layout-multi-steps-container .ms-tabs li.completed:after {

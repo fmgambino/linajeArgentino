@@ -103,7 +103,7 @@ class Interactive_Promo extends Widget_Base
                 'title' => __('Input image alter tag here', 'essential-addons-elementor'),
                 'dynamic' => ['action' => true],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -119,7 +119,7 @@ class Interactive_Promo extends Widget_Base
                 'title' => __('Enter heading for the promo', 'essential-addons-elementor'),
                 'dynamic' => ['active' => true],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );

@@ -118,13 +118,13 @@
   right: 0;
   margin-bottom: 0;
 }
-.eael-instafeed-overlay.eael-instafeed-overlay-basic .eael-instafeed-meta span {
-  display: inline-block;
-  margin: 0 10px;
-}
 .eael-instafeed-overlay.eael-instafeed-overlay-basic .eael-instafeed-meta span.eael-instafeed-post-time {
   display: block;
   margin-bottom: 8px;
+}
+.eael-instafeed-overlay.eael-instafeed-overlay-basic .eael-instafeed-meta span {
+  display: inline-block;
+  margin: 0 10px;
 }
 .eael-instafeed-overlay.eael-instafeed-overlay-standard .eael-instafeed-caption .eael-instafeed-caption-inner {
   display: block;

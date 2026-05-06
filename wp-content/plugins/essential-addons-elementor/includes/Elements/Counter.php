@@ -165,7 +165,7 @@ class Counter extends Widget_Base {
 					'active'   => true,
 				],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -179,7 +179,7 @@ class Counter extends Widget_Base {
 					'active'   => true,
 				],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -192,7 +192,7 @@ class Counter extends Widget_Base {
 				'dynamic'   => [ 'active'   => true ],
                 'default'   => __( 'Counter Title', 'essential-addons-elementor' ),
                 'separator' => 'before',
-                'ai'        => [ 'active'               => false ],
+                'ai'        => [ 'active'               => true ],
             ]
         );
 
@@ -1193,9 +1193,10 @@ class Counter extends Widget_Base {
 
                         <?php
                             if ( !empty( $settings['counter_title'] ) ) {
-                                echo '<' . Helper::eael_validate_html_tag( $settings['title_html_tag'] ) . ' ' ; $this->print_render_attribute_string( 'counter_title' ); echo '>';
+                                $title_tag = Helper::eael_validate_html_tag( $settings['title_html_tag'] );
+                                echo '<' . esc_attr( $title_tag ) . ' ' ; $this->print_render_attribute_string( 'counter_title' ); echo '>';
                                     echo wp_kses( $settings['counter_title'], Helper::eael_allowed_tags() );
-                                echo '</' . Helper::eael_validate_html_tag( $settings['title_html_tag'] ) . '>';
+                                echo '</' . esc_attr( $title_tag ) . '>';
                             }
                         ?>
                     </div>
@@ -1205,9 +1206,10 @@ class Counter extends Widget_Base {
                         $this->render_icon();
 
                         if ( !empty( $settings['counter_title'] ) ) {
-                            echo '<' . Helper::eael_validate_html_tag( $settings['title_html_tag'] ) . ' ' ; $this->print_render_attribute_string( 'counter_title' ); echo '>';
+                            $title_tag = Helper::eael_validate_html_tag( $settings['title_html_tag'] );
+                            echo '<' . esc_attr( $title_tag ) . ' ' ; $this->print_render_attribute_string( 'counter_title' ); echo '>';
                                 echo wp_kses( $settings['counter_title'], Helper::eael_allowed_tags() );
-                            echo '</' . Helper::eael_validate_html_tag( $settings['title_html_tag'] ) . '>';
+                            echo '</' . esc_attr( $title_tag ) . '>';
                         }
                     ?>
                 
@@ -1261,9 +1263,10 @@ class Counter extends Widget_Base {
                             $this->render_icon();
 
                             if ( !empty( $settings['counter_title'] ) ) {
-                                echo '<' . Helper::eael_validate_html_tag( $settings['title_html_tag'] ) . ' ' ; $this->print_render_attribute_string( 'counter_title' ); echo '>';
+                                $title_tag = Helper::eael_validate_html_tag( $settings['title_html_tag'] );
+                                echo '<' . esc_attr( $title_tag ) . ' ' ; $this->print_render_attribute_string( 'counter_title' ); echo '>';
                                     echo wp_kses( $settings['counter_title'], Helper::eael_allowed_tags() );
-                                echo '</' . Helper::eael_validate_html_tag( $settings['title_html_tag'] ) . '>';
+                                echo '</' . esc_attr( $title_tag ) . '>';
                             }
                         ?>
                     </div>
@@ -1273,10 +1276,11 @@ class Counter extends Widget_Base {
                             // Counter icon
                             $this->render_icon();
 
-                            if ( !empty( $settings['counter_title'] ) ) {
-                                echo '<' . Helper::eael_validate_html_tag( $settings['title_html_tag'] ) . ' ' ; $this->print_render_attribute_string( 'counter_title' ); echo '>';
+                            if ( ! empty( $settings['counter_title'] ) ) {
+                                $title_tag = Helper::eael_validate_html_tag( $settings['title_html_tag'] );
+                                echo '<' . esc_attr( $title_tag ) . ' ' ; $this->print_render_attribute_string( 'counter_title' ); echo '>';
                                     echo wp_kses( $settings['counter_title'], Helper::eael_allowed_tags() );
-                                echo '</' . Helper::eael_validate_html_tag( $settings['title_html_tag'] ) . '>';
+                                echo '</' . esc_attr( $title_tag ) . '>';
                             }
                         ?>
                     </div>

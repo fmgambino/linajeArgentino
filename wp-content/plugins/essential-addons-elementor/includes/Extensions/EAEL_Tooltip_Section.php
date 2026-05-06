@@ -65,7 +65,7 @@ class EAEL_Tooltip_Section
                     'eael_tooltip_section_enable!' => '',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );

@@ -116,7 +116,7 @@ class One_Page_Navigation extends Widget_Base
                 ],
                 'default'               => __('Section Title', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -131,7 +131,7 @@ class One_Page_Navigation extends Widget_Base
                 ],
                 'default'               => '',
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );

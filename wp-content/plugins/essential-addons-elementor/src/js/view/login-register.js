@@ -5,17 +5,19 @@ eael.hooks.addAction("init", "ea", () => {
         const ajaxEnabled = $wrap.data('is-ajax');
         const widgetId = $wrap.data('widget-id');
         const pageId  = $wrap.data('page-id');
-        const redirectTo = $wrap.data('redirect-to');
+        const redirectToPrev = $wrap.find('[name="redirect_to_prev_page_login"]').val();
+        const redirectTo = redirectToPrev ? redirectToPrev : $wrap.data('redirect-to');
         const $loginForm = $wrap.find('#eael-login-form');
         const $lostpasswordForm = $wrap.find('#eael-lostpassword-form');
         const $resetpasswordForm = $wrap.find('#eael-resetpassword-form');
         const recaptchaAvailablePro = (typeof grecaptcha !== 'undefined' && grecaptcha !== null);
         const loginRecaptchaVersionPro = $wrap.data('login-recaptcha-version');
         const registerRecaptchaVersionPro = $wrap.data('register-recaptcha-version');
+        const lostpasswordRecaptchaVersionPro = $wrap.data('lostpassword-recaptcha-version');
         const recaptchaSiteKeyV3Pro = $wrap.data('recaptcha-sitekey-v3');
 
         let isRecaptchaVersion3Pro = false;
-        isRecaptchaVersion3Pro = loginRecaptchaVersionPro === 'v3' || registerRecaptchaVersionPro === 'v3' ;
+        isRecaptchaVersion3Pro = loginRecaptchaVersionPro === 'v3' || registerRecaptchaVersionPro === 'v3' || lostpasswordRecaptchaVersionPro === 'v3';
 
         window.isLoggedInByFB = false;
         window.isUsingGoogleLogin = false;
@@ -217,6 +219,11 @@ eael.hooks.addAction("init", "ea", () => {
                         } else if (isLoginForm) {
                             // refresh the page on login success
                             setTimeout(() => location.reload(), 1000);
+                        } else if (formType === 'register') {
+                            // refresh the page if auto login is added in the register action
+                            if (data.data.auto_login) {
+                                setTimeout(() => location.reload(), 1000);
+                            }
                         }
                     }
 
@@ -333,8 +340,6 @@ eael.hooks.addAction("init", "ea", () => {
                 } else {
                     gisButton(gLoginNodeId);
                 }
-            } else {
-                console.log('google not defined or loaded');
             }
         }
 
@@ -376,8 +381,6 @@ eael.hooks.addAction("init", "ea", () => {
                         if (response.status === 'connected') {
                             // Logged into our webpage and Facebook.
                             logUserInOurAppUsingFB();
-                        } else {
-                            console.log('The person is not logged into our webpage or facebook is unable to tell.')
                         }
                     }, {scope: 'public_profile,email'});
                 }
@@ -392,8 +395,6 @@ eael.hooks.addAction("init", "ea", () => {
                         if (response.status === 'connected') {
                             // Logged into our webpage and Facebook.
                             logUserInOurAppUsingFB();
-                        } else {
-                            console.log('The person is not logged into our webpage or facebook is unable to tell.')
                         }
                     }, {scope: 'public_profile,email'});
                 }
@@ -446,6 +447,10 @@ eael.hooks.addAction("init", "ea", () => {
         // Password Strength Related meta information
         if (showPassMeta) {
             function showStrengthMeter(strength, password) {
+                if (typeof strength === 'undefined') {
+                    return;
+                }
+                
                 if ('yes' !== psOps.show_ps_meter) {
                     return;
                 }
@@ -540,7 +545,6 @@ eael.hooks.addAction("init", "ea", () => {
                 checkPassStrength();
             });
         }
-
     };
 
     if (eael.elementStatusCheck('eaelLoginRegisterPro')) {

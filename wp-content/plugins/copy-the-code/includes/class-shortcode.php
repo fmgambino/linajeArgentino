@@ -2,8 +2,8 @@
 /**
  * Unified Shortcode Handler
  *
- * Provides `[copy]` shortcode with design presets (button, icon, inline, cover).
- * Also provides backward-compatible `[copy_inline]` shortcode.
+ * Provides `[copy]` (and `[ctc]` alias) with design presets: button, icon, inline, cover.
+ * Default preset is **inline**. Legacy `[copy_inline]` still registers for old content but is not recommended for new sites—use `[copy]` instead.
  *
  * Reuses the same styles and JS from Global Injector for consistency.
  *
@@ -172,9 +172,9 @@ class Shortcode {
 	}
 
 	/**
-	 * Render [copy_inline] shortcode (backward compatible).
+	 * Render legacy `[copy_inline]` shortcode (backward compatible).
 	 *
-	 * Maps to [copy preset="inline"].
+	 * Maps to `[copy]` with the inline preset. Prefer `[copy]` in new content.
 	 *
 	 * @param array  $atts    Shortcode attributes.
 	 * @param string $content Shortcode content.
@@ -302,6 +302,16 @@ class Shortcode {
 		$enabled = (bool) apply_filters( 'ctc/shortcode/analytics_enabled', $enabled, $atts, $content );
 
 		$atts['analytics_enabled'] = $enabled;
+
+		// Set display when shortcode content is present.
+		if ( $content && empty( $atts['display'] ) ) {
+			$atts['display'] = $content;
+		}
+
+		// Set display when content attribute exists and content exists.
+		if ( $atts['content'] && $content ) {
+			$atts['display'] = $content;
+		}
 
 		return $atts;
 	}
@@ -761,12 +771,44 @@ class Shortcode {
 	}
 
 	/**
-	 * Maybe enqueue assets if shortcode was used.
+	 * Whether the current page may contain [copy] output (direct shortcode or via container shortcodes like tables).
+	 * Used so we enqueue assets when [copy] appears inside Supsystic/wpDataTables etc., including when table HTML is cached.
+	 *
+	 * @return bool
+	 */
+	private function page_may_contain_copy_output() {
+		if ( $this->styles_enqueued ) {
+			return true;
+		}
+		$post = get_post();
+		if ( ! $post || ! is_singular() || empty( $post->post_content ) ) {
+			return false;
+		}
+		// Built-in list is empty; third-party integrations add their shortcodes via filter when plugins are active.
+		$container_shortcodes = [];
+		/**
+		 * Shortcodes that may output `[copy]` in their rendered content (e.g. table cell data).
+		 * When present in post content, we enqueue copy assets so buttons work even if that content is cached.
+		 * Third-party classes (e.g. CTC\ThirdParty\Supsystic_Tables) add to this when their plugin is active.
+		 *
+		 * @param string[] $container_shortcodes List of shortcode names.
+		 */
+		$container_shortcodes = apply_filters( 'ctc/shortcode/container_shortcodes', $container_shortcodes );
+		foreach ( $container_shortcodes as $tag ) {
+			if ( has_shortcode( $post->post_content, $tag ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Maybe enqueue assets if shortcode was used or page may contain copy output (e.g. inside table plugins).
 	 *
 	 * @return void
 	 */
 	public function maybe_enqueue_assets() {
-		if ( ! $this->styles_enqueued ) {
+		if ( ! $this->page_may_contain_copy_output() ) {
 			return;
 		}
 
@@ -808,6 +850,11 @@ class Shortcode {
 			'ctcShortcode',
 			$localize_data
 		);
+
+		// When enqueueing for container shortcodes only (e.g. table cached), include all preset CSS.
+		if ( ! $this->styles_enqueued ) {
+			$this->used_presets = array_fill_keys( [ 'inline', 'button', 'icon', 'cover', 'native' ], true );
+		}
 
 		// Enqueue inline CSS (only for presets used on the page, minified).
 		wp_register_style( 'ctc-shortcode', false, [], CTC_VER );

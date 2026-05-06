@@ -108,7 +108,7 @@ class Sphere_Photo_Viewer extends Widget_Base {
 				'default'     => __( 'Enter Your Caption Here', 'essential-addons-elementor' ),
 				'placeholder' => __( 'Enter Your Caption Here', 'essential-addons-elementor' ),
 				'ai'          => [
-					'active' => false
+					'active' => true
 				],
 				'condition'   => [
 					'ea_spv_caption_switch' => 'yes'
@@ -373,7 +373,7 @@ class Sphere_Photo_Viewer extends Widget_Base {
 				'placeholder' => esc_html__( 'Enter Marker Title Here', 'essential-addons-elementor' ),
 				'dynamic'     => [ 'active' => true ],
 				'ai'          => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -1013,11 +1013,14 @@ class Sphere_Photo_Viewer extends Widget_Base {
 	protected function render() {
 		$settings        = $this->get_settings_for_display();
 		$container_id    = "eael-psv-{$this->get_id()}";
+		$spv_caption     = !empty( $settings['ea_spv_caption'] ) ? $this->parse_text_editor( wp_kses( $settings['ea_spv_caption'], Helper::eael_allowed_tags() ) ): '';
+		$spv_description = !empty( $settings['ea_spv_description'] ) ? $this->parse_text_editor( wp_kses( $settings['ea_spv_description'], Helper::eael_allowed_tags() ) ): '';
+
 		$sphere_settings = [
-			'caption'          => $this->parse_text_editor( $settings['ea_spv_caption'] ?? '' ),
+			'caption'          => $spv_caption,
 			'panorama'         => empty( $settings['ea_spv_image']['id'] ) ? $settings['ea_spv_image']['url'] : wp_get_original_image_url( $settings['ea_spv_image']['id'] ),
 			'container'        => $container_id,
-			'description'      => $this->parse_text_editor( $settings['ea_spv_description'] ?? '' ),
+			'description'      => $spv_description,
 			'defaultZoomLvl'   => empty( $settings['ea_spv_zoom_lvl']['size'] ) ? 20 : $settings['ea_spv_zoom_lvl']['size'],
 			'fisheye'          => $settings['ea_spv_fisheye'] === 'yes',
 			'sphereCorrection' => [
@@ -1045,8 +1048,8 @@ class Sphere_Photo_Viewer extends Widget_Base {
 					'size'     => [ 'width' => $marker['custom_dimension']['width'], 'height' => $marker['custom_dimension']['height'] ],
 					'anchor'   => 'bottom center',
 					'image'    => empty( $marker['ea_spv_markers_img']['url'] ) ? '' : $marker['ea_spv_markers_img']['url'],
-					'tooltip'  => esc_html( $marker['ea_spv_markers_tooltip'] ),
-					'content'  => esc_html( $marker['ea_spv_markers_content'] )
+					'tooltip'  => wp_kses( $marker['ea_spv_markers_tooltip'], Helper::eael_allowed_tags() ),
+					'content'  => $this->parse_text_editor( wp_kses( $marker['ea_spv_markers_content'], Helper::eael_allowed_tags() ) )
 				];
 			}
 

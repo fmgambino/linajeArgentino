@@ -76,11 +76,8 @@ echo '<div class="eael-post-list-post ' . (has_post_thumbnail() ? '' : 'eael-emp
                 echo "</". esc_attr( $validate_tag ) .">";
             }
 
-            if ($settings['eael_post_list_post_meta'] === 'yes') {
-                echo '<div class="meta">
-                    <span><i class="far fa-calendar-alt"></i> ' . get_the_date(get_option('date_format')) . '</span>
-                </div>';
-            }
+            // Render meta dates using the new helper function
+			Helper::render_post_meta_dates($settings);
 
             if ($settings['eael_post_list_post_excerpt'] === 'yes') {
                 $content = wp_trim_words(strip_shortcodes(get_the_excerpt() ? get_the_excerpt() : get_the_content()), $settings['eael_post_list_post_excerpt_length'], $settings['eael_post_list_excerpt_expanison_indicator']);

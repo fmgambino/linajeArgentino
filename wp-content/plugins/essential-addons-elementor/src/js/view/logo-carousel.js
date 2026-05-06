@@ -46,16 +46,16 @@ var LogoCarouselHandler = function($scope, $) {
 				: 0,
 		$pagination =
 			$carousel.data("pagination") !== undefined
-				? $carousel.data("pagination")
-				: ".swiper-pagination",
+				? $scope.find($carousel.data("pagination")).get(0)
+				: $scope.find(".swiper-pagination").get(0),
 		$arrow_next =
 			$carousel.data("arrow-next") !== undefined
-				? $carousel.data("arrow-next")
-				: ".swiper-button-next",
+				? $scope.find($carousel.data("arrow-next")).get(0)
+				: $scope.find(".swiper-button-next").get(0),
 		$arrow_prev =
 			$carousel.data("arrow-prev") !== undefined
-				? $carousel.data("arrow-prev")
-				: ".swiper-button-prev",
+				? $scope.find($carousel.data("arrow-prev")).get(0)
+				: $scope.find(".swiper-button-prev").get(0),
 		$pause_on_hover =
 			$carousel.data("pause-on-hover") !== undefined
 				? $carousel.data("pause-on-hover")
@@ -159,24 +159,33 @@ var LogoCarouselHandler = function($scope, $) {
 	});
 
 	let LogoCarouselLoader = function (element) {
-		let logoCarousels = $(element).find('.eael-logo-carousel');
-		if (logoCarousels.length) {
-			logoCarousels.each(function () {
-				if ($(this)[0].swiper) {
-					$(this)[0].swiper.destroy(true, true);
-					swiperLoader($(this)[0], $carousel_options);
-				}
-			});
-		}
+		// Add a small delay to ensure tab content is fully visible
+		setTimeout(function() {
+			let logoCarousels = $(element).find('.eael-logo-carousel');
+			if (logoCarousels.length) {
+				logoCarousels.each(function () {
+					let $currentCarousel = $(this);
+					let $currentScope = $currentCarousel.closest('.elementor-widget');
+
+					// Destroy existing swiper instance if it exists
+					if ($currentCarousel[0].swiper) {
+						$currentCarousel[0].swiper.destroy(true, true);
+					}
+
+					// Reinitialize with proper scope and configuration
+					if ($currentScope.length) {
+						LogoCarouselHandler($currentScope, $);
+					}
+				});
+			}
+		}, 100); // 100ms delay to ensure content is rendered
 	}
 
 	eael.hooks.addAction("ea-lightbox-triggered", "ea", LogoCarouselLoader);
 	eael.hooks.addAction("ea-advanced-tabs-triggered", "ea", LogoCarouselLoader);
 	eael.hooks.addAction("ea-advanced-accordion-triggered", "ea", LogoCarouselLoader);
 
-	$(window).on('resize', function(){
-		LogoCarouselLoader( 'body' );
-	});
+
 };
 
 const swiperLoader = (swiperElement, swiperConfig) => {
@@ -254,6 +263,24 @@ var LogoCarouselToolTip = function($scope, $) {
 		}
     }
 };
+
+var eael_resize_timeout;
+jQuery(window).on('resize', function() {
+    clearTimeout(eael_resize_timeout);
+    eael_resize_timeout = setTimeout(function() {
+        var $ = jQuery;
+        var $carousel = $('body').find(".eael-logo-carousel");
+        if( $carousel.length > 0 ) {
+            $carousel.each(function () {
+                var $scope = $(this).closest('.elementor-widget');
+                if ($(this)[0].swiper) {
+                    $(this)[0].swiper.destroy(true, true);
+                }
+                LogoCarouselHandler($scope, $);
+            });
+        }
+    }, 100);
+});
 
 jQuery(window).on("elementor/frontend/init", function() {
 

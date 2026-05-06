@@ -153,7 +153,20 @@
 
 //Social Login
 .lr-social-login-container {
-    margin-top: 1rem;
+    &.bottom{
+        margin-top: 1rem;
+    }
+    &.top{
+        margin-bottom: 1rem;
+
+        .lr-separator {
+            margin-bottom: 1rem;
+        }
+
+        .eael-facebook {
+            padding-bottom: 10px;
+        }
+    }
 
     .lr-separator {
         width: 100%;
@@ -196,3 +209,118 @@
     }
 }
 
+// Animated Character Styles
+.eael-animated-character-wrapper {
+    position: relative;
+    width: 200px; // Default size, will be overridden by Elementor controls
+    height: 200px; // Default size, will be overridden by Elementor controls
+    margin: 0 auto 1em;
+    border-radius: 50%;
+    pointer-events: none;
+
+    .eael-svg-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 50%;
+        padding-bottom: 100%;
+
+        div {
+            position: relative;
+            width: 100%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 50%;
+            padding-bottom: 100%;
+        }
+    }
+
+    .eael-character-svg {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+    &.eael-yeti{
+        &:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+            width: inherit;
+            height: inherit;
+            box-sizing: border-box;
+            border: solid 2.5px #217093; // Default color, will be overridden by Elementor controls
+            border-radius: 50%;
+        }
+    }
+    // Character size control target
+    .eael-animated-character {
+        position: relative;
+        width: 200px; // Default size, will be overridden by Elementor controls
+        height: 200px; // Default size, will be overridden by Elementor controls
+        margin: 0 auto;
+        overflow: visible;
+
+        .svgContainer {
+            width: 100%;
+            height: 100%;
+
+            > div {
+                width: 100%;
+                height: 100%;
+            }
+
+            .mySVG {
+                width: 100%;
+                height: 100%;
+
+                // Default colors for character elements (will be overridden by Elementor controls)
+                .face {
+                    fill: #DDF1FA; // Default skin color
+                }
+
+                .bodyBGnormal,
+                .bodyBGchanged {
+                    fill: #FFFFFF; // Default clothing color
+                }
+
+                .eyeL circle:first-child,
+                .eyeR circle:first-child {
+                    fill: #3a5e77; // Default eye color
+                }
+
+                .hair,
+                .earHair path {
+                    fill: #FFFFFF; // Default hair color
+                }
+
+                > circle:first-child {
+                    fill: #a9ddf3; // Default background circle color
+                }
+
+                .earL .outerEar,
+                .earR .outerEar {
+                    fill: #DDF1FA; // Default ear skin color (matches face)
+                }
+
+                .armL,
+                .armR {
+                    fill: #DDF1FA; // Default arm skin color (matches face)
+                }
+            }
+        }
+
+        &.eael-pickachu {
+            .pickachu-svg {
+                width: 100%;
+                height: 100%;
+                overflow: inherit;
+            }
+        }
+    }
+}

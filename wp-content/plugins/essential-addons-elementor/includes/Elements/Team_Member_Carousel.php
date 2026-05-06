@@ -153,7 +153,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'default' => __('John Doe', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -168,7 +168,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'default' => __('WordPress Developer', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -233,7 +233,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Email Address of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -251,7 +251,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Facebook page or profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -269,7 +269,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Twitter profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -287,7 +287,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Google+ profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -305,7 +305,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Linkedin profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -323,7 +323,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Instagram profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -341,7 +341,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter YouTube profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -359,7 +359,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Pinterest profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -378,7 +378,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Dribbble profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -397,7 +397,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter XING profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -416,7 +416,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Snapchat profile URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -435,7 +435,7 @@ class Team_Member_Carousel extends Widget_Base
 				],
 				'description' => __('Enter Custom URL of team member', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -2339,6 +2339,10 @@ class Team_Member_Carousel extends Widget_Base
 						'step' => 1,
 					],
 				],
+				'default'  => [
+					'unit' => 'px',
+					'size' => 12,
+				],
 				'size_units' => '',
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'height: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}',
@@ -2724,7 +2728,7 @@ class Team_Member_Carousel extends Widget_Base
 		$settings = $this->get_settings_for_display();
 		if ($item['team_member_description'] != '') { ?>
             <div class="eael-tm-description">
-				<?php echo wp_kses( $this->parse_text_editor($item['team_member_description']), Helper::eael_allowed_tags() ); ?>
+				<?php echo $this->parse_text_editor( wp_kses( $item['team_member_description'], Helper::eael_allowed_tags() ) ); ?>
             </div>
 		<?php } ?>
 		<?php if ($settings['member_description_divider'] == 'yes') { ?>

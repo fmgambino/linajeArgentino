@@ -35,7 +35,39 @@ var FlipCarousel = function($scope, $) {
     options.buttonPrev = '<span class="flip-custom-nav">' + buttonPrev + '</span>';
     options.buttonNext = '<span class="flip-custom-nav">' + buttonNext + '</span>';
 
+    function syncCarouselHeight() {
+        var $flipsterContainer = $this.find('.flipster__container');
+        var maxItemHeight = 0;
+
+        $this.find('.flipster__item__content').each(function() {
+            var itemHeight = $(this).outerHeight(true);
+            if (itemHeight > maxItemHeight) {
+                maxItemHeight = itemHeight;
+            }
+        });
+
+        if (maxItemHeight > 0) {
+            $flipsterContainer.css('height', maxItemHeight + 'px');
+            $this.css('min-height', maxItemHeight + 'px');
+        }
+    }
+
+    options.onItemSwitch = function() {
+        setTimeout(syncCarouselHeight, 20);
+    };
     $this.flipster(options);
+
+    var checkActive = setInterval(function() {
+        if (typeof $this !== 'undefined' && $this.hasClass('flipster--active')) {
+            syncCarouselHeight();
+            clearInterval(checkActive);
+        }
+    }, 100);
+
+    $this.find('img').on('load', syncCarouselHeight);
+    $(window).on('resize', function() {
+        syncCarouselHeight();
+    });
 };
 
 jQuery(window).on("elementor/frontend/init", function() {

@@ -2,6 +2,11 @@
 namespace Essential_Addons_Elementor\Pro\Elements;
 
 use \Elementor\Controls_Manager;
+use Elementor\Group_Control_Border;
+use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Typography;
+use Elementor\Icons_Manager;
+use Elementor\Repeater;
 use \Elementor\Widget_Base;
 use \Elementor\Plugin;
 
@@ -63,11 +68,11 @@ class Stacked_Cards extends Widget_Base {
 			'section_title',
 			[
 				'label' => esc_html__( 'Card Items', 'essential-addons-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
 
-		$repeater = new \Elementor\Repeater();
+		$repeater = new Repeater();
 		$repeater->add_control(
 			'eael_stacked_card_content_type',
 			[
@@ -85,7 +90,7 @@ class Stacked_Cards extends Widget_Base {
 				'eael_stacked_card_item_title',
 				[
 					'label'       => esc_html__( 'Title', 'essential-addons-elementor' ),
-					'type'        => \Elementor\Controls_Manager::TEXT,
+					'type'        => Controls_Manager::TEXT,
 					'default'     => esc_html__( 'Card Item' , 'essential-addons-elementor' ),
 					'label_block' => true,
 					'condition' => [ 
@@ -148,7 +153,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_list_type',
 			[
 				'label'   => esc_html__( 'Choose Type', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'type'    => Controls_Manager::CHOOSE,
 				'options' => [
 					'none' => [
 						'title' => esc_html__( 'None', 'essential-addons-elementor' ),
@@ -178,7 +183,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_list_direction',
 			[
 				'label'   => esc_html__( 'Direction', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'type'    => Controls_Manager::CHOOSE,
 				'options' => [
 					'row' => [
 						'title' => esc_html__( 'Left', 'essential-addons-elementor' ),
@@ -200,7 +205,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_image',
 			[
 				'label'       => esc_html__( 'Choose Image', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::MEDIA,
+				'type'        => Controls_Manager::MEDIA,
 				'media_types' => [ 'image', 'svg' ],
 				'default'     => [
 					'url' => EAEL_PRO_PLUGIN_URL . 'assets/front-end/img/placeholder.png',
@@ -216,7 +221,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_video',
 			[
 				'label'       => esc_html__( 'Choose Video', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::MEDIA,
+				'type'        => Controls_Manager::MEDIA,
 				'media_types' => [ 'video' ],
 				'condition' => [ 
 					'eael_stacked_card_list_type' => 'video',
@@ -229,7 +234,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_icon',
 			[
 				'label'       => esc_html__( 'Choose Icon', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::ICONS,
+				'type'        => Controls_Manager::ICONS,
 				'default'     => [
 					'value'   => 'fas fa-cube',
 					'library' => 'fa-solid',
@@ -245,7 +250,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_image_width',
 			[
 				'label'      => esc_html__( 'Width', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%', 'vw', 'rem', 'custom' ],
 				'range' => [
 					'px' => [
@@ -273,7 +278,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_height',
 			[
 				'label'      => esc_html__( 'Height', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'vh', 'px' ],
 				'range' => [
 					'vh' => [
@@ -316,7 +321,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_media',
 			[
 				'label'   => esc_html__( 'Choose Type', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'type'    => Controls_Manager::CHOOSE,
 				'options' => [
 					'none' => [
 						'title' => esc_html__( 'None', 'essential-addons-elementor' ),
@@ -342,7 +347,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_image',
 			[
 				'label'       => esc_html__( 'Choose Image', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::MEDIA,
+				'type'        => Controls_Manager::MEDIA,
 				'media_types' => [ 'image', 'svg' ],
 				'default'     => [
 					'url' => EAEL_PRO_PLUGIN_URL . 'assets/front-end/img/pencil.png',
@@ -358,7 +363,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_image_width',
 			[
 				'label'      => esc_html__( 'Width', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%', 'vw', 'rem', 'custom' ],
 				'range' => [
 					'px' => [
@@ -389,7 +394,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_icon',
 			[
 				'label'       => esc_html__( 'Choose Icon', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::ICONS,
+				'type'        => Controls_Manager::ICONS,
 				'default'     => [
 					'value'   => 'fas fa-cube',
 					'library' => 'fa-solid',
@@ -405,7 +410,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content',
 			[
 				'label'       => esc_html__( 'Content', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::WYSIWYG,
+				'type'        => Controls_Manager::WYSIWYG,
 				'default'     => esc_html__( 'Insert your own content to showcase or highlight the feature you want to represent. Add any blocks you want to customize it as per your preference.', 'essential-addons-elementor' ),
 				'label_block' => true,
 				'condition' => [ 
@@ -418,7 +423,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_show_button',
 			[
 				'label'        => esc_html__( 'Show Button', 'essential-addons-elementor' ),
-				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Show', 'essential-addons-elementor' ),
 				'label_off'    => esc_html__( 'Hide', 'essential-addons-elementor' ),
 				'return_value' => 'yes',
@@ -433,7 +438,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_button_text',
 			[
 				'label'       => esc_html__( 'Button Text', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::TEXT,
+				'type'        => Controls_Manager::TEXT,
 				'default'     => esc_html__( 'Read More', 'essential-addons-elementor' ),
 				'condition'   => [ 
 					'eael_stacked_card_content_type' => 'content',
@@ -446,7 +451,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_button_link',
 			[
 				'label'   => esc_html__( 'Button Link', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::URL,
+				'type'    => Controls_Manager::URL,
 				'options' => [ 'url', 'is_external', 'nofollow' ],
 				'default' => [
 					'url'         => esc_html__( '#', 'essential-addons-elementor' ),
@@ -465,7 +470,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_btn_normal_color',
 			[
 				'label'     => esc_html__( 'Text Color', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
+				'type'      => Controls_Manager::COLOR,
 				'default'   => '#333',
 				'condition'   => [ 
 					'eael_stacked_card_content_type' => 'content',
@@ -478,7 +483,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_btn_normal_bg_color',
 			[
 				'label'     => esc_html__( 'Background Color', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
+				'type'      => Controls_Manager::COLOR,
 				'condition'   => [ 
 					'eael_stacked_card_content_type' => 'content',
 					'eael_stacked_card_item_content_show_button' => 'yes',
@@ -490,7 +495,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_btn_hover_color',
 			[
 				'label'     => esc_html__( 'Hover Text Color', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
+				'type'      => Controls_Manager::COLOR,
 				'condition'   => [ 
 					'eael_stacked_card_content_type' => 'content',
 					'eael_stacked_card_item_content_show_button' => 'yes',
@@ -502,7 +507,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_btn_hover_bg_color',
 			[
 				'label'     => esc_html__( 'Hover Background Color', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
+				'type'      => Controls_Manager::COLOR,
 				'condition'   => [ 
 					'eael_stacked_card_content_type' => 'content',
 					'eael_stacked_card_item_content_show_button' => 'yes',
@@ -518,7 +523,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_bg_color',
 			[
 				'label'     => esc_html__( 'Background Color', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
+				'type'      => Controls_Manager::COLOR,
 				'separator' => 'before',
 			]
 		);
@@ -527,7 +532,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_list',
 			[
 				'label'       => esc_html__( '', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::REPEATER,
+				'type'        => Controls_Manager::REPEATER,
 				'fields'      => $repeater->get_controls(),
 				'default' => [
 					[
@@ -556,7 +561,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_settings',
 			[
 				'label' => esc_html__( 'Settings', 'essential-addons-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_CONTENT,
+				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
 
@@ -564,7 +569,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_style',
 			[
 				'label'   => esc_html__( 'Card Style', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
+				'type'    => Controls_Manager::SELECT,
 				'default' => 'vertical',
 				'options' => [
 					'vertical'   => esc_html__( 'Vertical', 'essential-addons-elementor' ),
@@ -577,7 +582,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_transform',
 			[
 				'label'   => esc_html__( 'Transform', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
+				'type'    => Controls_Manager::SELECT,
 				'default' => 'translate',
 				'options' => [
 					'none'      => esc_html__( 'None', 'essential-addons-elementor' ),
@@ -592,7 +597,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_rotation',
 			[
 				'label' => esc_html__( 'Rotation', 'essential-addons-elementor' ),
-				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
 						'min'  => -100,
@@ -611,7 +616,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_translate',
 			[
 				'label' => esc_html__( 'Translate', 'essential-addons-elementor' ),
-				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
 						'min'  => -100,
@@ -630,7 +635,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_scale',
 			[
 				'label' => esc_html__( 'Scale', 'essential-addons-elementor' ),
-				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
 						'min'  => -100,
@@ -649,7 +654,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_opacity',
 			[
 				'label' => esc_html__( 'Opacity', 'essential-addons-elementor' ),
-				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
 						'max'  => 1,
@@ -667,7 +672,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_filter',
 			[
 				'label'   => esc_html__( 'Filter', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::SELECT,
+				'type'    => Controls_Manager::SELECT,
 				'separator'    => 'before',
 				'default' => 'none',
 				'options' => [
@@ -685,7 +690,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_blur',
 			[
 				'label' => esc_html__( 'Blur', 'essential-addons-elementor' ),
-				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
 						'min'  => 0,
@@ -707,7 +712,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_opacity',
 			[
 				'label' => esc_html__( 'Opacity', 'essential-addons-elementor' ),
-				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
 						'min'  => 0,
@@ -729,7 +734,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_grayscale',
 			[
 				'label' => esc_html__( 'Grayscale', 'essential-addons-elementor' ),
-				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
 						'min'  => 0,
@@ -751,7 +756,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_sepia',
 			[
 				'label' => esc_html__( 'Sepia', 'essential-addons-elementor' ),
-				'type'  => \Elementor\Controls_Manager::SLIDER,
+				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
 						'min'  => 0,
@@ -773,7 +778,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_start_form',
 			[
 				'label'     => esc_html__( 'Card Direction From (Bottom/Top)', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::SLIDER,
+				'type'      => Controls_Manager::SLIDER,
 				'description' => esc_html__( 'Set the starting point of the card. When we select plus (+) value the card will go from bottom to top, When select minus (-) value it will go top to bottom', 'essential-addons-elementor' ),
 				'separator' => 'before',
 				'range'     => [
@@ -796,7 +801,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_start',
 			[
 				'label'       => esc_html__( 'Card Start From', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'type'        => Controls_Manager::SLIDER,
 				'separator'   => 'before',
 				'range'       => [
 					'px' => [
@@ -816,7 +821,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_end_from',
 			[
 				'label'     => esc_html__( 'Card End From', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::SELECT,
+				'type'      => Controls_Manager::SELECT,
 				'separator' => 'before',
 				'default'   => 'default',
 				'options'   => [
@@ -834,7 +839,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_end',
 			[
 				'label'       => esc_html__( 'Custom End Value', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'type'        => Controls_Manager::SLIDER,
 				'separator'   => 'before',
 				'range'       => [
 					'px' => [
@@ -858,7 +863,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_hr_end',
 			[
 				'label'       => esc_html__( 'End Value', 'essential-addons-elementor' ),
-				'type'        => \Elementor\Controls_Manager::SLIDER,
+				'type'        => Controls_Manager::SLIDER,
 				'separator'   => 'before',
 				'range'       => [
 					'px' => [
@@ -878,7 +883,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_marker',
 			[
 				'label'        => esc_html__( 'Show Marker', 'essential-addons-elementor' ),
-				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => esc_html__( 'Show', 'essential-addons-elementor' ),
 				'label_off'    => esc_html__( 'Hide', 'essential-addons-elementor' ),
 				'separator'    => 'before',
@@ -911,7 +916,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_icon_style',
 			[
 				'label' => esc_html__( 'Media', 'essential-addons-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -919,7 +924,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_image_section_width',
 			[
 				'label'      => esc_html__( 'Section Width', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%', 'vw', 'rem', 'custom' ],
 				'range' => [
 					'px' => [
@@ -942,7 +947,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_image_gap',
 			[
 				'label'      => esc_html__( 'Gap', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'range' => [
 					'px' => [
@@ -965,7 +970,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_image_padding',
 			[
 				'label'      => esc_html__( 'Padding', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'selectors'  => [
 					'{{WRAPPER}} .eael-stacked-cards__media' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -977,7 +982,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_image_margin',
 			[
 				'label'      => esc_html__( 'Margin', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'selectors'  => [
 					'{{WRAPPER}} .eael-stacked-cards__media' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -989,7 +994,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_icon_header',
 			[
 				'label'     => esc_html__( 'Icon', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::HEADING,
+				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
 		);
@@ -998,7 +1003,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_icon_size',
 			[
 				'label'      => esc_html__( 'Icon Size', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
 					'px' => [
@@ -1022,7 +1027,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_icon_color',
 			[
 				'label'      => esc_html__( 'Icon Color', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::COLOR,
+				'type'       => Controls_Manager::COLOR,
 				'selectors'  => [
 					'{{WRAPPER}} .eael-stacked-cards__media i' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .eael-stacked-cards__media svg' => 'fill: {{VALUE}};',
@@ -1034,7 +1039,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_icon_padding',
 			[
 				'label'      => esc_html__( 'Padding', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'selectors'  => [
 					'{{WRAPPER}} .eael-stacked-cards__media svg, {{WRAPPER}} .eael-stacked-cards__media i' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -1046,7 +1051,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_icon_margin',
 			[
 				'label'      => esc_html__( 'Margin', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'selectors'  => [
 					'{{WRAPPER}} .eael-stacked-cards__media svg, {{WRAPPER}} .eael-stacked-cards__media i' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -1058,7 +1063,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_icon_align',
 			[
 				'label'   => esc_html__( 'Icon Alignment', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'type'    => Controls_Manager::CHOOSE,
 				'options' => [
 					'left' => [
 						'title' => esc_html__( 'Left', 'essential-addons-elementor' ),
@@ -1089,7 +1094,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_container_style',
 			[
 				'label' => esc_html__( 'Container', 'essential-addons-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -1097,7 +1102,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_container_height',
 			[
 				'label'      => esc_html__( 'Container Height', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'vh', 'px' ],
 				'range'      => [
 					'vh' => [
@@ -1122,7 +1127,7 @@ class Stacked_Cards extends Widget_Base {
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+			Group_Control_Border::get_type(),
 			[
 				'name'     => 'eael_stacked_card_item_border',
 				'selector' => '{{WRAPPER}} .eael-stacked-cards__item, {{WRAPPER}} .eael-stacked-cards__item_hr',
@@ -1133,7 +1138,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_border_radiout',
 			[
 				'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'default'    => [
 					'top'      => 20,
@@ -1150,7 +1155,7 @@ class Stacked_Cards extends Widget_Base {
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
+			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'     => 'eael_stacked_card_item_box_shadow',
 				'selector' => '{{WRAPPER}} .eael-stacked-cards__item, {{WRAPPER}} .eael-stacked-cards__item_hr',
@@ -1161,7 +1166,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_padding',
 			[
 				'label'      => esc_html__( 'Padding', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'default'    => [
 					'top'      => 60,
@@ -1184,7 +1189,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_icon_style',
 			[
 				'label' => esc_html__( 'Icon', 'essential-addons-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -1192,7 +1197,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_icon_size',
 			[
 				'label'      => esc_html__( 'Icon Size', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::SLIDER,
+				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', 'rem' ],
 				'range'      => [
 					'px' => [
@@ -1216,7 +1221,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_icon_color',
 			[
 				'label'      => esc_html__( 'Icon Color', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::COLOR,
+				'type'       => Controls_Manager::COLOR,
 				'selectors'  => [
 					'{{WRAPPER}} .eael-stacked-cards__content__media i' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .eael-stacked-cards__content__media svg' => 'fill: {{VALUE}};',
@@ -1228,7 +1233,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_item_content_icon_margin',
 			[
 				'label'      => esc_html__( 'Margin', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'default'    => [
 					'top'      => 0,
@@ -1251,7 +1256,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_title_style',
 			[
 				'label' => esc_html__( 'Title', 'essential-addons-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -1259,7 +1264,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_title_color',
 			[
 				'label'     => esc_html__( 'Color', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .eael-stacked-cards__title' => 'color: {{VALUE}};',
 				],
@@ -1267,7 +1272,7 @@ class Stacked_Cards extends Widget_Base {
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
+			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'eael_stacked_card_content_title_typography',
 				'selector' => '{{WRAPPER}} .eael-stacked-cards__title',
@@ -1284,7 +1289,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_title_align',
 			[
 				'label'   => esc_html__( 'Alignment', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'type'    => Controls_Manager::CHOOSE,
 				'options' => [
 					'left' => [
 						'title' => esc_html__( 'Left', 'essential-addons-elementor' ),
@@ -1314,7 +1319,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_content_style',
 			[
 				'label' => esc_html__( 'Content', 'essential-addons-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -1322,7 +1327,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_text_color',
 			[
 				'label'     => esc_html__( 'Color', 'essential-addons-elementor' ),
-				'type'      => \Elementor\Controls_Manager::COLOR,
+				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .eael-stacked-cards__content' => 'color: {{VALUE}};',
 				],
@@ -1330,7 +1335,7 @@ class Stacked_Cards extends Widget_Base {
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
+			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'eael_stacked_card_content_text_typography',
 				'selector' => '{{WRAPPER}} .eael-stacked-cards__content p',
@@ -1341,7 +1346,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_align',
 			[
 				'label'   => esc_html__( 'Alignment', 'essential-addons-elementor' ),
-				'type'    => \Elementor\Controls_Manager::CHOOSE,
+				'type'    => Controls_Manager::CHOOSE,
 				'options' => [
 					'left' => [
 						'title' => esc_html__( 'Left', 'essential-addons-elementor' ),
@@ -1372,12 +1377,12 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_button',
 			[
 				'label' => esc_html__( 'Button', 'essential-addons-elementor' ),
-				'tab'   => \Elementor\Controls_Manager::TAB_STYLE,
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Typography::get_type(),
+			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'eael_stacked_card_content_button_typography',
 				'selector' => '{{WRAPPER}} .eael-stacked-cards__link',
@@ -1388,7 +1393,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_button_padding',
 			[
 				'label'      => esc_html__( 'Padding', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'default' => [
 					'top'    => 10,
@@ -1408,7 +1413,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_button_margin',
 			[
 				'label'      => esc_html__( 'Margin', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'selectors'  => [
 					'{{WRAPPER}} .eael-stacked-cards__link' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
@@ -1417,7 +1422,7 @@ class Stacked_Cards extends Widget_Base {
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Border::get_type(),
+			Group_Control_Border::get_type(),
 			[
 				'name'           => 'eael_stacked_card_content_btn_normal_border',
 				'label'          => esc_html__( 'Border', 'essential-addons-elementor' ),
@@ -1450,7 +1455,7 @@ class Stacked_Cards extends Widget_Base {
 			'eael_stacked_card_content_button_border_radiout',
 			[
 				'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
-				'type'       => \Elementor\Controls_Manager::DIMENSIONS,
+				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'rem', 'custom' ],
 				'default' => [
 					'top'    => 5,
@@ -1516,14 +1521,12 @@ class Stacked_Cards extends Widget_Base {
 					} elseif ( $card['eael_stacked_card_list_type'] === 'video' ) {
 						$eael_video_url = $card['eael_stacked_card_video']['url'];
 						if ( !empty ( $eael_video_url ) ) {
-							?>
-							<video playsinline autoplay muted loop src="<?php echo esc_attr( $eael_video_url ); ?>" class="elementor-video"></video>
-							<?php
+							echo '<video playsinline autoplay muted loop src="' . esc_url( $eael_video_url ) . '" class="elementor-video"></video>';
 						}
 						?>
 						<?php
 					} elseif ( $card['eael_stacked_card_list_type'] === 'icon' ) {
-						\Elementor\Icons_Manager::render_icon( $card['eael_stacked_card_icon'], [ 'aria-hidden' => 'true' ] );
+						Icons_Manager::render_icon( $card['eael_stacked_card_icon'], [ 'aria-hidden' => 'true' ] );
 					}
 					?>
 					</div>
@@ -1541,19 +1544,16 @@ class Stacked_Cards extends Widget_Base {
 								if( $card['eael_stacked_card_item_content_media'] === 'image' ) {
 									printf( '<img class="eael-stacked-cards__content__image" src="%s" alt="">', esc_url( $card['eael_stacked_card_item_content_image']['url'] ) );
 								} elseif ( $card['eael_stacked_card_item_content_media'] === 'icon' ) {
-									\Elementor\Icons_Manager::render_icon( $card['eael_stacked_card_item_content_icon'], [ 'aria-hidden' => 'true' ] );
+									Icons_Manager::render_icon( $card['eael_stacked_card_item_content_icon'], [ 'aria-hidden' => 'true' ] );
 								}
 								?>
 								</div>
 							<?php
 						}
-						?>
-						<<?php echo Helper::eael_validate_html_tag( $card['eael_stacked_card_item_title_tag'] ); ?> class="eael-stacked-cards__title">
-							<?php echo esc_html( $card['eael_stacked_card_item_title'] ); ?>
-						</<?php echo Helper::eael_validate_html_tag( $card['eael_stacked_card_item_title_tag'] ); ?>>
-						<?php
-						// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                        echo $this->parse_text_editor( $card['eael_stacked_card_item_content'] );
+						$title_tag = Helper::eael_validate_html_tag( $card['eael_stacked_card_item_title_tag'] );
+						printf( '<%1$s class="eael-stacked-cards__title">%2$s</%1$s>', esc_attr( $title_tag ), esc_html( $card['eael_stacked_card_item_title'] ) );
+
+                        echo $this->parse_text_editor( wp_kses( $card['eael_stacked_card_item_content'], Helper::eael_allowed_tags() ) );
 
 						if ($card['eael_stacked_card_item_content_show_button'] === 'yes') {
 							$btn_style = [
@@ -1583,13 +1583,13 @@ class Stacked_Cards extends Widget_Base {
 							]);
 							
 							// Add link attributes if URL exists
-							if (!empty($card['eael_stacked_card_item_content_button_link']['url'])) {
-								$this->add_link_attributes($button_key, $card['eael_stacked_card_item_content_button_link']);
+							if ( ! empty($card['eael_stacked_card_item_content_button_link']['url'] ) ) {
+								$this->add_link_attributes( $button_key, $card['eael_stacked_card_item_content_button_link'] );
 							}
 							
 							// Render button with unique attribute key
-							echo '<a ' . $this->get_render_attribute_string($button_key) . '>' . esc_html($card['eael_stacked_card_item_content_button_text']) . '</a>';
-						}								 
+							echo '<a '; $this->print_render_attribute_string($button_key); echo '>' . esc_html( $card['eael_stacked_card_item_content_button_text'] ) . '</a>';
+						}
 						?>
 				</div>
 			</div>
@@ -1603,14 +1603,15 @@ class Stacked_Cards extends Widget_Base {
 		$revision_ids    = wp_list_pluck( $revisions, 'ID' );
 
 		if ( absint( $card['eael_stacked_card_primary_templates'] ) === $current_page_id || in_array( absint( $card['eael_stacked_card_primary_templates'] ), $revision_ids, true ) ) {
-			_e( '<p>The provided Template matches the current page or one of its revisions!</p>' );
+			echo '<p>' . esc_html__( 'The provided Template matches the current page or one of its revisions!', 'essential-addons-elementor' ) . '</p>';
 		} else {
 			?>
 			<div <?php $this->print_render_attribute_string( 'eael-stacked-card' ); ?>>
-			<?php
-			Helper::eael_onpage_edit_template_markup( $page_id, $card['eael_stacked_card_primary_templates'] );
-			echo Plugin::$instance->frontend->get_builder_content( $card['eael_stacked_card_primary_templates'], true );
-			?>
+				<?php
+				Helper::eael_onpage_edit_template_markup( $page_id, $card['eael_stacked_card_primary_templates'] );
+				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo Plugin::$instance->frontend->get_builder_content( $card['eael_stacked_card_primary_templates'], true );
+				?>
 			</div>
 			<?php
 		}

@@ -88,14 +88,14 @@ class Post_Carousel extends Widget_Base
 		$this->start_controls_section(
             'eael_section_post_carousel_layout',
             [
-                'label' => __('Layout', 'essential-addons-for-elementor-lite'),
+                'label' => __('Layout', 'essential-addons-elementor'),
             ]
         );
 
 		$this->add_control(
 			'eael_dynamic_template_Layout',
 			[
-				'label'   => esc_html__( 'View', 'textdomain' ),
+				'label'   => esc_html__( 'View', 'essential-addons-elementor' ),
 				'type'    => Controls_Manager::HIDDEN,
 				'default' => 'default',		
 		// 		'options' => $this->get_template_list_for_dropdown(),
@@ -107,19 +107,19 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_post_carousel_preset_style',
 			[
-				'label'       => esc_html__( 'Skin', 'essential-addons-for-elementor-lite' ),
+				'label'       => esc_html__( 'Skin', 'essential-addons-elementor' ),
 				'type'        => Controls_Manager::CHOOSE,
 				'options'     => [
 					'one' => [
-						'title' => esc_html__('Default', 'essential-addons-for-elementor-lite'),
+						'title' => esc_html__('Default', 'essential-addons-elementor'),
 						'image' => $image_path . 'one.png'
 					],
 					'two' => [
-						'title' => esc_html__('Two', 'essential-addons-for-elementor-lite'),
+						'title' => esc_html__('Two', 'essential-addons-elementor'),
 						'image' => $image_path . 'two.png'
 					],
 					'three' => [
-						'title' => esc_html__('Three', 'essential-addons-for-elementor-lite'),
+						'title' => esc_html__('Three', 'essential-addons-elementor'),
 						'image' => $image_path . 'three.png'
 					],
 				],
@@ -133,12 +133,12 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_post_carousel_item_style',
 			[
-				'label'   => esc_html__('Item Style', 'essential-addons-for-elementor-lite'),
+				'label'   => esc_html__('Item Style', 'essential-addons-elementor'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'eael-cards',
 				'options' => [
-					'eael-overlay' => esc_html__('Overlay', 'essential-addons-for-elementor-lite'),
-					'eael-cards'   => esc_html__('Cards', 'essential-addons-for-elementor-lite'),
+					'eael-overlay' => esc_html__('Overlay', 'essential-addons-elementor'),
+					'eael-cards'   => esc_html__('Cards', 'essential-addons-elementor'),
 				],
 			]
 		);
@@ -146,7 +146,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_title_heading',
 			[
-				'label'     => esc_html__( 'Title', 'textdomain' ),
+				'label'     => esc_html__( 'Title', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -155,10 +155,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
             'eael_show_title',
             [
-                'label'        => __('Show', 'essential-addons-for-elementor-lite'),
+                'label'        => __('Show', 'essential-addons-elementor'),
                 'type'         => Controls_Manager::SWITCHER,
-                'label_on'     => __('Yes', 'essential-addons-for-elementor-lite'),
-                'label_off'    => __('No', 'essential-addons-for-elementor-lite'),
+                'label_on'     => __('Yes', 'essential-addons-elementor'),
+                'label_off'    => __('No', 'essential-addons-elementor'),
                 'return_value' => 'yes',
                 'default'      => 'yes',
             ]
@@ -167,44 +167,44 @@ class Post_Carousel extends Widget_Base
         $this->add_control(
             'title_tag',
             [
-                'label'       => __('Html Tag', 'essential-addons-for-elementor-lite'),
+                'label'       => __('Html Tag', 'essential-addons-elementor'),
 				'label_block' => true,
 				'type'        => Controls_Manager::CHOOSE,
 				'options'     => [
 					'h1' => [
-						'title' => esc_html__( 'H1', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'H1', 'essential-addons-elementor' ),
 						'icon'  => 'eicon-editor-h1',
 					],
 					'h2' => [
-						'title' => esc_html__( 'H2', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'H2', 'essential-addons-elementor' ),
 						'icon'  => 'eicon-editor-h2',
 					],
 					'h3' => [
-						'title' => esc_html__( 'H3', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'H3', 'essential-addons-elementor' ),
 						'icon'  => 'eicon-editor-h3',
 					],
 					'h4' => [
-						'title' => esc_html__( 'H4', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'H4', 'essential-addons-elementor' ),
 						'icon'  => 'eicon-editor-h4',
 					],
 					'h5' => [
-						'title' => esc_html__( 'H5', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'H5', 'essential-addons-elementor' ),
 						'icon'  => 'eicon-editor-h5',
 					],
 					'h6' => [
-						'title' => esc_html__( 'H6', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'H6', 'essential-addons-elementor' ),
 						'icon'  => 'eicon-editor-h6',
 					],
 					'div' => [
-						'title' => esc_html__( 'Div', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'Div', 'essential-addons-elementor' ),
 						'text'  => 'div',
 					],
 					'span' => [
-						'title' => esc_html__( 'Span', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'Span', 'essential-addons-elementor' ),
 						'text'  => 'span',
 					],
 					'p' => [
-						'title' => esc_html__( 'P', 'essential-addons-for-elementor-lite' ),
+						'title' => esc_html__( 'P', 'essential-addons-elementor' ),
 						'text'  => 'P',
 					],
 				],
@@ -219,7 +219,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_title_length',
 			[
-				'label'     => __('Title Length', 'essential-addons-for-elementor-lite'),
+				'label'     => __('Title Length', 'essential-addons-elementor'),
 				'type'      => Controls_Manager::NUMBER,
 				'condition' => [
 					'eael_show_title' => 'yes',
@@ -230,7 +230,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_excerpt_heading',
 			[
-				'label'     => esc_html__( 'Excerpt', 'textdomain' ),
+				'label'     => esc_html__( 'Excerpt', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -239,10 +239,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
             'eael_show_excerpt',
             [
-                'label'        => __('Show', 'essential-addons-for-elementor-lite'),
+                'label'        => __('Show', 'essential-addons-elementor'),
                 'type'         => Controls_Manager::SWITCHER,
-                'label_on'     => __('Yes', 'essential-addons-for-elementor-lite'),
-                'label_off'    => __('No', 'essential-addons-for-elementor-lite'),
+                'label_on'     => __('Yes', 'essential-addons-elementor'),
+                'label_off'    => __('No', 'essential-addons-elementor'),
                 'return_value' => 'yes',
                 'default'      => 'yes',
             ]
@@ -251,7 +251,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_excerpt_length',
 			[
-				'label'     => __('Length', 'essential-addons-for-elementor-lite'),
+				'label'     => __('Length', 'essential-addons-elementor'),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 10,
 				'condition' => [
@@ -263,12 +263,12 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'excerpt_expanison_indicator',
 			[
-				'label'       => esc_html__('Expansion Indicator', 'essential-addons-for-elementor-lite'),
+				'label'       => esc_html__('Expansion Indicator', 'essential-addons-elementor'),
 				'type'        => Controls_Manager::TEXT,
-				'dynamic'     => [ 'active'      =>true ],
-				'ai'          => [ 'active'      =>false ],
+				'dynamic'     => [ 'active'      => true ],
+				'ai'          => [ 'active'      => true ],
 				'label_block' => false,
-				'default'     => esc_html__('...', 'essential-addons-for-elementor-lite'),
+				'default'     => esc_html__('...', 'essential-addons-elementor'),
 				'condition'   => [
 					'eael_show_excerpt' => 'yes',
 				],
@@ -278,7 +278,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_read_more_heading',
 			[
-				'label'     => esc_html__( 'Read More Text', 'textdomain' ),
+				'label'     => esc_html__( 'Read More Text', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -287,10 +287,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_read_more_button',
 			[
-				'label'        => __('Show', 'essential-addons-for-elementor-lite'),
+				'label'        => __('Show', 'essential-addons-elementor'),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __('Yes', 'essential-addons-for-elementor-lite'),
-				'label_off'    => __('No', 'essential-addons-for-elementor-lite'),
+				'label_on'     => __('Yes', 'essential-addons-elementor'),
+				'label_off'    => __('No', 'essential-addons-elementor'),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -299,11 +299,11 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'read_more_button_text',
 			[
-				'label'     => __('Text', 'essential-addons-for-elementor-lite'),
+				'label'     => __('Text', 'essential-addons-elementor'),
 				'type'      => Controls_Manager::TEXT,
-				'dynamic'   => [ 'active'      =>true ],
-				'ai'        => ['active'       =>false],
-				'default'   => __('Read More', 'essential-addons-for-elementor-lite'),
+				'dynamic'   => [ 'active'      => true ],
+				'ai'        => ['active'       => true],
+				'default'   => __('Read More', 'essential-addons-elementor'),
 				'condition' => [
 					'eael_show_read_more_button' => 'yes',
 				],
@@ -313,7 +313,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_post_terms_heading',
 			[
-				'label'     => esc_html__( 'Post Terms', 'textdomain' ),
+				'label'     => esc_html__( 'Post Terms', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 				'condition' => [
@@ -325,10 +325,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_post_terms',
 			[
-				'label'        => __('Show', 'essential-addons-for-elementor-lite'),
+				'label'        => __('Show', 'essential-addons-elementor'),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __('Yes', 'essential-addons-for-elementor-lite'),
-				'label_off'    => __('No', 'essential-addons-for-elementor-lite'),
+				'label_on'     => __('Yes', 'essential-addons-elementor'),
+				'label_off'    => __('No', 'essential-addons-elementor'),
 				'return_value' => 'yes',
 				'condition'    => [
 					'eael_show_image' => 'yes',
@@ -360,7 +360,7 @@ class Post_Carousel extends Widget_Base
 			$this->add_control(
 				'eael_' . $post_type . '_terms',
 				[
-					'label'     => __( 'Show Terms From', 'essential-addons-for-elementor-lite' ),
+					'label'     => __( 'Show Terms From', 'essential-addons-elementor' ),
 					'type'      => Controls_Manager::SELECT,
 					'options'   => isset( $post_types_tax[ $post_type ] ) ? $post_types_tax[ $post_type ] : [],
 					'default'   => isset( $post_types_tax[ $post_type ] ) ? key( $post_types_tax[ $post_type ] ) : '',
@@ -376,11 +376,11 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_post_terms',
 			[
-				'label'   => __('Show Terms From', 'essential-addons-for-elementor-lite'),
+				'label'   => __('Show Terms From', 'essential-addons-elementor'),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					'category' => __('Category', 'essential-addons-for-elementor-lite'),
-					'tags'     => __('Tags', 'essential-addons-for-elementor-lite'),
+					'category' => __('Category', 'essential-addons-elementor'),
+					'tags'     => __('Tags', 'essential-addons-elementor'),
 				],
 				'default'   => 'category',
 				'condition' => [
@@ -394,12 +394,12 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_post_terms_max_length',
 			[
-				'label'   => __('Max Terms to Show', 'essential-addons-for-elementor-lite'),
+				'label'   => __('Max Terms to Show', 'essential-addons-elementor'),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					1 => __('1', 'essential-addons-for-elementor-lite'),
-					2 => __('2', 'essential-addons-for-elementor-lite'),
-					3 => __('3', 'essential-addons-for-elementor-lite'),
+					1 => __('1', 'essential-addons-elementor'),
+					2 => __('2', 'essential-addons-elementor'),
+					3 => __('3', 'essential-addons-elementor'),
 				],
 				'default'   => 1,
 				'condition' => [
@@ -412,7 +412,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_meta_heading',
 			[
-				'label'     => esc_html__( 'Mata', 'textdomain' ),
+				'label'     => esc_html__( 'Meta', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -421,10 +421,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_meta',
 			[
-				'label'        => __('Show', 'essential-addons-for-elementor-lite'),
+				'label'        => __('Show', 'essential-addons-elementor'),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __('Yes', 'essential-addons-for-elementor-lite'),
-				'label_off'    => __('No', 'essential-addons-for-elementor-lite'),
+				'label_on'     => __('Yes', 'essential-addons-elementor'),
+				'label_off'    => __('No', 'essential-addons-elementor'),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -433,12 +433,12 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'meta_position',
 			[
-				'label'   => esc_html__('Position', 'essential-addons-for-elementor-lite'),
+				'label'   => esc_html__('Position', 'essential-addons-elementor'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'meta-entry-footer',
 				'options' => [
-					'meta-entry-header' => esc_html__('Entry Header', 'essential-addons-for-elementor-lite'),
-					'meta-entry-footer' => esc_html__('Entry Footer', 'essential-addons-for-elementor-lite'),
+					'meta-entry-header' => esc_html__('Entry Header', 'essential-addons-elementor'),
+					'meta-entry-footer' => esc_html__('Entry Footer', 'essential-addons-elementor'),
 				],
 				'condition' => [
 					'eael_show_meta' => 'yes',
@@ -449,10 +449,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_avatar',
 			[
-				'label'        => __('Avatar', 'essential-addons-for-elementor-lite'),
+				'label'        => __('Avatar', 'essential-addons-elementor'),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __('Show', 'essential-addons-for-elementor-lite'),
-				'label_off'    => __('Hide', 'essential-addons-for-elementor-lite'),
+				'label_on'     => __('Show', 'essential-addons-elementor'),
+				'label_off'    => __('Hide', 'essential-addons-elementor'),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 				'condition'    => [
@@ -465,10 +465,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_author',
 			[
-				'label'        => __('Author Name', 'essential-addons-for-elementor-lite'),
+				'label'        => __('Author Name', 'essential-addons-elementor'),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __('Show', 'essential-addons-for-elementor-lite'),
-				'label_off'    => __('Hide', 'essential-addons-for-elementor-lite'),
+				'label_on'     => __('Show', 'essential-addons-elementor'),
+				'label_off'    => __('Hide', 'essential-addons-elementor'),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 				'condition'    => [
@@ -480,10 +480,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'eael_show_date',
 			[
-				'label'        => __('Date', 'essential-addons-for-elementor-lite'),
+				'label'        => __('Date', 'essential-addons-elementor'),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __('Show', 'essential-addons-for-elementor-lite'),
-				'label_off'    => __('Hide', 'essential-addons-for-elementor-lite'),
+				'label_on'     => __('Show', 'essential-addons-elementor'),
+				'label_off'    => __('Hide', 'essential-addons-elementor'),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 				'condition'    => [
@@ -504,17 +504,17 @@ class Post_Carousel extends Widget_Base
 		$this->start_controls_section(
             'eael_section_post_carousel_image',
             [
-                'label' => __('Image', 'essential-addons-for-elementor-lite'),
+                'label' => __('Image', 'essential-addons-elementor'),
             ]
         );
 
 		$this->add_control(
 			'eael_show_image',
 			[
-				'label'        => __('Show Image', 'essential-addons-for-elementor-lite'),
+				'label'        => __('Show Image', 'essential-addons-elementor'),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __('Show', 'essential-addons-for-elementor-lite'),
-				'label_off'    => __('Hide', 'essential-addons-for-elementor-lite'),
+				'label_on'     => __('Show', 'essential-addons-elementor'),
+				'label_off'    => __('Hide', 'essential-addons-elementor'),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			]
@@ -535,10 +535,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'enable_post_carousel_image_ratio',
 			[
-				'label' => __('Enable Image Ratio', 'essential-addons-for-elementor-lite'),
+				'label' => __('Enable Image Ratio', 'essential-addons-elementor'),
 				'type' => Controls_Manager::SWITCHER,
-				'label_on' => __('Yes', 'essential-addons-for-elementor-lite'),
-				'label_off' => __('No', 'essential-addons-for-elementor-lite'),
+				'label_on' => __('Yes', 'essential-addons-elementor'),
+				'label_off' => __('No', 'essential-addons-elementor'),
 				'return_value' => 'yes',
 				'default' => '',
 				'condition' => [
@@ -550,7 +550,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_responsive_control(
 			'post_carousel_image_ratio',
 			[
-				'label'      => __('Image Ratio', 'essential-addons-for-elementor-lite'),
+				'label'      => __('Image Ratio', 'essential-addons-elementor'),
 				'type'       => Controls_Manager::SLIDER,
 				'range'      => [
 					'px' => [
@@ -577,10 +577,10 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
             'eael_show_fallback_img',
             [
-                'label'        => __('Fallback Image', 'essential-addons-for-elementor-lite'),
+                'label'        => __('Fallback Image', 'essential-addons-elementor'),
                 'type'         => Controls_Manager::SWITCHER,
-                'label_on'     => __('Show', 'essential-addons-for-elementor-lite'),
-                'label_off'    => __('Hide', 'essential-addons-for-elementor-lite'),
+                'label_on'     => __('Show', 'essential-addons-elementor'),
+                'label_off'    => __('Hide', 'essential-addons-elementor'),
                 'return_value' => 'yes',
                 'default'      => '',
                 'condition'    => [
@@ -1051,6 +1051,70 @@ class Post_Carousel extends Widget_Base
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
+				'name'     => 'eael_section_post_grid_container_background',
+				'types'    => [ 'classic', 'gradient' ],
+				'selector' => '{{WRAPPER}}.elementor-widget-eael-post-carousel',
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'     => 'eael_section_post_grid_container_border',
+				'selector' => '{{WRAPPER}}.elementor-widget-eael-post-carousel',
+			]
+		);
+
+		$this->add_control(
+			'eael_section_post_grid_container_border_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'selectors'  => [
+					'{{WRAPPER}}.elementor-widget-eael-post-carousel' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'eael_section_post_grid_container_padding',
+			[
+				'label'      => esc_html__( 'Padding', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'selectors'  => [
+					'{{WRAPPER}}.elementor-widget-eael-post-carousel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'eael_section_post_grid_container_margin',
+			[
+				'label'      => esc_html__( 'Margin', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'selectors'  => [
+					'{{WRAPPER}}.elementor-widget-eael-post-carousel' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->end_controls_section();
+
+		//Carousel styling
+		$this->start_controls_section(
+			'eael_section_post_grid_carousel_style',
+			[
+				'label' => __('Carousel', 'essential-addons-elementor'),
+				'tab'   => Controls_Manager::TAB_STYLE,
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
 				'name'     => 'eael_section_post_grid_wrapper_background',
 				'types'    => [ 'classic', 'gradient' ],
 				'selector' => '{{WRAPPER}} .eael-post-carousel-wrap .eael-post-carousel',
@@ -1084,7 +1148,7 @@ class Post_Carousel extends Widget_Base
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em', 'rem' ],
 				'selectors'  => [
-					'{{WRAPPER}} .eael-post-carousel-wrap .eael-post-carousel' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .eael-post-carousel-wrap .eael-post-carousel' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1125,7 +1189,7 @@ class Post_Carousel extends Widget_Base
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
 				'name'      => 'eael_post_grid_bg_color',
 				'label'     => __('Background', 'essential-addons-elementor'),
@@ -1189,7 +1253,7 @@ class Post_Carousel extends Widget_Base
 			]
 		);
 		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
 				'name'     => 'eael_post_grid_box_hover_background',
 				'label'    => __('Background', 'essential-addons-elementor'),
@@ -1361,7 +1425,7 @@ class Post_Carousel extends Widget_Base
 			'eael_thumbnail_is_gradient_background',
 			[
 				'label'        => __('Use Gradient Background?', 'essential-addons-elementor'),
-				'type'         => \Elementor\Controls_Manager::SWITCHER,
+				'type'         => Controls_Manager::SWITCHER,
 				'label_on'     => __('Yes', 'essential-addons-elementor'),
 				'label_off'    => __('No', 'essential-addons-elementor'),
 				'return_value' => 'yes',
@@ -1369,7 +1433,7 @@ class Post_Carousel extends Widget_Base
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
 				'name'      => 'eael_thumbnail_overlay_color',
 				'label'     => __('Background', 'essential-addons-elementor'),
@@ -1680,7 +1744,7 @@ class Post_Carousel extends Widget_Base
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Background::get_type(),
+			Group_Control_Background::get_type(),
 			[
 				'name'     => 'eael_post_grid_meta_date_background',
 				'label'    => __('Background', 'essential-addons-elementor'),
@@ -1726,7 +1790,7 @@ class Post_Carousel extends Widget_Base
 		);
 
 		$this->add_group_control(
-			\Elementor\Group_Control_Box_Shadow::get_type(),
+			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'      => 'eael_post_carousel_meta_date_shadow',
 				'label'     => __('Shadow', 'essential-addons-elementor'),
@@ -2113,17 +2177,6 @@ class Post_Carousel extends Widget_Base
 			]
 		);
 
-		$this->add_control(
-			'is_use_dots_custom_width_height',
-			[
-				'label'        => __('Use Custom Width/Height?', 'essential-addons-elementor'),
-				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => __('Yes', 'essential-addons-elementor'),
-				'label_off'    => __('No', 'essential-addons-elementor'),
-				'return_value' => 'yes',
-			]
-		);
-
 		$this->add_responsive_control(
 			'dots_width',
 			[
@@ -2136,12 +2189,13 @@ class Post_Carousel extends Widget_Base
 						'step' => 1,
 					],
 				],
+				'default'   => [
+					'unit' => 'px',
+					'size' => 12,
+				],
 				'size_units' => '',
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'width: {{SIZE}}{{UNIT}}',
-				],
-				'condition'  => [
-					'is_use_dots_custom_width_height' => 'yes',
 				],
 			]
 		);
@@ -2158,34 +2212,13 @@ class Post_Carousel extends Widget_Base
 						'step' => 1,
 					],
 				],
+				'default'   => [
+					'unit' => 'px',
+					'size' => 4,
+				],
 				'size_units' => '',
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'height: {{SIZE}}{{UNIT}}',
-				],
-				'condition'  => [
-					'is_use_dots_custom_width_height' => 'yes',
-				],
-			]
-		);
-
-		$this->add_responsive_control(
-			'dots_size',
-			[
-				'label'      => __('Size', 'essential-addons-elementor'),
-				'type'       => Controls_Manager::SLIDER,
-				'range'      => [
-					'px' => [
-						'min'  => 2,
-						'max'  => 100,
-						'step' => 1,
-					],
-				],
-				'size_units' => '',
-				'selectors'  => [
-					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'height: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}',
-				],
-				'condition'  => [
-					'is_use_dots_custom_width_height' => '',
 				],
 			]
 		);
@@ -2274,7 +2307,7 @@ class Post_Carousel extends Widget_Base
 		$this->add_control(
 			'dots_border_normal_color',
 			[
-				'label'     => __('Border Color', 'essential-addons-for-elementor-lite'),
+				'label'     => __('Border Color', 'essential-addons-elementor'),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '',
 				'selectors' => [
@@ -2423,6 +2456,7 @@ class Post_Carousel extends Widget_Base
 				$attrString .= sprintf( ' %s="%s"', $key, esc_attr( $value ) );
 			}
 
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			printf( '<a%s>', $attrString );
 		}
 	}
@@ -2449,9 +2483,10 @@ class Post_Carousel extends Widget_Base
 			echo '<header class="eael-entry-header">';
 			$html = '';
 			if ( $settings['eael_show_title'] ) {
-				$html .= '<' . Helper::eael_validate_html_tag( $settings['title_tag'] ) . ' class="eael-entry-title">';
+				$title_tag = Helper::eael_validate_html_tag( $settings['title_tag'] );
+				$html .= '<' . $title_tag . ' class="eael-entry-title">';
 				
-				//Print Link
+				//Print Link '</a>'
 				$this->eael_print_link_attributes( $settings );
 				
 				
@@ -2460,8 +2495,8 @@ class Post_Carousel extends Widget_Base
 				} else {
 					$html .= implode( " ", array_slice( explode( " ", get_the_title() ), 0, $settings['eael_title_length'] ) );
 				}
-				$html .= '</a%s>';
-				$html .= '</' . Helper::eael_validate_html_tag( $settings['title_tag'] ) . '>';
+				$html .= '</a>';
+				$html .= '</' . $title_tag . '>';
 			}
 			if ( $settings['eael_show_meta'] && $settings['meta_position'] == 'meta-entry-header' ) {
 				$html .= $metaMarkup;

@@ -66,3 +66,88 @@ picture .eael-img-comp-container > div {
   top: 50%;
   width: 14px;
 }
+
+.eael-img-comp-wrapper {
+  position: relative;
+}
+
+.eael-img-comp-wrapper .eael-img-comp-toggle-btns {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 9999;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  background: #e5e7eb; /* light gray background */
+  border-radius: 30px;
+  padding: 4px;
+  width: -webkit-fit-content;
+  width: -moz-fit-content;
+  width: fit-content;
+  border: 1px solid #cbd9ff;
+}
+
+.eael-img-comp-wrapper .eael-img-comp-toggle-btn {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+  border: none;
+  background: transparent;
+  padding: 8px 20px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4b5563; /* gray text */
+  position: relative;
+  z-index: 2;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 6px;
+  -webkit-transition: color 0.3s ease;
+  transition: color 0.3s ease;
+}
+
+.eael-img-comp-wrapper .eael-img-comp-toggle-btn.active {
+  color: #fff; /* white text when active */
+}
+
+.eael-img-comp-wrapper .eael-img-comp-toggle-btns::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  background: #2563eb; /* blue active slider */
+  border-radius: 30px;
+  -webkit-transition: -webkit-transform 0.3s ease;
+  transition: -webkit-transform 0.3s ease;
+  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, -webkit-transform 0.3s ease;
+  z-index: 1;
+}
+
+.eael-img-comp-wrapper {
+  /* when the second button is active, move slider */
+}
+
+.eael-img-comp-wrapper .eael-img-comp-toggle-btns.after-active::before {
+  -webkit-transform: translateX(100%);
+      -ms-transform: translateX(100%);
+          transform: translateX(100%);
+}
+
+.eael-img-comp-wrapper svg.eael-img-comp-toggle-icon {
+  height: 16px;
+  width: 16px;
+}
+
+.eael-img-comp-wrapper i.eael-img-comp-toggle-icon {
+  font-size: 16px;
+}

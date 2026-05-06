@@ -38,7 +38,9 @@ if ( $settings['eael_post_carousel_preset_style'] === 'two' ) {
 		    echo wp_kses( Helper::get_terms_as_list($settings['eael_post_terms'], $settings['eael_post_terms_max_length']), Helper::eael_allowed_tags() );
 	    }
 
+        $hover_animation = false;
         if ( isset( $settings['post_block_hover_animation'] ) && 'none' !== $settings['post_block_hover_animation'] ) {
+            $hover_animation = true;
             echo '<div class="eael-entry-overlay ' . esc_attr( $settings['post_block_hover_animation'] ) . '">';
 
             if( $settings['eael_post_carousel_item_style'] === 'eael-overlay' ) {
@@ -60,11 +62,15 @@ if ( $settings['eael_post_carousel_preset_style'] === 'two' ) {
             }
             echo "</div>";
         }
-
+        if( !$hover_animation && 'yes' === $settings['image_link'] ){
+            echo '<a href="' . esc_url( get_the_permalink() ) . '"' . ( $settings['image_link_nofollow'] ? 'rel="nofollow"' : '' ) . ( $settings['image_link_target_blank'] ? 'target="_blank"' : '' ) . '>';
+        }
         echo '<div class="eael-entry-thumbnail '. esc_attr( $enable_ratio ) .'">
                 <img src="' . esc_url( $image_url ) . '" alt="' . esc_attr( get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true ) ) . '">
-                <a href="' . esc_url( get_the_permalink() ) . '"' . ( $settings['image_link_nofollow'] ? 'rel="nofollow"' : '' ) . ( $settings['image_link_target_blank'] ? 'target="_blank"' : '' ) . '></a>
              </div>';
+        if( !$hover_animation && 'yes' === $settings['image_link'] ){
+            echo '</a>';
+        }
         echo '</div>';
 
     }
@@ -86,7 +92,9 @@ if ( $settings['eael_post_carousel_preset_style'] === 'two' ) {
 		    echo wp_kses( Helper::get_terms_as_list( $settings['eael_post_terms'], intval( $settings['eael_post_terms_max_length'] ) ), Helper::eael_allowed_tags() );
 	    }
 
+        $hover_animation = false ;
         if ( isset( $settings['post_block_hover_animation'] ) && 'none' !== $settings['post_block_hover_animation'] ) {
+            $hover_animation = true;
             echo '<div class="eael-entry-overlay ' . esc_attr( $settings['post_block_hover_animation'] ) . '">';
 
             if ( $settings['eael_post_carousel_item_style'] === 'eael-overlay' ) {
@@ -108,11 +116,15 @@ if ( $settings['eael_post_carousel_preset_style'] === 'two' ) {
             }
             echo '</div>';
         }
-        
+        if( !$hover_animation && 'yes' === $settings['image_link'] ){
+           echo '<a href="' . esc_url( get_the_permalink() ) . '"' . ( $settings['image_link_nofollow'] ? 'rel="nofollow"' : '' ) . ( $settings['image_link_target_blank'] ? 'target="_blank"' : '' ) . '>';
+        }
         echo '<div class="eael-entry-thumbnail '. esc_attr( $enable_ratio ) .'">
                 <img src="' . esc_url( $image_url ) . '" alt="' . esc_attr( get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true ) ) . '">
-                <a href="' . esc_url( get_the_permalink() ) . '"></a>
             </div>';
+        if( !$hover_animation && 'yes' === $settings['image_link'] ){
+            echo '</a>';
+        }
         echo '</div>';
 
         if ( $settings['eael_show_date'] === 'yes' && $settings['eael_post_carousel_item_style'] !== 'eael-overlay' ) {
@@ -133,38 +145,44 @@ if ( $settings['eael_post_carousel_preset_style'] === 'two' ) {
 
         if (  ( $settings['eael_show_image'] == '0' || $settings['eael_show_image'] == 'yes' ) && ( has_post_thumbnail() || ! empty( $eael_fallback_thumb_url ) ) ) {
             echo '<div class="eael-entry-media eael-entry-medianone">';
-
-	        if ($settings['eael_show_post_terms'] === 'yes') {
-		        echo wp_kses( Helper::get_terms_as_list($settings['eael_post_terms'], intval( $settings['eael_post_terms_max_length'] )), Helper::eael_allowed_tags() );
-	        }
-
-            if ( isset( $settings['post_block_hover_animation'] ) && 'none' !== $settings['post_block_hover_animation'] ) {
-                echo '<div class="eael-entry-overlay ' . esc_attr( $settings['post_block_hover_animation'] ) . '">';
-
-                if( $settings['eael_post_carousel_item_style'] === 'eael-overlay' ) {
-                    // Show content
-                    echo "<div class='eael-entry-wrapper-fade-in'>";
-                    $this->print_entry_content_style_1( $settings );
-                    echo "</div>";
-                } else {
-                    // Show icon
-                    if ( isset( $settings['__fa4_migrated']['eael_post_grid_bg_hover_icon_new'] ) || empty( $settings['eael_post_grid_bg_hover_icon'] ) ) {
-                        Icons_Manager::render_icon( $settings['eael_post_grid_bg_hover_icon_new'] );
-                    } else {
-                        echo '<i class="fas fa-long-arrow-alt-right" aria-hidden="true"></i>';
-                    }
-                }
-
-                if ( 'yes' === $settings['image_link'] ) {
-                    echo '<a href="' . esc_url( get_the_permalink() ) . '"' . ( $settings['image_link_nofollow'] ? 'rel="nofollow"' : '' ) . ( $settings['image_link_target_blank'] ? 'target="_blank"' : '' ) . '></a>';
-                }
-                echo '</div>';
-            }
             
+	        if ($settings['eael_show_post_terms'] === 'yes') {
+                echo wp_kses( Helper::get_terms_as_list($settings['eael_post_terms'], intval( $settings['eael_post_terms_max_length'] )), Helper::eael_allowed_tags() );
+                }
+                
+                $hover_animation = false ;
+                if ( isset( $settings['post_block_hover_animation'] ) && 'none' !== $settings['post_block_hover_animation'] ) {
+                    $hover_animation = true;
+                    echo '<div class="eael-entry-overlay ' . esc_attr( $settings['post_block_hover_animation'] ) . '">';
+                    if( $settings['eael_post_carousel_item_style'] === 'eael-overlay' ) {
+                        // Show content
+                        echo "<div class='eael-entry-wrapper-fade-in'>";
+                        $this->print_entry_content_style_1( $settings );
+                        echo "</div>";
+                    } else {
+                        // Show icon
+                        if ( isset( $settings['__fa4_migrated']['eael_post_grid_bg_hover_icon_new'] ) || empty( $settings['eael_post_grid_bg_hover_icon'] ) ) {
+                            Icons_Manager::render_icon( $settings['eael_post_grid_bg_hover_icon_new'] );
+                        } else {
+                            echo '<i class="fas fa-long-arrow-alt-right" aria-hidden="true"></i>';
+                        }
+                    }
+
+                    if ( 'yes' === $settings['image_link'] ) {
+                        echo '<a href="' . esc_url( get_the_permalink() ) . '"' . ( $settings['image_link_nofollow'] ? 'rel="nofollow"' : '' ) . ( $settings['image_link_target_blank'] ? 'target="_blank"' : '' ) . '></a>';
+                    }
+                    echo '</div>';
+                }
+            
+            if( !$hover_animation && 'yes' === $settings['image_link'] ) {
+                echo '<a href="' . esc_url( get_the_permalink() ) . '"' . ( $settings['image_link_nofollow'] ? 'rel="nofollow"' : '' ) . ( $settings['image_link_target_blank'] ? 'target="_blank"' : '' ) . '>';
+            }
             echo '<div class="eael-entry-thumbnail '. esc_attr( $enable_ratio ) .'">
                     <img src="' . esc_url( $image_url ) . '" alt="' . esc_attr( get_post_meta( get_post_thumbnail_id(), '_wp_attachment_image_alt', true ) ) . '">
-                    <a href="' . esc_url( get_the_permalink() ) . '"></a>
                 </div>';
+            if( !$hover_animation && 'yes' === $settings['image_link'] ) {
+                echo '</a>';
+            }
             echo '</div>';
         }
 

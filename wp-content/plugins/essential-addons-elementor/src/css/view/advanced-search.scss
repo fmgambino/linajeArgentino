@@ -414,6 +414,14 @@ $danger: #dc4444 !default;
 						color: #434872;
 						margin-bottom: 5px;
 						transition: color, .3s ease;
+
+						.eael-search-site-name {
+							font-size: 14px;
+							font-weight: 300;
+							color: #8588A6;
+							font-style: italic;
+							margin-left: 8px;
+						}
 					}
 
 					p {

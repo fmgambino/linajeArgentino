@@ -41,6 +41,7 @@ class Notice
 
 		if(!empty($activation_url)){
 			$button = '<p><a href="' . $activation_url . '" class="button-primary">' . $button_text . '</a></p>';
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			printf('<div class="error"><p>%1$s</p>%2$s</div>', $message, $button);
 		}
     }

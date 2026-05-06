@@ -30,6 +30,9 @@ class Smooth_Animation {
             ]
         );
 
+        //Text Scroll Animation
+        $this->eael_text_scroll_animation($element );
+
 		$element->add_control(
 			'eael_smooth_animation_event_function',
 			[
@@ -42,6 +45,7 @@ class Smooth_Animation {
 				],
 				'condition' => [
 					'eael_smooth_animation_section' => 'yes',
+					'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -55,6 +59,7 @@ class Smooth_Animation {
                 'return_value'       => 'yes',
 				'condition' 		 => [
 					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -81,6 +86,7 @@ class Smooth_Animation {
                 'return_value'       => 'yes',
 				'condition' 		 => [
 					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -231,6 +237,7 @@ class Smooth_Animation {
                 'return_value'       => 'yes',
 				'condition' 		 => [
 					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -358,7 +365,8 @@ class Smooth_Animation {
                 'type'               => Controls_Manager::POPOVER_TOGGLE, 
                 'return_value'       => 'yes',
 				'condition' 		 => [
-					'eael_smooth_animation_section' => 'yes'
+					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -482,6 +490,7 @@ class Smooth_Animation {
                 'return_value'       => 'yes',
 				'condition' 		 => [
 					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -572,6 +581,7 @@ class Smooth_Animation {
                 'return_value'       => 'yes',
 				'condition' 		 => [
 					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -695,6 +705,7 @@ class Smooth_Animation {
                 'return_value'       => 'yes',
 				'condition' 		 => [
 					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -757,13 +768,63 @@ class Smooth_Animation {
 
         $element->end_popover();
 
+        //Text Animation Color
+        $element->add_control(
+			'eael_smooth_animation_event_start_text_color',
+			[
+				'label' => esc_html__( 'Normal Text Color', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::COLOR,
+                'default' => '#4E4E4E',
+				'condition' 		 => [
+					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable' => 'yes',
+				]
+			]
+		);
+
+        $element->add_control(
+			'eael_smooth_animation_event_target_text_color',
+			[
+				'label' => esc_html__( 'Scrolling Text Color', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::COLOR,
+                'default' => '#62B5F3',
+				'condition' 		 => [
+					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable' => 'yes',
+				]
+			]
+		);
+
+        $element->add_control(
+			'eael_smooth_animation_scroll_text_duration',
+			[
+				'label' => esc_html__( 'Duration', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 100,
+						'step' => 0.5,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 15,
+				],
+                'condition' => [
+					'eael_smooth_animation_section' => 'yes',
+                    'eael_smooth_animation_scroll_text_enable' => 'yes',
+				]
+			]
+		);
+
 		//Custom Trigger
 		$element->add_control(
 			'eael_smooth_animation_event_core_custom_trigger',
 			[
 				'label'       => esc_html__( 'Target Element', 'essential-addons-elementor' ),
 				'type'        => \Elementor\Controls_Manager::TEXT,
-				'ai'          => [ 'active'                 =>false, ],
+				'ai'          => [ 'active'                 => true, ],
 				'placeholder' => esc_html__( 'my-element', 'essential-addons-elementor' ),
 				'condition'   => [
 					'eael_smooth_animation_section' => 'yes',
@@ -844,6 +905,7 @@ class Smooth_Animation {
 					'center'  => __( 'Center', 'essential-addons-elementor' ),
 					'custom' => __( 'Custom', 'essential-addons-elementor' ),
 				),
+                'default'     => 'top',
 				'label_block' => false,
 				'condition'   => [
 					'eael_smooth_animation_section' => 'yes',
@@ -887,6 +949,7 @@ class Smooth_Animation {
 					'center'  => __( 'Center', 'essential-addons-elementor' ),
 					'custom' => __( 'Custom', 'essential-addons-elementor' ),
 				),
+                'default'     => 'center',
 				'label_block' => false,
 				'condition'   => [
 					'eael_smooth_animation_event_canvas_start' => 'yes',
@@ -945,6 +1008,7 @@ class Smooth_Animation {
 					'center' => __( 'Center', 'essential-addons-elementor' ),
 					'custom' => __( 'Custom', 'essential-addons-elementor' ),
 				),
+                'default'     => 'bottom',
 				'label_block' => false,
 				'condition'   => [
 					'eael_smooth_animation_event_canvas_end' => 'yes',
@@ -987,6 +1051,7 @@ class Smooth_Animation {
 					'center' => __( 'Center', 'essential-addons-elementor' ),
 					'custom' => __( 'Custom', 'essential-addons-elementor' ),
 				),
+                'default'     => 'center',
 				'label_block' => false,
 				'condition'   => [
 					'eael_smooth_animation_event_canvas_end' => 'yes',
@@ -1056,6 +1121,7 @@ class Smooth_Animation {
 				'condition'    => [
 					'eael_smooth_animation_section'        => 'yes',
 					'eael_smooth_animation_scroll_trigger' => 'true',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -1121,6 +1187,7 @@ class Smooth_Animation {
 				'condition'       => [
 					'eael_smooth_animation_section' => 'yes',
 					'eael_smooth_animation_scroll_trigger' => 'true',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				],
 			]
 		);
@@ -1134,6 +1201,7 @@ class Smooth_Animation {
 				'condition' => [
 					'eael_smooth_animation_section' => 'yes',
 					'eael_smooth_animation_scroll_trigger' => 'true',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -1241,6 +1309,7 @@ class Smooth_Animation {
 				'condition'       => [
 					'eael_smooth_animation_section' => 'yes',
 					'eael_smooth_animation_scroll_trigger' => 'true',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				],
 			]
 		);
@@ -1254,6 +1323,7 @@ class Smooth_Animation {
 				'condition'    => [
 					'eael_smooth_animation_section'        => 'yes',
 					'eael_smooth_animation_scroll_trigger' => 'true',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				]
 			]
 		);
@@ -1285,6 +1355,7 @@ class Smooth_Animation {
 				'condition'       => [
 					'eael_smooth_animation_section' => 'yes',
 					'eael_smooth_animation_scroll_trigger' => 'true',
+                    'eael_smooth_animation_scroll_text_enable!' => 'yes',
 				],
 			]
 		);
@@ -1294,7 +1365,7 @@ class Smooth_Animation {
 			[
 				'label'     => esc_html__( 'Trigger Element', 'essential-addons-elementor' ),
 				'type'      => \Elementor\Controls_Manager::TEXT,
-				'ai'        => [ 'active'                 =>false, ],
+				'ai'        => [ 'active'                 => true, ],
 				'placeholder' => esc_html__( 'my-element', 'essential-addons-elementor' ),
 				'condition' => [
 					'eael_smooth_animation_section' => 'yes',
@@ -1338,6 +1409,72 @@ class Smooth_Animation {
         );
 
         $element->end_controls_section();
+    }
+
+    //Text scroll animation
+    public function eael_text_scroll_animation($element) {
+
+        $element->add_control(
+			'eael_smooth_animation_scroll_text_heading',
+			[
+				'label'     => esc_html__( 'Text Scroll Animation', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+                'separator' => 'after',
+                'condition' => [
+					'eael_smooth_animation_section' => 'yes',
+				]
+			]
+		);
+
+        $element->add_control(
+			'eael_smooth_animation_scroll_text_enable',
+			[
+				'label'        => esc_html__( 'Enable Text Scroll Animation', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'essential-addons-elementor' ),
+				'label_off'    => esc_html__( 'No', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+                'condition'    => [
+					'eael_smooth_animation_section' => 'yes',
+				]
+			]
+		);
+
+		$element->add_control(
+			'hr',
+			[
+				'type'      => Controls_Manager::DIVIDER,
+                'condition' => [
+					'eael_smooth_animation_section' => 'yes',
+				]
+			]
+		);
+    }
+
+    /**
+     * Summary of text scroll animation data
+     * @param mixed $settings
+     * @return array
+     */
+    protected function eael_text_scroll_animation_data( $settings )  {
+        $eael_text_scroll_data                 = [];
+        $eael_text_scroll_data['start_color']  = ! empty( $settings['eael_smooth_animation_event_start_text_color'] ) ? $settings['eael_smooth_animation_event_start_text_color']  : '#4E4E4E';
+        $eael_text_scroll_data['target_color'] = ! empty( $settings['eael_smooth_animation_event_target_text_color'] ) ? $settings['eael_smooth_animation_event_target_text_color']: '#62B5F3';
+        $eael_text_scroll_data['duration']     = ! empty( $settings['eael_smooth_animation_scroll_text_duration']['size'] ) ? $settings['eael_smooth_animation_scroll_text_duration']['size'] : 15;
+        return $eael_text_scroll_data;
+    }
+
+    protected function eael_text_scroll_animation_render( $element, $settings ) {
+        $eael_text_scroll_data = $this->eael_text_scroll_animation_data( $settings );
+        $eael_text_scroll_data_set = [
+            'duration'     => $eael_text_scroll_data['duration'],
+            'start_color'  => $eael_text_scroll_data['start_color'],
+            'target_color' => $eael_text_scroll_data['target_color'],
+        ];
+		$element->add_render_attribute( '_wrapper', [
+			'data-textscrolltrigger' => json_encode( $eael_text_scroll_data_set ),
+		] );
+
     }
 
     public function before_render( $element ) {
@@ -1469,6 +1606,15 @@ class Smooth_Animation {
 				];
 				$element->add_render_attribute( '_wrapper', 'data-coretrigger', $core_trigger['core_trigger'] );
 			}
+
+            //Text Scroll Animation
+            if ( !empty( $settings['eael_smooth_animation_scroll_text_enable'] ) && 'yes' === $settings['eael_smooth_animation_scroll_text_enable'] ) {
+
+                $this->eael_text_scroll_animation_render( $element, $settings );
+
+                $element->add_render_attribute( '_wrapper', 'data-text_scroll', 'on' );
+                
+            }
 
 			//ScrollTrigger
 			if( !empty( $settings['eael_smooth_animation_scroll_trigger'] ) ) {

@@ -101,3 +101,16 @@
 		right: unset;
 	}
 }
+
+.eael-price-variations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.eael-price-variation-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}

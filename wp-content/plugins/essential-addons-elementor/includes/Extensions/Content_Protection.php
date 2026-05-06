@@ -91,7 +91,7 @@ class Content_Protection {
 				],
 				'dynamic'    => [ 'active' => true ],
 				'ai'         => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -108,7 +108,7 @@ class Content_Protection {
 					'eael_ext_content_protection_type' => 'password',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -125,7 +125,7 @@ class Content_Protection {
 					'eael_ext_content_protection_type' => 'password',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -174,6 +174,27 @@ class Content_Protection {
 					'eael_ext_content_protection' => 'yes',
 					'eael_content_protection_cookie' => 'yes',
 				],
+			]
+		);
+
+		$element->add_control(
+			'eael_cp_tab_id',
+			[
+				'label'       => esc_html__( 'Tab ID', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => '#tab-title-2',
+				'separator'   => 'before',
+				'label_block' => true,
+				'ai'          => [
+					'active' => true,
+				],
+				'dynamic'     => [
+					'active' => false,
+				],
+				'condition'   => [
+					'eael_ext_content_protection_type' => 'password'
+				],
+				'description' => __( 'If you use this inside tab. Enter the tab ID you want to open after successful unlock.', 'essential-addons-elementor' ),
 			]
 		);
 
@@ -256,7 +277,7 @@ class Content_Protection {
                     'active' => true,
                 ],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -494,7 +515,7 @@ class Content_Protection {
 				],
 				'default'     => 'left',
 				'selectors'   => [
-					'{{WRAPPER}} .eael-password-protected-content-fields > form' => 'justify-content: {{VALUE}};',
+					'{{WRAPPER}} .eael-password-protected-content-fields > form' => 'justify-content: {{VALUE}}; display: flex;',
 				],
 				'condition'   => [
 					'eael_ext_content_protection_type' => 'password',
@@ -848,7 +869,7 @@ class Content_Protection {
 	 */
 	public function password_protected_form( $widget_id, $settings ) {
 		$html = '<div class="eael-password-protected-content-fields">
-            <form method="post">
+            <form action="' . ( !empty( $settings[ 'eael_cp_tab_id' ] ) ? esc_attr( $settings[ 'eael_cp_tab_id' ] ) : '' ) . '" method="post">
                 <input type="password" name="eael_ext_content_protection_password_' . $widget_id . '" class="eael-password" placeholder="' . $settings[ 'eael_ext_content_protection_password_placeholder' ] . '">
                 <input type="hidden" name="eael_content_protection_nonce_' . $widget_id . '" value="' . esc_attr( wp_create_nonce( 'eael_protected_nonce' ) ) . '" >
                 <input type="submit" value="' . $settings[ 'eael_ext_content_protection_password_submit_btn_txt' ] . '" class="eael-submit">
@@ -928,7 +949,9 @@ class Content_Protection {
 				'data-id'           => $widget_id,
 				'data-element_type' => $widget->get_name()
 			] );
-			echo '<div ' . $widget->get_render_attribute_string( '_wrapper' ) . '>' . $html . '</div>';
+			
+			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<div '; $widget->print_render_attribute_string( '_wrapper' ); echo '>' . $html . '</div>';
 			return false;
 		}
 		return $html;
@@ -947,11 +970,12 @@ class Content_Protection {
 		$remember_cookie = $widget->get_settings( 'eael_content_protection_cookie' );
 		if ( $remember_cookie == 'yes' ) {
 			$expire_time = (int)$widget->get_settings( 'eael_content_protection_cookie_expire_time' ) * 60 * 1000;
+
 			echo "<script>
                 var expires = new Date();
-                var expires_time = expires.getTime() + parseInt(" . esc_html( $expire_time ) . ");
+                var expires_time = expires.getTime() + parseInt(" . esc_js( $expire_time ) . ");
 				expires.setTime(expires_time);
-                document.cookie = 'eael_ext_content_protection_password_{$widget->get_id()}={$token};expires=' + expires.toUTCString();
+                document.cookie = 'eael_ext_content_protection_password_" . esc_js( $widget->get_id() ) . "=" . esc_js( $token ) . ";expires=' + expires.toUTCString();
             </script>";
 		}
 

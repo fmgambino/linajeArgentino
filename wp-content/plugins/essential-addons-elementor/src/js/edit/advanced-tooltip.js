@@ -10,9 +10,9 @@ var EaelGlobalTooltip = function($scope, $) {
             return false;
         }
 
-        editorElements = window.elementor.elements;
+        editorElements = window.elementor?.elements;
 
-        if (!editorElements.models) {
+        if (!editorElements.models || !editorElements?.models?.length) {
             return false;
         }
 

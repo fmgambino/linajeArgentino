@@ -63,3 +63,66 @@ picture .eael-img-comp-container>div {
 	top: 50%;
 	width: 14px;
 }
+.eael-img-comp-wrapper{
+	position: relative;
+	.eael-img-comp-toggle-btns {
+		position: absolute;
+		top: 10px;
+		left: 10px;
+		z-index: 9999;
+		display: flex;
+		background: #e5e7eb; /* light gray background */
+		border-radius: 30px;
+		padding: 4px;
+		width: fit-content;
+		border: 1px solid #cbd9ff;
+	}
+
+	.eael-img-comp-toggle-btn {
+		flex: 1;
+		border: none;
+		background: transparent;
+		padding: 8px 20px;
+		border-radius: 30px;
+		cursor: pointer;
+		font-size: 14px;
+		font-weight: 500;
+		color: #4b5563; /* gray text */
+		position: relative;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		transition: color 0.3s ease;
+	}
+
+	.eael-img-comp-toggle-btn.active {
+		color: #fff; /* white text when active */
+	}
+
+	.eael-img-comp-toggle-btns::before {
+		content: "";
+		position: absolute;
+		top: 4px;
+		bottom: 4px;
+		left: 4px;
+		width: calc(50% - 4px);
+		background: #2563eb; /* blue active slider */
+		border-radius: 30px;
+		transition: transform 0.3s ease;
+		z-index: 1;
+	}
+
+	/* when the second button is active, move slider */
+	.eael-img-comp-toggle-btns.after-active::before {
+		transform: translateX(100%);
+	}
+
+	svg.eael-img-comp-toggle-icon{
+		height: 16px;
+		width: 16px;
+	}
+	i.eael-img-comp-toggle-icon{
+		font-size: 16px;
+	}
+}

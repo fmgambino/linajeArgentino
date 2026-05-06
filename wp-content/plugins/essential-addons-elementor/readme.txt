@@ -1,8 +1,8 @@
 === Essential Addons for Elementor - Pro ===
 Contributors: wpdevteam, re_enter_rupok, Asif2BD, priyomukul
 Tags: elementor, elements, widgets, page builder, builder, visual editor, wordpress page builder
-Tested up to: 6.7
-Stable tag: 6.3.1
+Tested up to: 7.0
+Stable tag: 6.8.0
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
@@ -88,6 +88,203 @@ List of Extensions :
 * Conditional Display
 
 == Changelog ==
+
+= 6.8.0 - 15/04/2026 =
+
+- Added: New Widget | EA Pricing Slider
+- Few minor bug fixes & improvements
+
+
+= 6.7.12 - 06/04/2026 =
+
+- Added: Compatibility with Elementor v4.0 Atomic Editor
+- Added: EA Login/Register Form | Animated Image
+- Fixed: PHP 8.1 and 8.2 compatibility errors in phpseclib vendor files
+- Fixed: EA Pricing Table | Style 4 button icon position after causes button text duplication
+- Fixed: EA Pricing Table | Style 4 disabled button breaking frontend styles
+- Fixed: EA Testimonial Slider | Wrong height calculation on mobile
+- Fixed: EA Dynamic Gallery | PHP errors when ACF gallery is enabled without selecting an ACF field
+- Fixed: EA Flip Carousel | Not centered properly on tablet and not visible on mobile view
+- Fixed: EA Content Protection | Directly printing data when used in container
+- Fixed: EA 360 Degree Photo Viewer | Image not visible when using anchor tag inside content
+- Few minor bug fixes & improvements
+
+= 6.7.11 - 18/03/2026 =
+
+- Fixed: Fatal error caused by License Management
+- Few minor bug fixes & improvements
+
+= 6.7.10 - 08/03/2026 =
+
+- Fixed: EA Dynamic Gallery | Load more button not working correctly
+- Fixed: EA Dynamic Gallery | Load more button style not applying correctly during customization
+- Fixed: EA Advanced Data Table | Fatal error caused by string and integer type conflict
+- Fixed: EA Custom Cursor | Uncaught error when calling get_settings_for_display() on false
+- Improved: EA Filterable Gallery | Added option to specify thumbnail image size in the widget
+- Improved: EA Price Menu | Added support for variant price
+- Improved: Added Brazilian Portuguese language translation file
+- Few minor bug fixes & improvements
+
+= 6.7.9 - 22/02/2026 =
+
+- Fixed: EA Post Carousel | Image link isn't working
+- Fixed: EA Custom Cursor | Global enable issues causing icon, trigger, and DOMPurify errors
+- Fixed: EA Login/Register Form | Form styling not applying properly
+- Fixed: EA Business Reviews | Google My Business API is not working
+- Improved: EA LearnDash Course List | Added support for ACF
+- Improved: EA Dynamic Gallery | Added support for ACF gallery images in Single Post and Page templates, enabling dynamic gallery rendering within custom layouts
+- Improved: EA Interactive Animations | Added text scroll animations
+- Improved: EA Instagram Feed | Limit maximum visible image(MVI) for mobile
+- Improved: EA Multicolumn Pricing Table | Added more design control options
+- Improved: EA Conditional Display | Added Country and City support to conditional logic
+- Few minor bug fixes & improvements
+
+= 6.7.8 - 09/02/2026 =
+
+- Fixed: EA Woo Product Slider | PHP deprecation warning for automatic conversion of false to array
+- Improved: Added “Write with AI” support for Woo single product widgets
+- Improved: Moved GSAP Library
+- Few minor bug fixes & improvements
+
+
+= 6.7.7 - 26/01/2026 =
+
+- Fixed: EA Instagram Feed | Disabled instagram post links no longer output hash URL
+- Improved: EA Login/Register Form | Added option to display social login buttons at the top of the form
+- Improved: EA Login/Register Form | Added option to disable mailchimp subscription by user
+- Improved: EA Advanced Search | Added option to exclude pages from search
+- Improved: EA Advanced Data Table | Added dynamic SQL parameter support
+- Improved: EA Advanced Data Table | Performance optimization for large data
+- Improved: EA Offcanvas | Off-canvas menu remains open after navigating back via browser button
+- Improved: EA Lightbox & Modal | Added option to change the content title heading tag
+- Improved: EA Advanced Search | Added hook support for custom search result
+- Few minor bug fixes & improvements
+
+= 6.7.6 - 12/01/2026 =
+
+- Fixed: EA Dynamic Gallery | Gallery is not loading in some cases
+- Fixed: EA Stacked Cards | Broken layout while scrolling
+- Fixed: EA Logo Carousel | Page unresponsiveness while resizing browser window
+- Fixed: EA LearnDash Course List | LearnDash courses are duplicated when translating with WPML
+- Improved: EA Fancy Chart | Allow longer category labels in horizontal and vertical charts
+- Few minor bug fixes & improvements
+
+= 6.7.5 - 01/01/2026 =
+
+- Fixed: EA Dynamic Gallery | Tags not working properly with The Events Calendar events
+- Fixed: Plugin Check (PCP) warnings
+- Improved: EA Smart Post List | Add pagination support
+- Improved: EA Conditional Display | Add option to filter Woo orders by status
+- Improved: EA Woo Product Slider | Exclude out of stock products
+- Few minor bug fixes & improvements
+
+= 6.7.4 - 14/12/2025 =
+
+- Fixed: EA Woo Account Dashboard Widget | Both the Show & Hide Password Icons being visible at the same time on Account Details Tabs
+- Fixed: EA Content Protection | Password box showing alignment issues on frontend when it's enabled on Containers
+- Fixed: Resolved an issue where button links on the homepage would briefly scroll to the top before redirecting when Essential Addons for Elementor was active
+- Fixed: Resolved an issue where the EA Dynamic Gallery failed to display items when filtering by ACF-based categories
+- Fixed: EA Content Timeline | Media Alignment Issue in Editor
+- Fixed: EA Custom Cursor | Ghost trail effect not appearing on desktop devices
+- Improved: Security Enhancement 
+- Few minor bug fixes & improvements
+
+= 6.7.3 - 25/11/2025 =
+
+- Few minor bug fixes & improvements
+
+= 6.7.2 - 18/11/2025 =
+
+- Improved: EA Liquid Glass Effects | Added new effects
+- Improved: Added Popular Theme Compatibility with Woo Widgets
+- Fixed: EA Testimonial Slider | Sliding items count and border style issue
+- Fixed: EA Dynamic Gallery | Visibility issue with Masonry layout
+- Fixed: EA Offcanvas | Compatibility with Premium Addons
+- Few minor bug fixes & improvements
+
+= 6.7.1 - 02/11/2025 =
+
+- Fixed: EA Image Comparison | Security Enhancement 
+- Few minor bug fixes & improvements
+
+= 6.7.0 - 30/10/2025 =
+
+- Added: New Extension | Image Masking with Morphing
+- Fixed: EA Woo Product Slider | Missing image resolution option in Preset 2 Layout
+- Fixed: EA Content Timeline | Content ordering issues while date position is inside
+- Improved: EA Smart Post List | Top Bar orientation selectable by device device
+- Few minor bug fixes & improvements
+
+
+= 6.6.2 - 08/10/2025 =
+
+- Fixed: EA Widgets | Not rendering in Elementor preview mode
+- Fixed: EA Content Timeline | Fatal error when ACF is not activated
+- Fixed: EA Logo Carousel | Resize violation and slowness on iPhone
+- Fixed: EA Advanced Tabs | Google Maps not displaying in saved templates
+- Fixed: Elementor Tabs | Preview conflict when EA is activated
+- Improved: EA Toggle | Added Liquid Glass Effect
+- Improved: EA Advanced Search | Added support for variation SKUs
+- Improved: EA Advanced Search | Current page number now visible in search results
+- Improved: EA Advanced Menu | Style tab refinements
+- Improved: Conditional Display | Woo Order Status and OS-based condition support
+- Improved: EA Image Comparison | Implemented toggle (on/off)
+- Improved: EA Advanced Search | Multisite search support added
+- Improved: EA Lightbox & Modal | Added trigger by text support
+- Improved: EA Protected Content | Tabs reset to first after unlocking
+- Improved: EA Dynamic Gallery | Added option to show filters on the left side
+- Few minor bug fixes & improvements
+
+= 6.6.1 - 18/09/2025 =
+- Fixed: EA Image Hotspots | Custom SVG icons not displaying
+- Fixed: EA Interactive Animation | Marker placement issue
+- Fixed: EA Content Timeline | Bold styling not working
+- Fixed: EA Login/Register Form | Google login redirection issue
+- Fixed: EA Advanced Search | Category exclusion not working
+- Improved: EA Dynamic Gallery | Limit ACF images
+- Improved: EA Testimonial Slider | New layout added
+- Improved: EA Post Carousel | Disabled image links still output HTML tags
+- Improved: EA Advanced Menu | Style tab improvements
+- Improved: EA Code Snippet | Usability enhancement
+- Few minor bug fixes & improvements
+
+= 6.6.0 - 01/09/2025 =
+- Added: New Extension | EA Custom Cursor
+- Few minor bug fixes & improvements
+
+= 6.5.0 - 24/08/2025 =
+- Added: New Extension | Liquid Glass Effects
+- Fixed: EA Smart Post List | Filtering not working and throwing 500 server error
+- Few minor bug fixes & improvements
+
+= 6.4.3 - 13/08/2025 =
+
+- Fixed: EA Protected Content | PHP error
+- Fixed: EA Smart Post List | Deprecated strtolower() warning
+- Fixed: EA Logo Carousel | Responsive logo count issue
+- Fixed: EA Woo Account Dashboard | Address layout broken
+- Fixed: EA Filterable Gallery | Harmonic layout after filter
+- Fixed: EA Login/Register | TutorLMS Pro social login issue
+- Fixed: EA Interactive Card | PHP warning (stream open error)
+- Fixed: EA Content Timeline | Bullet styling not applying
+- Fixed: EA Slider & Carousel | Accessibility issues
+- Improved: EA Advanced Data Table | Exclude blank Google Sheet rows
+- Improved: EA Smart Post List | Show "Last modified date" as meta
+- Security Enhancement
+- Few minor bug fixes & improvements
+
+= 6.4.2 - 11/08/2025 =
+- Improved: Image upload mechanism in Figma to Elementor Converter
+- Few minor bug fixes & improvements
+
+= 6.4.1 - 21/07/2025 =
+- Improved: Security Enhancement
+- Few minor bug fixes & improvements
+
+= 6.4.0 - 20/07/2025 =
+- Added: New Widget | EA Figma to Elementor Converter (Beta)
+- Improved: EA Login/Register Form | Added reCAPTCHA support in Password Reset Form
+- Few minor bug fixes & improvements
 
 = 6.3.1 - 02/06/2025 =
 - Improved: EA Filterable Gallery | Harmonic Layout and Grid Flow Layout

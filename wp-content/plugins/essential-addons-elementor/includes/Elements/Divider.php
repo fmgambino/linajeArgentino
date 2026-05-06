@@ -253,7 +253,7 @@ class Divider extends Widget_Base
 					'divider_type'    => 'text',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -1017,9 +1017,10 @@ class Divider extends Widget_Base
 						<?php endif; ?>
 						<span class="eael-divider-content">
 							<?php if ($settings['divider_type'] == 'text' && $settings['divider_text']) {
-								echo '<' . Helper::eael_validate_html_tag( $settings['text_html_tag'] ) . ' '; $this->print_render_attribute_string( 'divider_text' ); echo '>';
+								$title_tag = Helper::eael_validate_html_tag( $settings['text_html_tag'] );
+								echo '<' . esc_attr( $title_tag ) . ' '; $this->print_render_attribute_string( 'divider_text' ); echo '>';
 								echo esc_html( $settings['divider_text'] );
-								echo '</' . Helper::eael_validate_html_tag( $settings['text_html_tag'] ) . '>';
+								echo '</' . esc_attr( $title_tag ) . '>';
 								
 								} elseif ($settings['divider_type'] == 'icon') { ?>
 								<span <?php $this->print_render_attribute_string('divider-content'); ?>>

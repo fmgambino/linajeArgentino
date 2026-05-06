@@ -168,7 +168,7 @@ class Static_Product extends Widget_Base
                 'title'       => __('Enter heading for the product', 'essential-addons-elementor'),
                 'dynamic'     => ['active' => true],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -208,7 +208,7 @@ class Static_Product extends Widget_Base
                     'eael_static_product_is_show_price' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -237,7 +237,7 @@ class Static_Product extends Widget_Base
                     'eael_static_product_is_show_rating' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -268,7 +268,7 @@ class Static_Product extends Widget_Base
                 'placeholder' => __('Enter link URL for the promo', 'essential-addons-elementor'),
                 'title'       => __('Enter URL for the product', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -301,7 +301,7 @@ class Static_Product extends Widget_Base
                 'placeholder' => __('Enter link URL for live demo', 'essential-addons-elementor'),
                 'title'       => __('Enter URL for the promo', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -343,7 +343,7 @@ class Static_Product extends Widget_Base
                     'eael_static_product_demo_is_used_icon' => '',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -386,7 +386,7 @@ class Static_Product extends Widget_Base
                     'eael_static_product_show_details_btn' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -425,7 +425,7 @@ class Static_Product extends Widget_Base
                 'type'        => Controls_Manager::TEXT,
                 'dynamic' => [ 'active' => true ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -440,7 +440,7 @@ class Static_Product extends Widget_Base
                 ],
                 'default' => esc_html__( 'Add To Cart', 'essential-addons-elementor' ),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );

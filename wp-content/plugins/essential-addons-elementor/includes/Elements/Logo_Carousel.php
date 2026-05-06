@@ -160,7 +160,7 @@ class Logo_Carousel extends Widget_Base {
 					'active' => true,
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -184,7 +184,7 @@ class Logo_Carousel extends Widget_Base {
 					'active' => true,
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -287,7 +287,7 @@ class Logo_Carousel extends Widget_Base {
                     'eael_logo_carousel_tooltip' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -366,18 +366,47 @@ class Logo_Carousel extends Widget_Base {
 			'title_html_tag',
 			[
 				'label'   => __( 'Title HTML Tag', 'essential-addons-elementor' ),
-				'type'    => Controls_Manager::SELECT,
+				'type'    => Controls_Manager::CHOOSE,
+				'toggle'  => false,
+				'label_block' => true,
 				'default' => 'h4',
 				'options' => [
-					'h1'   => __( 'H1', 'essential-addons-elementor' ),
-					'h2'   => __( 'H2', 'essential-addons-elementor' ),
-					'h3'   => __( 'H3', 'essential-addons-elementor' ),
-					'h4'   => __( 'H4', 'essential-addons-elementor' ),
-					'h5'   => __( 'H5', 'essential-addons-elementor' ),
-					'h6'   => __( 'H6', 'essential-addons-elementor' ),
-					'div'  => __( 'div', 'essential-addons-elementor' ),
-					'span' => __( 'span', 'essential-addons-elementor' ),
-					'p'    => __( 'p', 'essential-addons-elementor' ),
+					'h1' => [
+						'title' => __( 'H1', 'essential-addons-for-elementor-lite' ),
+						'text' => 'H1',
+					],
+					'h2' => [
+						'title' => __( 'H2', 'essential-addons-for-elementor-lite' ),
+						'text' => 'H2',
+					],
+					'h3' => [
+						'title' => __( 'H3', 'essential-addons-for-elementor-lite' ),
+						'text' => 'H3',
+					],
+					'h4' => [
+						'title' => __( 'H4', 'essential-addons-for-elementor-lite' ),
+						'text' => 'H4',
+					],
+					'h5' => [
+						'title' => __( 'H5', 'essential-addons-for-elementor-lite' ),
+						'text' => 'H5',
+					],
+					'h6' => [
+						'title' => __( 'H6', 'essential-addons-for-elementor-lite' ),
+						'text' => 'H6',
+					],
+					'span' => [
+						'title' => __( 'Span', 'essential-addons-for-elementor-lite' ),
+						'text' => 'SPAN',
+					],
+					'p' => [
+						'title' => __( 'P', 'essential-addons-for-elementor-lite' ),
+						'text' => 'P',
+					],
+					'div' => [
+						'title' => __( 'Div', 'essential-addons-for-elementor-lite' ),
+						'text' => 'DIV',
+					],
 				],
 			]
 		);
@@ -1143,6 +1172,10 @@ class Logo_Carousel extends Widget_Base {
 						'step' => 1,
 					],
 				],
+				'default'  => [
+					'unit' => 'px',
+					'size' => 12,
+				],
 				'size_units' => '',
 				'selectors'  => [
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'height: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}',
@@ -1461,7 +1494,7 @@ class Logo_Carousel extends Widget_Base {
 											}
 
 											if ( $is_linked ) {
-												echo '<a ' . $this->get_render_attribute_string( "eael_logo_url_{$i}" ) . '>';
+												echo '<a '; $this->print_render_attribute_string( "eael_logo_url_{$i}" ); echo '>';
 											}
 
 											echo '<img class="eael-lc-img-src" src="' . esc_url( $item['logo_carousel_slide']['url'] ) . '" alt="' . esc_html( $item['logo_alt'] ) . '">';

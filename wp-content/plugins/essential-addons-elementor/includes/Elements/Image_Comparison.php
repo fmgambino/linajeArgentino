@@ -8,6 +8,7 @@ use Elementor\Group_Control_Image_Size;
 use \Elementor\Group_Control_Box_Shadow;
 use \Elementor\Group_Control_Typography;
 use \Elementor\Core\Kits\Documents\Tabs\Global_Typography;
+use Elementor\Icons_Manager;
 use \Elementor\Utils;
 use \Elementor\Widget_Base;
 use Essential_Addons_Elementor\Classes\Helper;
@@ -57,8 +58,78 @@ class Image_Comparison extends Widget_Base {
         return ! Helper::eael_e_optimized_markup();
     }
 
+    /**
+     * Get interaction mode with backward compatibility
+     *
+     * @param array $settings Widget settings
+     * @return array Array with 'hover' and 'click' boolean values
+     */
+    private function get_interaction_mode( $settings ) {
+        // Check if new unified control is set
+        if ( isset( $settings['eael_image_comp_interaction'] ) && $settings['eael_image_comp_interaction'] !== '' ) {
+            $interaction = $settings['eael_image_comp_interaction'];
+            return [
+                'hover' => $interaction === 'hover',
+                'click' => $interaction === 'click',
+                'toggle' => $interaction === 'toggle'
+            ];
+        }
+
+        // Fallback to legacy controls for backward compatibility
+        return [
+            'hover' => isset( $settings['eael_image_comp_move'] ) && $settings['eael_image_comp_move'] === 'yes',
+            'click' => isset( $settings['eael_image_comp_click'] ) && $settings['eael_image_comp_click'] === 'yes',
+            'toggle' => false
+        ];
+    }
+
+    /**
+     * Migrate legacy settings to new unified control
+     *
+     * @param array $settings Widget settings
+     * @return array Migrated settings
+     */
+    private function migrate_legacy_settings( $settings ) {
+        // Only migrate if new control is not set but legacy controls exist
+        if ( empty( $settings['eael_image_comp_interaction'] ) || $settings['eael_image_comp_interaction'] === '' ) {
+            $hover_enabled = isset( $settings['eael_image_comp_move'] ) && $settings['eael_image_comp_move'] === 'yes';
+            $click_enabled = isset( $settings['eael_image_comp_click'] ) && $settings['eael_image_comp_click'] === 'yes';
+
+            // Determine the new interaction mode based on legacy settings
+            if ( $hover_enabled && $click_enabled ) {
+                // If both are enabled, prioritize hover (as it's more common)
+                $settings['eael_image_comp_interaction'] = 'hover';
+            } elseif ( $hover_enabled ) {
+                $settings['eael_image_comp_interaction'] = 'hover';
+            } elseif ( $click_enabled ) {
+                $settings['eael_image_comp_interaction'] = 'click';
+            } else {
+                $settings['eael_image_comp_interaction'] = 'none';
+            }
+        }
+
+        return $settings;
+    }
+
     public function get_custom_help_url() {
         return 'https://essential-addons.com/elementor/docs/image-comparison/';
+    }
+
+    /**
+     * Override get_settings_for_display to apply migration logic
+     *
+     * @param string $setting_key Optional setting key
+     * @return array|mixed Settings array or specific setting value
+     */
+    public function get_settings_for_display( $setting_key = null ) {
+        $settings = parent::get_settings_for_display( $setting_key );
+
+        // Apply migration logic if we're getting all settings
+        if ( null === $setting_key ) {
+            $settings = $this->migrate_legacy_settings( $settings );
+        }
+
+        return $settings;
     }
 
     protected function register_controls() {
@@ -71,10 +142,19 @@ class Image_Comparison extends Widget_Base {
             ]
         );
 
+        $this->start_controls_tabs( 'eael_image_comparison_tabs' );
+
+        $this->start_controls_tab(
+            'eael_image_comparison_before_tab',
+            [
+                'label' => __( 'Before', 'essential-addons-elementor' ),
+            ]
+        );
+
         $this->add_control(
             'before_image_label',
             [
-                'label'       => __( 'Label Before', 'essential-addons-elementor' ),
+                'label'       => __( 'Label', 'essential-addons-elementor' ),
                 'type'        => Controls_Manager::TEXT,
                 'dynamic' => [
                     'active' => true,
@@ -83,7 +163,7 @@ class Image_Comparison extends Widget_Base {
                 'default'     => 'Before',
                 'title'       => __( 'Input before image label', 'essential-addons-elementor' ),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -91,7 +171,7 @@ class Image_Comparison extends Widget_Base {
         $this->add_control(
             'before_image',
             [
-                'label'   => __( 'Choose Before Image', 'essential-addons-elementor' ),
+                'label'   => "",
                 'type'    => Controls_Manager::MEDIA,
 	            'dynamic' => [
 		            'active' => true,
@@ -108,7 +188,7 @@ class Image_Comparison extends Widget_Base {
         $this->add_control(
             'before_image_alt',
             [
-                'label'       => __( 'Before Image ALT Tag', 'essential-addons-elementor' ),
+                'label'       => __( 'ALT Tag', 'essential-addons-elementor' ),
                 'type'        => Controls_Manager::TEXT,
                 'dynamic' => [ 'active' => true ],
                 'label_block' => true,
@@ -116,15 +196,24 @@ class Image_Comparison extends Widget_Base {
                 'placeholder' => __( 'Enter alter tag for the image', 'essential-addons-elementor' ),
                 'title'       => __( 'Input image alter tag here', 'essential-addons-elementor' ),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
+            ]
+        );
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+            'eael_image_comparison_after_tab',
+            [
+                'label' => __( 'After', 'essential-addons-elementor' ),
             ]
         );
 
         $this->add_control(
             'after_image_label',
             [
-                'label'       => __( 'Label After', 'essential-addons-elementor' ),
+                'label'       => __( 'Label', 'essential-addons-elementor' ),
                 'type'        => Controls_Manager::TEXT,
                 'label_block' => true,
                 'dynamic' => [
@@ -133,14 +222,14 @@ class Image_Comparison extends Widget_Base {
                 'default'     => 'After',
                 'title'       => __( 'Input after image label', 'essential-addons-elementor' ),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
         $this->add_control(
             'after_image',
             [
-                'label'   => __( 'Choose After Image', 'essential-addons-elementor' ),
+                'label'   => "",
                 'type'    => Controls_Manager::MEDIA,
 	            'dynamic' => [
 		            'active' => true,
@@ -157,7 +246,7 @@ class Image_Comparison extends Widget_Base {
         $this->add_control(
             'after_image_alt',
             [
-                'label'       => __( 'After Image ALT Tag', 'essential-addons-elementor' ),
+                'label'       => __( 'ALT Tag', 'essential-addons-elementor' ),
                 'type'        => Controls_Manager::TEXT,
                 'dynamic' => [ 'active' => true ],
                 'label_block' => true,
@@ -165,10 +254,14 @@ class Image_Comparison extends Widget_Base {
                 'placeholder' => __( 'Enter alter tag for the image', 'essential-addons-elementor' ),
                 'title'       => __( 'Input image alter tag here', 'essential-addons-elementor' ),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
 
         $this->add_group_control(
 			Group_Control_Image_Size::get_type(),
@@ -176,6 +269,7 @@ class Image_Comparison extends Widget_Base {
 				'name'        => 'eael_before_image_size',
                 'exclude'     => [ 'custom' ],
 				'default'     => 'full',
+                'separator'   => 'before',
 			]
 		);
 
@@ -203,10 +297,16 @@ class Image_Comparison extends Widget_Base {
             'eael_image_comp_orientation',
             [
                 'label'   => esc_html__( 'Orientation', 'essential-addons-elementor' ),
-                'type'    => Controls_Manager::SELECT,
+                'type'    => Controls_Manager::CHOOSE,
                 'options' => [
-                    'horizontal' => __( 'Horizontal', 'essential-addons-elementor' ),
-                    'vertical'   => __( 'Vertical', 'essential-addons-elementor' ),
+                    'horizontal' => [
+                        'title' => __( 'Horizontal', 'essential-addons-elementor' ),
+                        'icon'  => 'eicon-h-align-stretch',
+                    ],
+                    'vertical'   => [
+                        'title' => __( 'Vertical', 'essential-addons-elementor' ),
+                        'icon'  => 'eicon-v-align-stretch',
+                    ],
                 ],
                 'default' => 'horizontal',
             ]
@@ -223,6 +323,36 @@ class Image_Comparison extends Widget_Base {
             ]
         );
 
+        // New unified interaction control
+        $this->add_control(
+            'eael_image_comp_interaction',
+            [
+                'label'   => esc_html__( 'Slider Interaction', 'essential-addons-elementor' ),
+                'type'    => Controls_Manager::CHOOSE,
+                'default' => 'none',
+                'options' => [
+                    'none'  => [
+                        'title' => esc_html__( 'None', 'essential-addons-elementor' ),
+                        'icon'  => 'eicon-ban',
+                    ],
+                    'click' => [
+                        'title' => esc_html__( 'Click', 'essential-addons-elementor' ),
+                        'icon'  => 'eicon-click',
+                    ],
+                    'hover' => [
+                        'title' => esc_html__( 'Hover', 'essential-addons-elementor' ),
+                        'icon'  => 'eicon-scroll',
+                    ],
+                    'toggle' => [
+                        'title' => esc_html__( 'Toggle', 'essential-addons-elementor' ),
+                        'icon'  => 'eicon-dual-button',
+                    ],
+                ],
+                'description' => esc_html__( 'Choose how users can interact with the slider.', 'essential-addons-elementor' ),
+            ]
+        );
+
+        // Legacy controls for backward compatibility (hidden)
         $this->add_control(
             'eael_image_comp_move',
             [
@@ -231,6 +361,7 @@ class Image_Comparison extends Widget_Base {
                 'label_on'  => __( 'yes', 'essential-addons-elementor' ),
                 'label_off' => __( 'no', 'essential-addons-elementor' ),
                 'default'   => 'no',
+                'classes'   => 'elementor-hidden', // Hide from UI
             ]
         );
 
@@ -242,9 +373,168 @@ class Image_Comparison extends Widget_Base {
                 'label_on'  => __( 'yes', 'essential-addons-elementor' ),
                 'label_off' => __( 'no', 'essential-addons-elementor' ),
                 'default'   => 'no',
+                'classes'   => 'elementor-hidden', // Hide from UI
             ]
         );
 
+        $this->end_controls_section();
+
+        // Toggle Button Settings Section
+        $this->start_controls_section(
+            'eael_image_comp_toggle_settings',
+            [
+                'label' => esc_html__( 'Toggle Button', 'essential-addons-elementor' ),
+                'condition' => [
+                    'eael_image_comp_interaction' => 'toggle',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'eael_image_comp_toggle_position_x',
+            [
+                'label' => esc_html__( 'Position X', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 5,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-img-comp-wrapper .eael-img-comp-toggle-btns' => 'left: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'eael_image_comp_toggle_position_y',
+            [
+                'label' => esc_html__( 'Position Y', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'range' => [
+                    'px' => [
+                        'min' => 0,
+                        'max' => 1000,
+                        'step' => 5,
+                    ],
+                    '%' => [
+                        'min' => 0,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-img-comp-wrapper .eael-img-comp-toggle-btns' => 'top: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_image_comp_step',
+            [
+                'label'   => esc_html__( 'Animation Speed', 'essential-addons-elementor' ),
+                'type'    => Controls_Manager::SLIDER,
+                'size_units' => ['%'],
+                'range'      => ['%' => ['min' => 1, 'max' => 50]],
+                'default'    => ['size' => 10, 'unit' => '%'],
+            ]
+        );
+
+        $this->add_control(
+            'eael_toggle_content_type',
+            [
+                'label'   => esc_html__( 'Content Type', 'essential-addons-elementor' ),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'text',
+                'options' => [
+                    'text' => esc_html__( 'Text', 'essential-addons-elementor' ),
+                    'icon' => esc_html__( 'Icon', 'essential-addons-elementor' ),
+                    'both' => esc_html__( 'Text & Icon', 'essential-addons-elementor' ),
+                ],
+            ]
+        );
+
+        $this->start_controls_tabs( 'eael_image_comparison_toggle_tabs' );
+        $this->start_controls_tab( 'eael_image_comparison_toggle_before_tab', [ 'label' => esc_html__( 'Before', 'essential-addons-elementor' ) ] );
+
+        $this->add_control(
+            'eael_toggle_before_text',
+            [
+                'label'       => esc_html__( 'Label', 'essential-addons-elementor' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => 'Show Before',
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'condition'   => [
+                    'eael_toggle_content_type' => ['text', 'both'],
+                ],
+                'ai' => [
+                    'active' => true,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_toggle_before_icon',
+            [
+                'label'       => '',
+                'type'        => Controls_Manager::ICONS,
+                'default'     => [
+                    'value'   => 'fas fa-eye',
+                    'library' => 'fa-solid',
+                ],
+                'condition'   => [
+                    'eael_toggle_content_type' => ['icon', 'both'],
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+        $this->start_controls_tab( 'eael_image_comparison_toggle_after_tab', [ 'label' => esc_html__( 'After', 'essential-addons-elementor' ) ] );
+        
+        $this->add_control(
+            'eael_toggle_after_text',
+            [
+                'label'       => esc_html__( 'Label', 'essential-addons-elementor' ),
+                'type'        => Controls_Manager::TEXT,
+                'default'     => 'Show After',
+                'dynamic'     => [
+                    'active' => true,
+                ],
+                'condition'   => [
+                    'eael_toggle_content_type' => ['text', 'both'],
+                ],
+                'ai' => [
+                    'active' => true,
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_toggle_after_icon',
+            [
+                'label'       => '',
+                'type'        => Controls_Manager::ICONS,
+                'default'     => [
+                    'value'   => 'fas fa-eye-slash',
+                    'library' => 'fa-solid',
+                ],
+                'condition'   => [
+                    'eael_toggle_content_type' => ['icon', 'both'],
+                ],
+            ]
+        );
+
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
         $this->end_controls_section();
 
         $this->start_controls_section(
@@ -338,7 +628,7 @@ class Image_Comparison extends Widget_Base {
         );
 
         $this->add_group_control(
-            \Elementor\Group_Control_Background::get_type(),
+            Group_Control_Background::get_type(),
             [
                 'name'     => 'eael_img_cmp_overlay_background',
                 'label'    => __( 'Background', 'essential-addons-elementor' ),
@@ -768,6 +1058,226 @@ class Image_Comparison extends Widget_Base {
 
         $this->end_controls_section();
 
+        // Toggle Button Style Section
+        $this->start_controls_section(
+            'eael_toggle_button_style',
+            [
+                'label' => esc_html__( 'Toggle Button', 'essential-addons-elementor' ),
+                'tab'   => Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'eael_image_comp_interaction' => 'toggle',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Typography::get_type(),
+            [
+                'name'      => 'toggle_button_typography',
+                'label'     => esc_html__( 'Typography', 'essential-addons-elementor' ),
+                'selector'  => '{{WRAPPER}} .eael-img-comp-toggle-btns .eael-img-comp-toggle-btn .eael-img-comp-toggle-text',
+                'condition' => [
+                    'eael_toggle_content_type' => ['text', 'both'],
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'toggle_button_width',
+            [
+                'label'      => esc_html__( 'Width', 'essential-addons-elementor' ),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px', '%'],
+                'range'      => [
+                    'px' => [
+                        'min' => 50,
+                        'max' => 300,
+                    ],
+                    '%' => [
+                        'min' => 10,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .eael-img-comp-toggle-btns .eael-img-comp-toggle-btn' => 'width: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'toggle_button_height',
+            [
+                'label'      => esc_html__( 'Height', 'essential-addons-elementor' ),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => [
+                    'px' => [
+                        'min' => 30,
+                        'max' => 100,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .eael-img-comp-toggle-btns .eael-img-comp-toggle-btn' => 'height: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_responsive_control(
+            'toggle_button_padding',
+            [
+                'label'      => esc_html__( 'Padding', 'essential-addons-elementor' ),
+                'type'       => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', 'em', '%'],
+                'selectors'  => [
+                    '{{WRAPPER}} .eael-img-comp-toggle-btns' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'toggle_icon_size',
+            [
+                'label'      => esc_html__( 'Icon Size', 'essential-addons-elementor' ),
+                'type'       => Controls_Manager::SLIDER,
+                'size_units' => ['px'],
+                'range'      => [
+                    'px' => [
+                        'min' => 10,
+                        'max' => 50,
+                    ],
+                ],
+                'selectors'  => [
+                    '{{WRAPPER}} .eael-img-comp-toggle-btns .eael-img-comp-toggle-btn .eael-img-comp-toggle-icon:not(svg)' => 'font-size: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eael-img-comp-toggle-btns .eael-img-comp-toggle-btn svg.eael-img-comp-toggle-icon' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'eael_toggle_content_type' => ['icon', 'both'],
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'toggle_button_background',
+                'label'    => esc_html__( 'Background', 'essential-addons-elementor' ),
+                'types'    => ['classic', 'gradient'],
+                'exclude'  => [
+                    'image',
+                ],
+                'selector' => '{{WRAPPER}} .eael-img-comp-toggle-btns',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'toggle_button_border',
+                'selector' => '{{WRAPPER}} .eael-img-comp-toggle-btns',
+            ]
+        );
+
+        $this->add_control(
+            'toggle_button_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-img-comp-toggle-btns' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'toggle_button_switch_heading',
+            [
+                'label' => esc_html__( 'Active Switch', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::HEADING,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'toggle_button_switch_background',
+                'types' => [ 'classic', 'gradient' ],
+                'exclude'  => [
+                    'image',
+                ],
+                'selector' => '{{WRAPPER}} .eael-img-comp-toggle-btns::before',
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'toggle_button_switch_border',
+                'selector' => '{{WRAPPER}} .eael-img-comp-toggle-btns::before',
+            ]
+        );
+
+        $this->add_responsive_control(
+            'toggle_button_switch_border_radius',
+            [
+                'label' => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => [ 'px', '%', 'em', 'rem' ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-img-comp-toggle-btns::before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->start_controls_tabs( 'toggle_button_style_tabs' );
+        
+        $this->start_controls_tab(
+            'toggle_button_normal_tab',
+            [
+                'label' => esc_html__( 'Normal', 'essential-addons-elementor' ),
+            ]
+        );
+        
+        $this->add_control(
+            'toggle_button_text_color',
+            [
+                'label'     => esc_html__( 'Text Color', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eael-img-comp-wrapper .eael-img-comp-toggle-btns .eael-img-comp-toggle-text' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eael-img-comp-wrapper .eael-img-comp-toggle-btns .eael-img-comp-toggle-icon' => 'color: {{VALUE}};fill: {{VALUE}};',
+                ],
+            ]
+        );
+        
+        $this->end_controls_tab();
+        
+        $this->start_controls_tab(
+            'toggle_button_active_tab',
+            [
+                'label' => esc_html__( 'Active', 'essential-addons-elementor' ),
+            ]
+        );
+        
+        $this->add_control(
+            'toggle_button_text_color_active',
+            [
+                'label'     => esc_html__( 'Text Color', 'essential-addons-elementor' ),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .eael-img-comp-wrapper .eael-img-comp-toggle-btns .active .eael-img-comp-toggle-text' => 'color: {{VALUE}};',
+                    '{{WRAPPER}} .eael-img-comp-wrapper .eael-img-comp-toggle-btns .active .eael-img-comp-toggle-icon' => 'color: {{VALUE}};fill: {{VALUE}};',
+                ],
+            ]
+        );
+        
+        $this->end_controls_tab();
+        
+        $this->end_controls_tabs();
+
+        $this->end_controls_section();
+
     }
 
     protected function render() {
@@ -781,6 +1291,9 @@ class Image_Comparison extends Widget_Base {
         $eael_compar_before_image_url = wp_get_attachment_image_src( $before_image['id'], $eael_compar_image_size );
         $eael_compar_after_image_url = wp_get_attachment_image_src( $after_image['id'], $eael_compar_image_size );
 
+        // Get interaction mode with backward compatibility
+        $interaction_mode = $this->get_interaction_mode( $settings );
+
         $this->add_render_attribute(
             'wrapper',
             [
@@ -791,14 +1304,36 @@ class Image_Comparison extends Widget_Base {
                 'data-before_label' => $settings['before_image_label'],
                 'data-after_label'  => $settings['after_image_label'],
                 'data-overlay'      => $settings['eael_image_comp_overlay'],
-                'data-onhover'      => $settings['eael_image_comp_move'],
-                'data-onclick'      => $settings['eael_image_comp_click'],
+                'data-onhover'      => $interaction_mode['hover'] ? 'yes' : 'no',
+                'data-onclick'      => $interaction_mode['click'] ? 'yes' : 'no',
             ]
         );
-
+        echo '<div class="eael-img-comp-wrapper">';
+        if ( $interaction_mode['toggle'] ) {
+                $speed = $settings['eael_image_comp_step']['size'] ?? 10;
+                $speed = 50 - $speed;
+                $this->add_render_attribute( 'toggle-button', 'data-step', $speed );
+                $this->add_render_attribute( 'toggle-button', 'class', 'eael-img-comp-toggle-btns' );
+            ?>
+            <div <?php $this->print_render_attribute_string( 'toggle-button' ); ?>>
+                <button class="eael-img-comp-toggle-btn active" data-state="after">
+                    <?php if( $settings['eael_toggle_content_type'] === 'icon' || $settings['eael_toggle_content_type'] === 'both' ) { ?>
+                        <?php Icons_Manager::render_icon( $settings['eael_toggle_before_icon'], [ 'aria-hidden' => 'true', 'class' => 'eael-img-comp-toggle-icon' ] ); ?>
+                    <?php } ?>
+                    <span class="eael-img-comp-toggle-text"><?php echo esc_html( $settings['eael_toggle_before_text'] ); ?></span>
+                </button>
+                <button class="eael-img-comp-toggle-btn" data-state="before">
+                    <?php if( $settings['eael_toggle_content_type'] === 'icon' || $settings['eael_toggle_content_type'] === 'both' ) { ?>
+                        <?php Icons_Manager::render_icon( $settings['eael_toggle_after_icon'], [ 'aria-hidden' => 'true', 'class' => 'eael-img-comp-toggle-icon' ] ); ?>
+                    <?php } ?>
+                    <span class="eael-img-comp-toggle-text"><?php echo esc_html( $settings['eael_toggle_after_text'] ); ?></span>
+                </button>
+            </div>
+        <?php }
         echo '<div '; $this->print_render_attribute_string( 'wrapper' ); echo '>
 			<img class="eael-before-img" alt="' . esc_attr( $settings['before_image_alt'] ) . '" src="' . ( $eael_compar_before_image_url ? esc_url( $eael_compar_before_image_url[0] ) : esc_url( $before_image['url'] ) ) . '">
 			<img class="eael-after-img" alt="' . esc_attr( $settings['after_image_alt'] ) . '" src="' . ( $eael_compar_after_image_url ? esc_url( $eael_compar_after_image_url[0] ) : esc_url( $after_image['url'] ) ) . '">
         </div>';
+		echo '</div>';
     }
 }

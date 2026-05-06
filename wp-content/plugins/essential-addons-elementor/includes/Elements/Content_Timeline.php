@@ -347,7 +347,7 @@ class Content_Timeline extends Widget_Base
 				'default' => esc_html__('The Ultimate Addons For Elementor', 'essential-addons-elementor'),
 				'dynamic' => ['active' => true],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -370,7 +370,7 @@ class Content_Timeline extends Widget_Base
 				'dynamic' => ['active' => true],
 				'default' => esc_html__('Nov 09, 2017', 'essential-addons-elementor'),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -476,7 +476,7 @@ class Content_Timeline extends Widget_Base
 					'eael_show_custom_read_more' => '1',
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -1626,6 +1626,8 @@ class Content_Timeline extends Widget_Base
 				'selectors' => [
 					'{{WRAPPER}} .eael-content-timeline-content p' => 'color: {{VALUE}};',
 					'{{WRAPPER}} .eael-horizontal-timeline-item__card-inner p' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eael-content-timeline-content .eael-timeline-excerpt > *' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .eael-horizontal-timeline-item__card-inner .eael-timeline-excerpt > *' => 'color: {{VALUE}};',
 				]
 			]
 		);
@@ -1655,8 +1657,8 @@ class Content_Timeline extends Widget_Base
 				],
 				'default' => 'left',
 				'selectors' => [
-					'{{WRAPPER}} .eael-content-timeline-content' => 'text-align: {{VALUE}};',
-					'{{WRAPPER}} .eael-horizontal-timeline-item__card-inner' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eael-content-timeline-content .eael-timeline-excerpt' => 'text-align: {{VALUE}};',
+					'{{WRAPPER}} .eael-horizontal-timeline-item__card-inner .eael-timeline-excerpt' => 'text-align: {{VALUE}};',
 				],
 			]
 		);
@@ -1669,7 +1671,10 @@ class Content_Timeline extends Widget_Base
 				'global' => [
 					'default' => Global_Typography::TYPOGRAPHY_TEXT
 				],
-				'selector' => '{{WRAPPER}} .eael-content-timeline-content p, {{WRAPPER}} .eael-horizontal-timeline-item__card-inner p',
+				'selector' => '{{WRAPPER}} .eael-content-timeline-content p, 
+				{{WRAPPER}} .eael-horizontal-timeline-item__card-inner p,
+				{{WRAPPER}} .eael-content-timeline-content .eael-timeline-excerpt > *, 
+				{{WRAPPER}} .eael-horizontal-timeline-item__card-inner .eael-timeline-excerpt > *',
 			]
 		);
 
@@ -2167,7 +2172,7 @@ class Content_Timeline extends Widget_Base
 							}
 						endif;
 
-					elseif( 'acf' === $settings['eael_content_timeline_choose'] ) :
+					elseif( 'acf' === $settings['eael_content_timeline_choose'] && class_exists( 'ACF' ) ) :
 						if ( file_exists($template) && '' !== $settings[ 'eael_content_timeline_acf_repeater' ] ){
 							if( 'horizontal' === $template_layout ) {
 								include( $template );
@@ -2213,7 +2218,7 @@ class Content_Timeline extends Widget_Base
 			'title'               => get_the_title( $post_ID ),
 			'permalink'           => get_the_permalink( $post_ID ),
 			'date'                => get_the_date(),
-			'excerpt'             => empty( $settings['eael_excerpt_length'] ) ? '<p>' . strip_shortcodes( $excerpt ? $excerpt : $the_content ) . '</p>' : '<p>' . wp_trim_words( strip_shortcodes( $excerpt ? $excerpt : $the_content ), $settings['eael_excerpt_length'], $settings['excerpt_expanison_indicator'] ) . '</p>',
+			'excerpt'             => empty( $settings['eael_excerpt_length'] ) ? '<div>' . strip_shortcodes( $excerpt ? $excerpt : $the_content ) . '</div>' : '<div>' . wp_trim_words( strip_shortcodes( $excerpt ? $excerpt : $the_content ), $settings['eael_excerpt_length'], $settings['excerpt_expanison_indicator'] ) . '</div>',
 			'image'               => '',
 			'read_more_btn'       => '',
 			'nofollow'            => $settings['title_link_nofollow'] ? ' rel="nofollow"' : '',
@@ -2324,7 +2329,7 @@ class Content_Timeline extends Widget_Base
 			'title'          => isset( $settings[ $title_key ] ) && isset( $content[ $settings[ $title_key ] ] ) ? $content[ $settings[ $title_key ] ] : '',
 			'permalink'      => $url,
 			'date'           => isset( $settings[ $date_key ] ) && isset( $content[ $settings[ $date_key ] ] ) ? $content[ $settings[ $date_key ] ] : '',
-			'excerpt'        => $excerpt,
+			'excerpt'        =>  $excerpt,
 			'image'          => '',
 			'read_more_btn'  => '',
 			'nofollow'            => $settings['title_link_nofollow'] ? ' rel="nofollow"' : '',
@@ -2456,7 +2461,7 @@ class Content_Timeline extends Widget_Base
 								<?php 
 								$card_desc_html = '';
 								if ( 'yes' == $settings['eael_show_excerpt'] ) {
-									$card_desc_html .= $content['excerpt'];
+									$card_desc_html .= '<div class="eael-timeline-excerpt">' . $content['excerpt'] . '</div>';
 								}
 
 								$card_desc_html .= $content['read_more_btn'];

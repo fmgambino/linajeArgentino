@@ -443,7 +443,7 @@ class Woo_Product_Slider extends Widget_Base {
                     'eael_product_slider_excerpt' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -455,9 +455,9 @@ class Woo_Product_Slider extends Widget_Base {
                 'exclude'     => ['custom'],
                 'default'     => 'full',
                 'label_block' => true,
-                'condition' => [
-	                'eael_dynamic_template_layout!' => ['preset-2'],
-                ]
+                // 'condition' => [
+	            //     'eael_dynamic_template_layout!' => ['preset-2'],
+                // ]
             ]
         );
         
@@ -509,7 +509,7 @@ class Woo_Product_Slider extends Widget_Base {
 			    'default'   => __( 'Products Not Found', 'essential-addons-elementor' ),
 			    'separator' => 'before',
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 		    ]
 	    );
@@ -854,6 +854,20 @@ class Woo_Product_Slider extends Widget_Base {
             ],
         ]);
 
+        $wc_settings_url = admin_url( 'admin.php?page=wc-settings&tab=products&section=inventory' );
+        $this->add_control(
+			'eael_product_show_stockout',
+			[
+				'label'        => esc_html__( 'Out of Stock', 'essential-addons-for-elementor-lite' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'essential-addons-for-elementor-lite' ),
+				'label_off'    => esc_html__( 'Hide', 'essential-addons-for-elementor-lite' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+                'description'  => __( 'Uncheck the WooCommerce Settings <a href="' . $wc_settings_url . '" target="_blank">Out of stock visibility</a> option. This will not work otherwise' )
+			]
+		);
+
         $this->add_control(
             'product_type_logged_users', 
             [
@@ -878,15 +892,14 @@ class Woo_Product_Slider extends Widget_Base {
 		    $this->add_control(
 			    $taxonomy . '_ids',
 			    [
-				    'label' => $object->label,
-				    'type' => Controls_Manager::SELECT2,
+				    'label'       => $object->label,
+				    'type'        => Controls_Manager::SELECT2,
 				    'label_block' => true,
-				    'multiple' => true,
+				    'multiple'    => true,
 				    'object_type' => $taxonomy,
 				    'options' => wp_list_pluck(get_terms($taxonomy), 'name', 'term_id'),
                     'condition'       => [
-                        'eael_product_slider_product_filter!' => 'related-products',
-                        'eael_product_slider_product_filter!' => 'manual'
+                        'eael_product_slider_product_filter!' => ['related-products', 'manual']
                     ],
 			    ]
 		    );
@@ -993,7 +1006,7 @@ class Woo_Product_Slider extends Widget_Base {
 			    'type'        => Controls_Manager::TEXT,
                 'separator' => 'before',
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 		    ]
 	    );
@@ -1004,7 +1017,7 @@ class Woo_Product_Slider extends Widget_Base {
 			    'label'       => esc_html__( 'Stock Out Text', 'essential-addons-elementor' ),
 			    'type'        => Controls_Manager::TEXT,
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 		    ]
 	    );
@@ -3195,11 +3208,11 @@ class Woo_Product_Slider extends Widget_Base {
                 $no_products_found = empty( $user_ordered_products ) && 'purchased' === $product_purchase_type ? 1 : 0;
  
                 if ( ! empty( $user_ordered_products ) && 'purchased' === $product_purchase_type ){
-                    $args['post__in'] = $user_ordered_products;
+                    $args['include'] = $user_ordered_products;
                 }
 
                 if ( ! empty( $user_ordered_products ) && 'not-purchased' === $product_purchase_type ){
-                    $args['post__not_in'] = $user_ordered_products;
+                    $args['exclude'] = array_merge( $args['exclude'] ?? [], $user_ordered_products );
                 }
             }
         }
@@ -3212,17 +3225,32 @@ class Woo_Product_Slider extends Widget_Base {
 
                 $template = $this->get_template( $settings[ 'eael_dynamic_template_layout' ] );
                 if ( file_exists( $template ) ):
-	                $query = new \WP_Query( $args );
-	                if ( $query->have_posts() ):
+	                $wc_query = new \WC_Product_Query( $args );
+	                $products = $wc_query->get_products();
+
+	                // Handle WC_Product_Query results
+	                if ( is_object( $products ) && isset( $products->products ) ) {
+		                $product_objects = $products->products;
+		                $total = $products->total;
+		                $max_pages = $products->max_num_pages;
+	                } else {
+		                $product_objects = $products;
+		                $total = count( $products );
+		                $max_pages = 1;
+	                }
+
+	                if ( ! empty( $product_objects ) ):
                         echo '<div '; $this->print_render_attribute_string( 'eael-woo-product-slider-wrap' ); echo '>';
                             $settings['eael_page_id'] = get_the_ID();
-                            echo '<ul class="swiper-wrapper products">';
-                            while ( $query->have_posts() ) {
-                                $query->the_post();
+                            echo '<div class="swiper-wrapper products eael-product-slider-wrapper">';
+                            foreach ( $product_objects as $product ) {
+	                            global $post;
+	                            $post = get_post( $product->get_id() );
+	                            setup_postdata( $post );
                                 include( $template );
                             }
                             wp_reset_postdata();
-                            echo '</ul>';
+                            echo '</div>';
                             do_action( 'eael_woo_after_product_loop' );
                         echo '</div>';
 
@@ -3231,7 +3259,7 @@ class Woo_Product_Slider extends Widget_Base {
 		                 */
 
 		                if ($settings['image_dots'] === 'yes') {
-			                $this->render_image_dots($query);
+			                $this->render_image_dots($product_objects);
 		                } else {
 			                $this->render_dots();
 		                }
@@ -3264,7 +3292,7 @@ class Woo_Product_Slider extends Widget_Base {
         <?php }
     }
 
-	protected function render_image_dots($query)
+	protected function render_image_dots($product_objects)
 	{
 		$settings = $this->get_settings_for_display();
 
@@ -3295,13 +3323,16 @@ class Woo_Product_Slider extends Widget_Base {
             <div <?php $this->print_render_attribute_string('eael_gallery_pagination_wrapper'); ?>>
 
             <?php
-			if ( $query->have_posts() ) {
+			if ( ! empty( $product_objects ) ) {
 				echo '<div class="swiper-wrapper">';
-				while ( $query->have_posts() ) {
-					$query->the_post();
-					$image_arr = wp_get_attachment_image_src( get_post_thumbnail_id( get_the_ID() ),'full');
-					if(empty($image_arr)){
-						$image_arr[0] = wc_placeholder_img_src( 'full' );
+				foreach ( $product_objects as $product ) {
+					global $post;
+					$post = get_post( $product->get_id() );
+					setup_postdata( $post );
+
+					$image_arr = wp_get_attachment_image_src( get_post_thumbnail_id( $product->get_id() ),'full');
+					if ( empty( $image_arr ) ) {
+						$image_arr = [ wc_placeholder_img_src( 'full' ) ];
 					}
 
                     echo '<div class="swiper-slide">';
@@ -3350,7 +3381,7 @@ class Woo_Product_Slider extends Widget_Base {
     }
 
 	/**
-	 * Build proper query to fetch product data from wp query
+	 * Build proper query to fetch product data from WC_Product_Query
 	 * @return array
 	 */
     public function product_query_builder(){
@@ -3360,66 +3391,53 @@ class Woo_Product_Slider extends Widget_Base {
 	    $order_by                     = $settings[ 'orderby' ];
 	    $filter                        = $settings[ 'eael_product_slider_product_filter' ];
 	    $args                         = [
-		    'post_type'      => 'product',
-		    'post_status'    => array( 'publish', 'pending', 'future' ),
-		    'posts_per_page' => $settings[ 'eael_product_slider_products_count' ] ?: 4,
-		    //'order'          => $settings[ 'order' ],
+		    'status'         => array( 'publish', 'pending', 'future' ),
+		    'limit'          => $settings[ 'eael_product_slider_products_count' ] ?: 4,
 		    'offset'         => $settings[ 'product_offset' ],
-            'post__not_in'   => array( get_the_ID() ),
-		    'tax_query'      => [
-			    'relation' => 'AND',
-			    [
-				    'taxonomy' => 'product_visibility',
-				    'field'     => 'name',
-				    'terms'    => [ 'exclude-from-search', 'exclude-from-catalog' ],
-				    'operator' => 'NOT IN',
-			    ],
-		    ],
+            'exclude'        => array( get_the_ID() ),
+		    'visibility'     => 'visible',
+		    'paginate'       => true,
+		    'return'         => 'objects',
 	    ];
 
 
 
 	    if ( $filter == 'featured-products' ) {
-		    $count                         = isset( $args[ 'tax_query' ] ) ? count( $args[ 'tax_query' ] ) : 0;
-		    $args[ 'tax_query' ][ $count ] =
-			    [
-				    'taxonomy' => 'product_visibility',
-				    'field'     => 'name',
-				    'terms'    => 'featured',
-			    ];
+		    $args[ 'featured' ] = true;
 	    }
 
 	    if ( $filter == 'best-selling-products' ) {
-		    $args[ 'meta_key' ] = 'total_sales';
-		    $args[ 'orderby' ]['meta_value_num']  =  $settings[ 'order' ];
+		    $args[ 'orderby' ] = 'total_sales';
+		    $args[ 'order' ] = $settings[ 'order' ];
 	    }
 
 	    if ( $filter == 'top-products' ) {
-		    $args[ 'meta_key' ] = '_wc_average_rating';
-		    $args[ 'orderby' ]['meta_value_num']  =  $settings[ 'order' ];
+		    $args[ 'orderby' ] = 'average_rating';
+		    $args[ 'order' ] = $settings[ 'order' ];
 	    }
 
-	    if ( $order_by == '_price' || $order_by == '_sku' ) {
-		    $args[ 'orderby' ]['meta_value_num']  = $settings[ 'order' ];
-		    $args[ 'meta_key' ] = $order_by;
+	    if ( $order_by == '_price' ) {
+		    $args[ 'orderby' ] = 'price';
+		    $args[ 'order' ] = $settings[ 'order' ];
+	    } elseif ( $order_by == '_sku' ) {
+		    $args[ 'orderby' ] = 'sku';
+		    $args[ 'order' ] = $settings[ 'order' ];
 	    } else {
-		    $args[ 'orderby' ][$order_by] = $settings[ 'order' ];
+		    $args[ 'orderby' ] = $order_by;
+		    $args[ 'order' ] = $settings[ 'order' ];
 	    }
 
-	    if ( get_option( 'woocommerce_hide_out_of_stock_items' ) == 'yes' ) {
-		    $args[ 'meta_query' ]   = [ 'relation' => 'AND' ];
-		    $args[ 'meta_query' ][] = [
-			    'key'   => '_stock_status',
-			    'value' => 'instock'
-		    ];
+	    if ( get_option( 'woocommerce_hide_out_of_stock_items' ) == 'yes' || 'yes' !== $settings['eael_product_show_stockout'] ) {
+		    $args[ 'stock_status' ] = 'instock';
 	    }
 
 	    if ( $filter == 'sale-products' ) {
-			$args['post__in']  = array_merge( array( 0 ), wc_get_product_ids_on_sale() );
+		    $sale_ids = wc_get_product_ids_on_sale();
+		    $args['include'] = !empty( $sale_ids ) ? $sale_ids : [ 0 ];
 	    }
         
         if ( $filter == 'manual' ) {
-            $args['post__in'] = ! empty( $settings['eael_product_slider_products_in'] ) ? $settings['eael_product_slider_products_in'] : [ 0 ];
+            $args['include'] = ! empty( $settings['eael_product_slider_products_in'] ) ? $settings['eael_product_slider_products_in'] : [ 0 ];
         }
 
         if ( $filter == 'related-products' ) {
@@ -3444,7 +3462,7 @@ class Woo_Product_Slider extends Widget_Base {
 	    }
 
 	    $taxonomies      = get_taxonomies( [ 'object_type' => [ 'product' ] ], 'objects' );
-	    $tax_query_count = isset( $args[ 'meta_query' ] ) ? count( $args[ 'meta_query' ] ) : 0;
+	    $tax_query_count = isset( $args[ 'tax_query' ] ) ? count( $args[ 'tax_query' ] ) : 0;
 	    foreach ( $taxonomies as $object ) {
 		    $setting_key = $object->name . '_ids';
 		    if ( !empty( $settings[ $setting_key ] ) ) {

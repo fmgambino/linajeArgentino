@@ -412,21 +412,25 @@ class Testimonial_Slider extends Widget_Base
 						'title' => esc_html__('Classic', 'essential-addons-elementor'),
 						'image' => $image_path . 'classic-style.png'
 					],
-					'middle-style' => [
-						'title' => esc_html__('Content | Icon/Image | Bio', 'essential-addons-elementor'),
-						'image' => $image_path . 'middle-style.png'
-					],
-					'icon-img-left-content' => [
-						'title' => esc_html__('Icon/Image | Content', 'essential-addons-elementor'),
+					'simple-layout' => [
+						'title' => esc_html__('Simple Layout', 'essential-addons-elementor'),
 						'image' => $image_path . 'icon-img-left-content.png'
 					],
 					'icon-img-right-content' => [
 						'title' => esc_html__('Content | Icon/Image', 'essential-addons-elementor'),
 						'image' => $image_path . 'icon-img-right-content.png'
 					],
+					'middle-style' => [
+						'title' => esc_html__('Content | Icon/Image | Bio', 'essential-addons-elementor'),
+						'image' => $image_path . 'middle-style.png'
+					],
 					'content-top-icon-title-inline' => [
 						'title' => esc_html__('Content Top | Icon Title Inline', 'essential-addons-elementor'),
 						'image' => $image_path . 'content-top-icon-title-inline.png'
+					],
+					'icon-img-left-content' => [
+						'title' => esc_html__('Icon/Image | Content', 'essential-addons-elementor'),
+						'image' => $image_path . 'icon-img-left-content.png'
 					],
 					'content-bottom-icon-title-inline' => [
 						'title' => esc_html__('Content Bottom | Icon Title Inline', 'essential-addons-elementor'),
@@ -441,9 +445,44 @@ class Testimonial_Slider extends Widget_Base
 		);
 
 		$this->add_control(
+			'eael_testimonial_rating_position',
+			[
+				'label'   => esc_html__( 'Rating Position', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => [
+					'default' => [
+						'title' => esc_html__( 'Default', 'essential-addons-elementor' ),
+						'icon' => 'eicon-v-align-bottom',
+					],
+					'top' => [
+						'title' => esc_html__( 'Top', 'essential-addons-elementor' ),
+						'icon' => 'eicon-v-align-top',
+					],
+				],
+				'default'   => 'default',
+				'toggle'    => false,
+				'condition' => [
+					'eael_testimonial_style' => 'content-top-icon-title-inline'
+				]
+			]
+		);
+
+		$this->add_control(
+			'eael_testimonial_show_quote',
+			[
+				'label'        => esc_html__( 'Quote Icon', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'essential-addons-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+		$this->add_control(
 			'eael_testimonial_read_more_heading',
 			[
-				'label'     => esc_html__( 'Read More Text', 'textdomain' ),
+				'label'     => esc_html__( 'Read More Text', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -465,7 +504,7 @@ class Testimonial_Slider extends Widget_Base
 			[
 				'label'     => esc_html__( 'Text', 'essential-addons-elementor' ),
 				'type'      => Controls_Manager::TEXT,
-				'ai' 		=> [ 'active' => false ],
+				'ai' 		=> [ 'active' => true ],
 				'default'   => esc_html__( 'Read More', 'essential-addons-elementor' ),
 				'condition' => [
 					'eael_testimonial_enable_read_more' => 'yes'
@@ -495,7 +534,7 @@ class Testimonial_Slider extends Widget_Base
 					'eael_testimonial_enable_read_more' => 'yes'
 				],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -547,7 +586,7 @@ class Testimonial_Slider extends Widget_Base
 				'default' => esc_html__( 'John Doe', 'essential-addons-elementor' ),
 				'dynamic' => [ 'active' => true ],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -561,7 +600,7 @@ class Testimonial_Slider extends Widget_Base
 				'default' => esc_html__( 'Codetic', 'essential-addons-elementor' ),
 				'dynamic' => [ 'active' => true ],
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -613,9 +652,15 @@ class Testimonial_Slider extends Widget_Base
 				'default' => [
 					[
 						'eael_testimonial_name' => 'John Doe',
+						'eael_testimonial_company_title' => 'Codetic',
 					],
 					[
-						'eael_testimonial_name' => 'Jane Doe',
+						'eael_testimonial_name' => 'John Doe',
+						'eael_testimonial_company_title' => 'Codetic',
+					],
+					[
+						'eael_testimonial_name' => 'John Doe',
+						'eael_testimonial_company_title' => 'Codetic',
 					],
 
 				],
@@ -669,23 +714,10 @@ class Testimonial_Slider extends Widget_Base
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
-				'name'      => 'eael_testimonial_gradient_background',
-				'label'     => __('Gradient Background', 'essential-addons-elementor'),
-				'types'     => ['classic', 'gradient'],
-				'selector'  => '{{WRAPPER}} .eael-testimonial-item  .eael-testimonial-item-inner',
-				'condition' => [
-					'eael_testimonial_is_gradient_background' => 'yes'
-				]
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			[
-				'name'           => 'eael_testimonial_item_hover_background',
+				'name'           => 'eael_testimonial_item_background_hover',
 				'label'          => __('Background', 'essential-addons-elementor'),
 				'types'          => ['classic', 'gradient'],
-				'selector'       => '{{WRAPPER}} .eael-testimonial-item .eael-testimonial-item-inner: hover',
+				'selector'       => '{{WRAPPER}} .eael-testimonial-item .eael-testimonial-item-inner:hover',
 				'separator'      => 'before',
 				'fields_options' => [
 					'background' => [
@@ -701,7 +733,10 @@ class Testimonial_Slider extends Widget_Base
 				'label'   => esc_html__('User & Company line break', 'essential-addons-elementor'),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => '',
-				'separator' => 'before'
+				'separator' => 'before',
+				'condition' => [
+					'eael_testimonial_style!' => 'simple-layout',
+				]
 			]
 		);
 
@@ -729,7 +764,10 @@ class Testimonial_Slider extends Widget_Base
 						'icon' => 'eicon-text-align-right',
 					],
 				],
-				'default' => 'eael-testimonial-align-left'
+				'default' => 'eael-testimonial-align-left',
+				'condition' => [
+					'eael_testimonial_style!' => 'simple-layout',
+				]			
 			]
 		);
 
@@ -764,6 +802,23 @@ class Testimonial_Slider extends Widget_Base
 				'name' => 'eael_testimonial_border',
 				'label' => esc_html__('Border', 'essential-addons-elementor'),
 				'selector' => '{{WRAPPER}} .eael-testimonial-item .eael-testimonial-item-inner',
+				'fields_options' => [
+					'border' => [
+						'default' => 'solid',
+					],
+					'width' => [
+						'default' => [
+							'top' => '1',
+							'right' => '1',
+							'bottom' => '1',
+							'left' => '1',
+							'isLinked' => false,
+						],
+					],
+					'color' => [
+						'default' => '#eee',
+					],
+				],
 			]
 		);
 
@@ -796,6 +851,15 @@ class Testimonial_Slider extends Widget_Base
 			[
 				'label' => esc_html__('Image', 'essential-addons-elementor'),
 				'tab' => Controls_Manager::TAB_STYLE
+			]
+		);
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name' => 'eael_testimonial_item_hover_background',
+				'label' => __('Background', 'essential-addons-elementor'),
+				'types' => ['classic', 'gradient'],
+				'selector' => '{{WRAPPER}} .eael-testimonial-item:hover',
 			]
 		);
 
@@ -1029,6 +1093,48 @@ class Testimonial_Slider extends Widget_Base
 		);
 
 		$this->add_control(
+			'eael_testimonial_user_meta_heading',
+			[
+				'label' => __('User Meta', 'essential-addons-elementor'),
+				'type' => Controls_Manager::HEADING,
+				'separator' => 'before',
+				'condition' => [
+					'eael_testimonial_style' => [ 'content-top-icon-title-inline', 'content-bottom-icon-title-inline' ],
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'eael_testimonial_user_meta_width',
+			[
+				'label' => esc_html__( 'Width', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::SLIDER,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'max' => 1000,
+						'step' => 5,
+					],
+					'%' => [
+						'min' => 0,
+						'max' => 100,
+					],
+				],
+				'default' => [
+					'unit' => '%',
+					'size' => 40,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .testimonial-inline-style' => 'width: {{SIZE}}{{UNIT}};',
+				],
+				'condition' => [
+					'eael_testimonial_style' => [ 'content-top-icon-title-inline', 'content-bottom-icon-title-inline' ],
+				],
+			]
+		);
+
+		$this->add_control(
 			'eael_testimonial_description_heading',
 			[
 				'label' => __('Description', 'essential-addons-elementor'),
@@ -1061,6 +1167,16 @@ class Testimonial_Slider extends Widget_Base
 		);
 
 		$this->add_control(
+			'eael_testimonial_item_description_auto_height',
+			[
+				'label' => esc_html__( 'Auto Height', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default' => 'no',
+			]
+		);
+
+		$this->add_responsive_control(
 			'eael_testimonial_item_description_height',
 			[
 				'label' => esc_html__( 'Height', 'essential-addons-elementor'),
@@ -1070,6 +1186,12 @@ class Testimonial_Slider extends Widget_Base
 					'px' => [ 'max' => 500 ],
 					'%'	=> [ 'max'	=> 100 ]
 				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-testimonial-content' => 'height: {{SIZE}}{{UNIT}};',
+				],
+				'condition' => [
+					'eael_testimonial_item_description_auto_height!' => 'yes',
+				],
 			]
 		);
 
@@ -1078,6 +1200,25 @@ class Testimonial_Slider extends Widget_Base
 			[
 				'name' => 'eael_testimonial_description_typography',
 				'selector' => '{{WRAPPER}} .eael-testimonial-content .eael-testimonial-text',
+			]
+		);
+
+		$this->add_responsive_control(
+			'eael_testimonial_description_padding',
+			[
+				'label' => esc_html__( 'Padding', 'essential-addons-elementor' ),
+				'type' => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em', 'rem' ],
+				'default' => [
+					'top'    => 0,
+					'right'  => 0,
+					'bottom' => 0,
+					'left'   => 0,
+					'unit'   => 'px',
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-testimonial-content .eael-testimonial-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
 			]
 		);
 
@@ -1615,6 +1756,10 @@ class Testimonial_Slider extends Widget_Base
 						'step'  => 1,
 					],
 				],
+				'default'  => [
+					'unit' => 'px',
+					'size' => 12,
+				],
 				'size_units'            => '',
 				'selectors'             => [
 					'{{WRAPPER}} .swiper-container-wrap .swiper-pagination-bullet' => 'height: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}',
@@ -1891,6 +2036,7 @@ class Testimonial_Slider extends Widget_Base
         <p class="eael-testimonial-user" <?php if (!empty($settings['eael_testimonial_user_display_block'])) : ?> style="display: block; float: none;" <?php endif; ?>><?php echo wp_kses( $item['eael_testimonial_name'], HelperClass::eael_allowed_tags() ); ?></p>
         <p class="eael-testimonial-user-company"><?php echo wp_kses( $item['eael_testimonial_company_title'], HelperClass::eael_allowed_tags() ); ?></p>
 		<?php
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo ob_get_clean();
 	}
 
@@ -1901,7 +2047,7 @@ class Testimonial_Slider extends Widget_Base
 		ob_start();
 		?>
         <div class="eael-testimonial-image">
-			<?php if ('default-style' == $settings['eael_testimonial_style']) : ?>
+			<?php if ('default-style' === $settings['eael_testimonial_style'] ) : ?>
                 <span class="eael-testimonial-quote"></span>
 			<?php endif; ?>
             <figure>
@@ -1909,6 +2055,7 @@ class Testimonial_Slider extends Widget_Base
             </figure>
         </div>
 		<?php
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo ob_get_clean();
 	}
 
@@ -1925,6 +2072,7 @@ class Testimonial_Slider extends Widget_Base
             <li><i class="fa fa-star" aria-hidden="true"></i></li>
         </ul>
 		<?php
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo ob_get_clean();
 	}
 
@@ -1942,6 +2090,8 @@ class Testimonial_Slider extends Widget_Base
 
 	protected function _render_quote()
 	{
+		$show_quote = $this->get_settings_for_display( 'eael_testimonial_show_quote' );
+		if ( 'yes' !== $show_quote ) return;
 		echo '<span class="eael-testimonial-quote"></span>';
 	}
 
@@ -2066,147 +2216,156 @@ class Testimonial_Slider extends Widget_Base
 					foreach ($settings['eael_testimonial_slider_item'] as $item) :
 						$this->add_render_attribute('testimonial-content-wrapper' . $i, [
 							'class' => ['eael-testimonial-content', $item['eael_testimonial_rating_number']],
-							'style' => ($item['eael_testimonial_enable_avatar'] == '' ? 'width: 100%;' : '') . (!empty($description_height) ? ' height: ' . $description_height['size'] . $description_height['unit'] . ';'  : ''),
+							'style' => ($item['eael_testimonial_enable_avatar'] == '' ? 'width: 100%;' : ''),
 						]);
 
 						$this->add_render_attribute('testimonial-slide' . $i, [
 							'class' => ['eael-testimonial-item', 'clearfix', 'swiper-slide', $testimonial_classes]
 						]);
-						?>
-
-
-						<?php if ('classic-style' == $settings['eael_testimonial_style']) { ?>
-                        <div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
-                            <div class="eael-testimonial-item-inner clearfix">
-                                <div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
-									<?php $this->_render_quote(); ?>
-                                    <div class="testimonial-classic-style-content">
+						if ('classic-style' == $settings['eael_testimonial_style']) { ?>
+							<div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
+								<div class="eael-testimonial-item-inner clearfix">
+									<div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
+										<?php $this->_render_quote(); ?>
+										<div class="testimonial-classic-style-content">
+											<?php
+											$this->_render_user_description($item, $settings);
+											$this->_render_user_ratings($item);
+											$this->_render_user_meta($item);
+											?>
+										</div>
+										<?php $this->_render_user_avatar($item); ?>
+									</div>
+								</div>
+							</div>
+							<?php 
+						} else if ('middle-style' == $settings['eael_testimonial_style']) { ?>
+							<div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
+								<div class="eael-testimonial-item-inner clearfix">
+									<div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
 										<?php
+										$this->_render_quote();
+										$this->_render_user_description($item, $settings);
+										?>
+										<?php $this->_render_user_avatar($item); ?>
+										<div class="middle-style-content">
+											<?php
+											$this->_render_user_ratings($item);
+											$this->_render_user_meta($item);
+											?>
+										</div>
+									</div>
+								</div>
+							</div>
+							<?php 
+						} else if ('icon-img-left-content' == $settings['eael_testimonial_style']) { ?>
+							<div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
+								<div class="eael-testimonial-item-inner clearfix">
+									<?php $this->_render_user_avatar($item); ?>
+									<div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
+										<?php
+										$this->_render_quote();
 										$this->_render_user_description($item, $settings);
 										$this->_render_user_ratings($item);
 										$this->_render_user_meta($item);
 										?>
-                                    </div>
-									<?php $this->_render_user_avatar($item); ?>
-                                </div>
-                            </div>
-                        </div>
-					<?php } ?>
-
-						<?php if ('middle-style' == $settings['eael_testimonial_style']) { ?>
-                        <div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
-                            <div class="eael-testimonial-item-inner clearfix">
-                                <div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
-									<?php
-									$this->_render_quote();
-									$this->_render_user_description($item, $settings);
-									?>
-									<?php $this->_render_user_avatar($item); ?>
-                                    <div class="middle-style-content">
+									</div>
+								</div>
+							</div>
+							<?php 
+						} else if ('icon-img-right-content' == $settings['eael_testimonial_style']) { ?>
+							<div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
+								<div class="eael-testimonial-item-inner clearfix">
+									<div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
 										<?php
-										$this->_render_user_ratings($item);
-										$this->_render_user_meta($item);
-										?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-					<?php } ?>
-
-						<?php if ('icon-img-left-content' == $settings['eael_testimonial_style']) { ?>
-                        <div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
-                            <div class="eael-testimonial-item-inner clearfix">
-								<?php $this->_render_user_avatar($item); ?>
-                                <div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
-									<?php
-									$this->_render_quote();
-									$this->_render_user_description($item, $settings);
-									$this->_render_user_ratings($item);
-									$this->_render_user_meta($item);
-									?>
-                                </div>
-                            </div>
-                        </div>
-					<?php } ?>
-
-						<?php if ('icon-img-right-content' == $settings['eael_testimonial_style']) { ?>
-                        <div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
-                            <div class="eael-testimonial-item-inner clearfix">
-                                <div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
-									<?php
-									$this->_render_quote();
-									$this->_render_user_description($item, $settings);
-									$this->_render_user_ratings($item);
-									$this->_render_user_meta($item);
-									?>
-                                </div>
-								<?php $this->_render_user_avatar($item); ?>
-                            </div>
-                        </div>
-					<?php } ?>
-
-
-						<?php if ('content-top-icon-title-inline' == $settings['eael_testimonial_style']) { ?>
-                        <div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
-                            <div class="eael-testimonial-item-inner clearfix">
-                                <div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
-									<?php
-									$this->_render_quote();
-									$this->_render_user_description($item, $settings);
-									?>
-                                    <div class="testimonial-inline-style">
-										<?php
-										$this->_render_user_avatar($item);
-										$this->_render_user_meta($item);
-										$this->_render_user_ratings($item);
-										?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-					<?php } ?>
-
-						<?php if ('content-bottom-icon-title-inline' == $settings['eael_testimonial_style']) { ?>
-                        <div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
-                            <div class="eael-testimonial-item-inner clearfix">
-                                <div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
-                                    <div class="testimonial-inline-style">
-										<?php
-										$this->_render_user_avatar($item);
-										$this->_render_user_meta($item);
-										$this->_render_user_ratings($item);
-										?>
-                                    </div>
-									<?php
-									$this->_render_quote();
-									$this->_render_user_description($item, $settings);
-									?>
-                                </div>
-                            </div>
-                        </div>
-					<?php } ?>
-
-
-						<?php if ('default-style' == $settings['eael_testimonial_style']) { ?>
-                        <div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
-                            <div class="eael-testimonial-item-inner clearfix">
-								<?php $this->_render_user_avatar($item); ?>
-                                <div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
-									<?php //$this->_render_quote();
-									?>
-                                    <div class="default-style-testimonial-content">
-										<?php
+										$this->_render_quote();
 										$this->_render_user_description($item, $settings);
 										$this->_render_user_ratings($item);
 										$this->_render_user_meta($item);
 										?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-					<?php } ?>
-
-						<?php $i++;
+									</div>
+									<?php $this->_render_user_avatar($item); ?>
+								</div>
+							</div>
+							<?php 
+						} else if ('content-top-icon-title-inline' == $settings['eael_testimonial_style']) { ?>
+							<div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
+								<div class="eael-testimonial-item-inner clearfix">
+									<div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
+										<?php
+										if ( 'top' === $settings['eael_testimonial_rating_position'] ) {
+											$this->_render_user_ratings($item);
+										}
+										$this->_render_quote();
+										$this->_render_user_description($item, $settings);
+										?>
+										<div class="testimonial-inline-style">
+											<?php
+											$this->_render_user_avatar($item);
+											$this->_render_user_meta($item);
+											if ( 'default' === $settings['eael_testimonial_rating_position'] ) {
+												$this->_render_user_ratings($item);
+											}
+											?>
+										</div>
+									</div>
+								</div>
+							</div>
+							<?php 
+						} else if ('content-bottom-icon-title-inline' == $settings['eael_testimonial_style']) { ?>
+							<div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
+								<div class="eael-testimonial-item-inner clearfix">
+									<div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
+										<div class="testimonial-inline-style">
+											<?php
+											$this->_render_user_avatar($item);
+											$this->_render_user_meta($item);
+											$this->_render_user_ratings($item);
+											?>
+										</div>
+										<?php
+										$this->_render_quote();
+										$this->_render_user_description($item, $settings);
+										?>
+									</div>
+								</div>
+							</div>
+							<?php 
+						} else if ('default-style' == $settings['eael_testimonial_style']) { ?>
+							<div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
+								<div class="eael-testimonial-item-inner clearfix">
+									<?php $this->_render_user_avatar($item); ?>
+									<div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
+										<?php //$this->_render_quote();
+										?>
+										<div class="default-style-testimonial-content">
+											<?php
+											$this->_render_user_description($item, $settings);
+											$this->_render_user_ratings($item);
+											$this->_render_user_meta($item);
+											?>
+										</div>
+									</div>
+								</div>
+							</div>
+						<?php 
+						} else if ('simple-layout' == $settings['eael_testimonial_style']) { ?>
+							<div <?php $this->print_render_attribute_string('testimonial-slide' . $i); ?>>
+								<div class="eael-testimonial-item-inner clearfix">
+									<?php $this->_render_user_avatar( $item ); ?>
+									<div <?php $this->print_render_attribute_string('testimonial-content-wrapper' . $i); ?>>
+										<div class="eael-testimonial-content">
+											<h3 class="eael-testimonial-user"><?php echo wp_kses( $item['eael_testimonial_name'], HelperClass::eael_allowed_tags() ); ?></h3>
+											<p class="eael-testimonial-user-company"><?php echo wp_kses( $item['eael_testimonial_company_title'], HelperClass::eael_allowed_tags() ); ?></p>
+											<?php $this->_render_user_ratings($item); ?>
+											<?php $this->_render_user_description($item, $settings); ?>
+											<?php $this->_render_quote(); ?>
+										</div>
+									</div>
+								</div>
+							</div>
+						<?php }
+						$i++;
 					endforeach; ?>
                 </div>
 				<?php

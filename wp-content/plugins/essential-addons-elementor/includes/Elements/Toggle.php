@@ -10,6 +10,7 @@ use \Elementor\Utils;
 use \Elementor\Widget_Base;
 use \Elementor\Plugin;
 use \Elementor\Control_Media;
+use Elementor\Icons_Manager;
 
 use \Essential_Addons_Elementor\Classes\Helper;
 
@@ -67,7 +68,10 @@ class Toggle extends Widget_Base {
             'switcher',
             'ea switcher',
             'ea',
-            'essential addons'
+            'essential addons',
+            'Liquid Glass Effect',
+            'Glassmorphism',
+            'Frost Effect',
         ];
     }
 
@@ -76,8 +80,14 @@ class Toggle extends Widget_Base {
             return false;
         }
 
-		$primary_content_type   = $this->get_settings('primary_content_type');
-		$secondary_content_type = $this->get_settings('secondary_content_type');
+        $settings = $this->get_data( 'settings' );
+
+        if ( empty( $settings ) || ! is_array( $settings ) ) {
+            return false;
+        }
+
+		$primary_content_type   = sanitize_text_field( $settings['primary_content_type'] ) ?? '';
+		$secondary_content_type = sanitize_text_field( $settings['secondary_content_type'] ) ?? '';
 		$is_dynamic_content = 'template' === $primary_content_type || 'template' === $secondary_content_type;
 
         return $is_dynamic_content;
@@ -112,6 +122,44 @@ class Toggle extends Widget_Base {
      */
     protected function register_controls() {
         
+        /**       General Settings     */
+        $this->start_controls_section(
+            'eael_toggle_general_settings',
+            [
+                'label' => esc_html__( 'General Settings', 'essential-addons-elementor' ),
+                'tab'   => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $image_dir_url = EAEL_PRO_PLUGIN_URL . 'assets/admin/images/layout-previews/toggle-';
+        $this->add_control(
+			'eael_toggle_effects_style',
+			[
+				'label'   => esc_html__( 'Effects Style', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'default' => 'default',
+                'options'     => [
+					'default' => [
+						'title' => esc_html__( 'Default', 'essential-addons-elementor' ),
+						'image'  => $image_dir_url . 'default.png',
+					],
+					'glossy' => [
+						'title' => esc_html__( 'Liquid Glass', 'essential-addons-elementor' ),
+						'image'  => $image_dir_url . 'glossy.png',
+					],
+					'grasshopper' => [
+						'title' => esc_html__( 'Crystalmorphism', 'essential-addons-elementor' ),
+						'image'  => $image_dir_url . 'grasshopper.png',
+					],
+				],
+				'label_block' => true,
+                'toggle'      => false,
+                'image_choose'=> true,
+			]
+		);
+
+        $this->end_controls_section();
+
         /*-----------------------------------------------------------------------------------*/
         /*	CONTENT TAB
         /*-----------------------------------------------------------------------------------*/
@@ -132,9 +180,9 @@ class Toggle extends Widget_Base {
                 'label'                 => __( 'Label', 'essential-addons-elementor' ),
                 'type'                  => Controls_Manager::TEXT,
                 'dynamic'	            => [ 'active' => true ],
-                'default'               => __( 'Annual', 'essential-addons-elementor' ),
+                'default'               => __( 'Light', 'essential-addons-elementor' ),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -214,9 +262,9 @@ class Toggle extends Widget_Base {
                 'label'                 => __( 'Label', 'essential-addons-elementor' ),
                 'type'                  => Controls_Manager::TEXT,
                 'dynamic'	            => [ 'active' => true ],
-                'default'               => __( 'Lifetime', 'essential-addons-elementor' ),
+                'default'               => __( 'Dark', 'essential-addons-elementor' ),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -288,6 +336,9 @@ class Toggle extends Widget_Base {
             [
                 'label'             => __( 'Switch', 'essential-addons-elementor' ),
                 'tab'               => Controls_Manager::TAB_STYLE,
+                'condition'         => [
+                    'eael_toggle_effects_style' => 'default',
+                ],
             ]
         );
         
@@ -528,7 +579,17 @@ class Toggle extends Widget_Base {
         );
         
         $this->end_controls_section();
-        
+
+        /**
+         * Style Tab: Switch (Grasshopper)
+         */
+        $this->eael_grasshopper_toggle_switch_style();
+
+        /**
+         * Style Tab: Switch (Glossy)
+         */
+        $this->eael_glossy_toggle_switch_style();
+
         /**
          * Style Tab: Label
          */
@@ -734,6 +795,796 @@ class Toggle extends Widget_Base {
         $this->end_controls_section();
         
     }
+
+    // Common useable functions
+    public function eael_toggle_icon_controller( $control_id, $condiiton ) {
+        $this->add_control(
+			$control_id,
+			[
+				'label'   => esc_html__( 'Icon', 'essential-addons-elementor' ),
+				'type'    => Controls_Manager::ICONS,
+                'condition' => [
+					$condiiton => 'yes',
+				],
+			]
+		);
+    }
+
+    // Grasshopper Toggle Switch Style
+    public function eael_grasshopper_toggle_switch_style() {
+        $this->start_controls_section(
+            'eael_grasshopper_toggle_switch_style',
+            [
+                'label'             => __( 'Switch', 'essential-addons-elementor' ),
+                'tab'               => Controls_Manager::TAB_STYLE,
+                'condition'         => [
+                    'eael_toggle_effects_style' => 'grasshopper',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_grasshopper_toggle_switch_alignment',
+            [
+                'label'                 => __( 'Alignment', 'essential-addons-elementor' ),
+                'type'                  => Controls_Manager::CHOOSE,
+                'default'               => 'center',
+                'options'               => [
+                    'left'          => [
+                        'title'     => __( 'Left', 'essential-addons-elementor' ),
+                        'icon'      => 'eicon-h-align-left',
+                    ],
+                    'center'        => [
+                        'title'     => __( 'Center', 'essential-addons-elementor' ),
+                        'icon'      => 'eicon-h-align-center',
+                    ],
+                    'right'         => [
+                        'title'     => __( 'Right', 'essential-addons-elementor' ),
+                        'icon'      => 'eicon-h-align-right',
+                    ],
+                ],
+                'prefix_class'          => 'eael-toggle-',
+                'frontend_available'    => true,
+            ]
+        );
+
+        $this->add_control(
+			'eael_grasshopper_toggle_bg_color',
+			[
+				'label'     => esc_html__( 'Background Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default' => '#80808087',
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+
+        $this->add_control(
+			'eael_grasshopper_toggle_backdrop',
+			[
+				'label' => esc_html__( 'Backdrop Filter', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 50,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 2,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}) url(#switcher);',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_grasshopper_toggle_width',
+			[
+				'label'      => esc_html__( 'Width', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 1000,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 210,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_grasshopper_toggle_height',
+			[
+				'label'      => esc_html__( 'Height', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 67,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch' => 'height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eael-toggle-flip-switch .eael-card-face' => 'height: {{SIZE}}{{UNIT}};',
+                    
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+            'eael_grasshopper_toggle_switch_gap',
+            [
+                'label'     => __( 'Margin Bottom', 'essential-addons-elementor' ),
+                'type'      => Controls_Manager::SLIDER,
+                'default'   => [
+                    'size' => 20,
+                    'unit' => 'px',
+                ],
+                'size_units' => [ 'px', '%' ],
+                'range'      => [
+                    'px' => [
+                        'max' => 80,
+                    ],
+                ],
+                'tablet_default' => [
+                    'unit' => 'px',
+                ],
+                'mobile_default' => [
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-toggle-switch-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+			'eael_grasshopper_toggle_border_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem', 'custom' ],
+				'default'    => [
+					'top'    => 30,
+					'right'  => 30,
+					'bottom' => 30,
+					'left'   => 30,
+					'unit'   => 'px',
+					'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        $this->start_controls_tabs(
+			'eael_grasshopper_toggle_style_tabs'
+		);
+
+		$this->start_controls_tab(
+			'eael_grasshopper_toggle_primary_tab',
+			[
+				'label' => esc_html__( 'Primary', 'essential-addons-elementor' ),
+			]
+		);
+
+        $this->add_control(
+			'eael_grasshopper_toggle_primary_icon_show',
+			[
+				'label'        => esc_html__( 'Show Icon', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'essential-addons-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+        $this->eael_toggle_icon_controller( 'eael_grasshopper_toggle_primary_icon', 'eael_grasshopper_toggle_primary_icon_show' );
+
+        $this->add_control(
+			'eael_grasshopper_toggle_primary_icon_color',
+			[
+				'label'     => esc_html__( 'Icon Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default'   => '#FFD203',
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch input[c-option="1"]:checked ~ label[data-option="1"] svg path, {{WRAPPER}} .eael-toggle-flip-switch input[c-option="2"]:checked ~ label[data-option="2"] svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .eael-toggle-flip-switch input[c-option="1"]:checked ~ label[data-option="1"] i, {{WRAPPER}} .eael-toggle-flip-switch input[c-option="2"]:checked ~ label[data-option="2"] i' => 'color: {{VALUE}}',
+				],
+                'condition' => [
+					'eael_grasshopper_toggle_primary_icon_show' => 'yes',
+				],
+			]
+		);
+
+        $this->add_control(
+			'eael_grasshopper_toggle_primary_icon_size',
+			[
+				'label'      => esc_html__( 'Icon Size', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 35,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch input[c-option="1"]:checked ~ label[data-option="1"] svg, {{WRAPPER}} .eael-toggle-flip-switch input[c-option="2"]:checked ~ label[data-option="2"] svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eael-toggle-flip-switch input[c-option="1"]:checked ~ label[data-option="1"] i, {{WRAPPER}} .eael-toggle-flip-switch input[c-option="2"]:checked ~ label[data-option="2"] i' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+                'condition' => [
+					'eael_grasshopper_toggle_primary_icon_show' => 'yes',
+				],
+			]
+		);
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+			'eael_grasshopper_toggle_secondary_tab',
+			[
+				'label' => esc_html__( 'Secondary', 'essential-addons-elementor' ),
+			]
+		);
+
+        $this->add_control(
+			'eael_grasshopper_toggle_secondary_icon_show',
+			[
+				'label'        => esc_html__( 'Show Icon', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'essential-addons-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+        $this->eael_toggle_icon_controller( 'eael_grasshopper_toggle_secondary_icon', 'eael_grasshopper_toggle_secondary_icon_show' );
+
+        $this->add_control(
+			'eael_grasshopper_toggle_secondary_icon_color',
+			[
+				'label'     => esc_html__( 'Icon Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default'   => '#000000A8',
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch input[c-option="1"]:checked ~ label[data-option="2"] svg path, {{WRAPPER}} .eael-toggle-flip-switch input[c-option="2"]:checked ~ label[data-option="1"] svg path' => 'fill: {{VALUE}}',
+					'{{WRAPPER}} .eael-toggle-flip-switch input[c-option="1"]:checked ~ label[data-option="2"] i, {{WRAPPER}} .eael-toggle-flip-switch input[c-option="2"]:checked ~ label[data-option="1"] i' => 'color: {{VALUE}}',
+				],
+                'condition' => [
+					'eael_grasshopper_toggle_secondary_icon_show' => 'yes',
+				],
+			]
+		);
+
+        $this->add_control(
+			'eael_grasshopper_toggle_secondary_icon_size',
+			[
+				'label'      => esc_html__( 'Icon Size', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 30,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch input[c-option="1"]:checked ~ label[data-option="2"] svg, {{WRAPPER}} .eael-toggle-flip-switch input[c-option="2"]:checked ~ label[data-option="1"] svg' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eael-toggle-flip-switch input[c-option="1"]:checked ~ label[data-option="2"] i, {{WRAPPER}} .eael-toggle-flip-switch input[c-option="2"]:checked ~ label[data-option="1"] i' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+                'condition' => [
+					'eael_grasshopper_toggle_secondary_icon_show' => 'yes',
+				],
+			]
+		);
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
+
+        $this->add_control(
+			'eael_grasshopper_toggle_switch_card',
+			[
+				'label'     => esc_html__( 'Liquid Glass', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+        $this->add_control(
+			'eael_grasshopper_toggle_switch_card_bg_color',
+			[
+				'label'     => esc_html__( 'Background Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default'   => '#fff3',
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch .eael-card-face' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+
+        $this->add_control(
+			'eael_grasshopper_toggle_switch_card_border_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem', 'custom' ],
+				'default'    => [
+					'top'    => 30,
+					'right'  => 30,
+					'bottom' => 30,
+					'left'   => 30,
+					'unit'   => 'px',
+					'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-toggle-flip-switch .eael-card-face' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        $this->end_controls_section();
+    }
+
+    // Glossy Toggle Switch Style
+    public function eael_glossy_toggle_switch_style() {
+        $this->start_controls_section(
+            'eael_glossy_toggle_switch_style',
+            [
+                'label'             => __( 'Switch', 'essential-addons-elementor' ),
+                'tab'               => Controls_Manager::TAB_STYLE,
+                'condition'         => [
+                    'eael_toggle_effects_style' => 'glossy',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'eael_glossy_toggle_switch_alignment',
+            [
+                'label'                 => __( 'Alignment', 'essential-addons-elementor' ),
+                'type'                  => Controls_Manager::CHOOSE,
+                'default'               => 'center',
+                'options'               => [
+                    'left'          => [
+                        'title'     => __( 'Left', 'essential-addons-elementor' ),
+                        'icon'      => 'eicon-h-align-left',
+                    ],
+                    'center'        => [
+                        'title'     => __( 'Center', 'essential-addons-elementor' ),
+                        'icon'      => 'eicon-h-align-center',
+                    ],
+                    'right'         => [
+                        'title'     => __( 'Right', 'essential-addons-elementor' ),
+                        'icon'      => 'eicon-h-align-right',
+                    ],
+                ],
+                'prefix_class'          => 'eael-toggle-',
+                'frontend_available'    => true,
+            ]
+        );
+
+        $this->add_control(
+			'eael_glossy_toggle_bg_color',
+			[
+				'label'     => esc_html__( 'Background Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default' => '#bcbbbb6b',
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+
+        $this->add_control(
+			'eael_glossy_toggle_backdrop',
+			[
+				'label' => esc_html__( 'Backdrop Filter', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 50,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 2,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher' => 'backdrop-filter: blur({{SIZE}}{{UNIT}}) url(#switcher);',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_glossy_toggle_width',
+			[
+				'label'      => esc_html__( 'Width', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 135,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher' => 'width: {{SIZE}}{{UNIT}}; max-width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eael-glossy-switcher:has(input[c-option="2"]:checked)::after' => 'translate: calc({{SIZE}}{{UNIT}} - ({{eael_glossy_toggle_switch_card_width.SIZE}}px + 10px)) 0;',
+				],
+			]
+		);
+
+        $this->add_control(
+			'eael_glossy_toggle_height',
+			[
+				'label'      => esc_html__( 'Height', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 50,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher' => 'height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .eael-glossy-switcher::after' => 'height: calc({{SIZE}}{{UNIT}} - 10{{UNIT}});',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+            'eael_glossy_toggle_switch_gap',
+            [
+                'label'     => __( 'Margin Bottom', 'essential-addons-elementor' ),
+                'type'      => Controls_Manager::SLIDER,
+                'default'   => [
+                    'size' => 20,
+                    'unit' => 'px',
+                ],
+                'size_units' => [ 'px', '%' ],
+                'range'      => [
+                    'px' => [
+                        'max' => 80,
+                    ],
+                ],
+                'tablet_default' => [
+                    'unit' => 'px',
+                ],
+                'mobile_default' => [
+                    'unit' => 'px',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .eael-toggle-switch-wrap' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+                ],
+            ]
+        );
+
+        $this->add_control(
+			'eael_glossy_toggle_border_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem', 'custom' ],
+				'default'    => [
+					'top'    => 30,
+					'right'  => 30,
+					'bottom' => 30,
+					'left'   => 30,
+					'unit'   => 'px',
+					'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_glossy_toggle_padding',
+			[
+				'label'      => esc_html__( 'Icon Position', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem', 'custom' ],
+				'default'    => [
+					'top'    => 8,
+					'right'  => 22,
+					'bottom' => 10,
+					'left'   => 22,
+					'unit'   => 'px',
+					'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        $this->start_controls_tabs(
+			'eael_glossy_toggle_style_tabs'
+		);
+
+		$this->start_controls_tab(
+			'eael_glossy_toggle_primary_tab',
+			[
+				'label' => esc_html__( 'Primary', 'essential-addons-elementor' ),
+			]
+		);
+
+        $this->add_control(
+			'eael_glossy_toggle_primary_icon_show',
+			[
+				'label'        => esc_html__( 'Show Icon', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'essential-addons-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+        $this->eael_toggle_icon_controller( 'eael_glossy_toggle_primary_icon', 'eael_glossy_toggle_primary_icon_show' );
+
+        $this->add_control(
+			'eael_glossy_toggle_primary_icon_color',
+			[
+				'label'     => esc_html__( 'Icon Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default'   => '#FFD203',
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher__option:has(input:checked) svg path, 
+                    {{WRAPPER}} .eael-glossy-switcher__option:has(input:checked) i' => 'fill: {{VALUE}}; color: {{VALUE}}',
+				],
+                'condition' => [
+					'eael_glossy_toggle_primary_icon_show' => 'yes',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_glossy_toggle_primary_icon_size',
+			[
+				'label'      => esc_html__( 'Icon Size', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 100,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 25,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher .eael-glossy-switcher__option:has(input:checked) .switcher__icon svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eael-glossy-switcher .eael-glossy-switcher__option:has(input:checked) .switcher__icon i' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+                'condition' => [
+					'eael_glossy_toggle_primary_icon_show' => 'yes',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_glossy_toggle_primary_translate',
+			[
+				'label'      => esc_html__( 'Translate', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => -500,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => -3,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher:has(input[c-option="1"]:checked)::after' => 'translate: {{SIZE}}{{UNIT}} 0;',
+				],
+			]
+		);
+
+        $this->end_controls_tab();
+
+        $this->start_controls_tab(
+			'eael_glossy_toggle_secondary_tab',
+			[
+				'label' => esc_html__( 'Secondary', 'essential-addons-elementor' ),
+			]
+		);
+
+        $this->add_control(
+			'eael_glossy_toggle_secondary_icon_show',
+			[
+				'label'        => esc_html__( 'Show Icon', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Show', 'essential-addons-elementor' ),
+				'label_off'    => esc_html__( 'Hide', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => 'yes',
+			]
+		);
+
+        $this->eael_toggle_icon_controller( 'eael_glossy_toggle_secondary_icon', 'eael_glossy_toggle_secondary_icon_show' );
+
+        $this->add_control(
+			'eael_glossy_toggle_secondary_icon_color',
+			[
+				'label'     => esc_html__( 'Icon Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default'   => '#000000A8',
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher__option:not([type=checked]) svg path, 
+                    {{WRAPPER}} .eael-glossy-switcher__option:not([type=checked]) i' => 'fill: {{VALUE}}; color: {{VALUE}}',
+				],
+                'condition' => [
+					'eael_glossy_toggle_secondary_icon_show' => 'yes',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_glossy_toggle_secondary_icon_size',
+			[
+				'label'      => esc_html__( 'Icon Size', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 100,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 24,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher .eael-glossy-switcher__option:not([type=checked]) .switcher__icon svg' => 'width: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .eael-glossy-switcher .eael-glossy-switcher__option:not([type=checked]) .switcher__icon i' => 'font-size: {{SIZE}}{{UNIT}};',
+				],
+                'condition' => [
+					'eael_glossy_toggle_secondary_icon_show' => 'yes',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_glossy_toggle_secondary_translate',
+			[
+				'label'      => esc_html__( 'Translate', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => -500,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => -3,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher:has(input[c-option="2"]:checked)::after' => 'transform: translateX({{SIZE}}{{UNIT}});',
+				],
+			]
+		);
+
+        $this->end_controls_tab();
+
+        $this->end_controls_tabs();
+
+        $this->add_control(
+			'eael_glossy_toggle_switch_card',
+			[
+				'label'     => esc_html__( 'Liquid Glass', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+        $this->add_control(
+			'eael_glossy_toggle_switch_card_bg_color',
+			[
+				'label'     => esc_html__( 'Background Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default'   => '#fff3',
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher::after' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+
+        $this->add_responsive_control(
+			'eael_glossy_toggle_switch_card_width',
+			[
+				'label'      => esc_html__( 'Width', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::SLIDER,
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 500,
+						'step' => 1,
+					],
+				],
+				'default' => [
+					'unit' => 'px',
+					'size' => 55,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher::after' => 'width: {{SIZE}}{{UNIT}};',
+				],
+			]
+		);
+
+        $this->add_control(
+			'eael_glossy_toggle_switch_card_border_radius',
+			[
+				'label'      => esc_html__( 'Border Radius', 'essential-addons-elementor' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'rem', 'custom' ],
+				'default'    => [
+					'top'    => 20,
+					'right'  => 20,
+					'bottom' => 20,
+					'left'   => 20,
+					'unit'   => 'px',
+					'isLinked' => true,
+				],
+				'selectors' => [
+					'{{WRAPPER}} .eael-glossy-switcher::after' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+        $this->end_controls_section();
+    }
     
     /**
      * Render toggle widget output on the frontend.
@@ -750,7 +1601,12 @@ class Toggle extends Widget_Base {
         $this->add_render_attribute( 'toggle-container', 'id', 'eael-toggle-container-' . esc_attr( $this->get_id() ) );
         $this->add_render_attribute( 'toggle-switch-wrap', 'class', 'eael-toggle-switch-wrap' );
         
+        if ( 'glossy' === $settings['eael_toggle_effects_style'] ) { 
+            $this->add_render_attribute( 'toggle-switch-container', 'class', 'eael-glossy-switcher' );
+        }
+
         $this->add_render_attribute( 'toggle-switch-container', 'class', 'eael-toggle-switch-container' );
+
         
         $this->add_render_attribute( 'toggle-switch-container', 'class', 'eael-toggle-switch-' . $settings['switch_style'] );
         
@@ -760,19 +1616,122 @@ class Toggle extends Widget_Base {
             <div <?php $this->print_render_attribute_string( 'toggle-switch-wrap' ); ?>>
                 <div class="eael-toggle-switch-inner">
 
-                    <div class="eael-primary-toggle-label">
-                        <?php echo esc_attr( $settings['primary_label'] ); ?>
-                    </div>
+                    <?php if ( 'grasshopper' !== $settings['eael_toggle_effects_style'] ) { ?>
+                        <div class="eael-primary-toggle-label">
+                            <?php echo esc_attr( $settings['primary_label'] ); ?>
+                        </div>
+                    <?php } ?>
+
                     <div tabindex="0" <?php $this->print_render_attribute_string( 'toggle-switch-container' ); ?>>
-                        <label class="eael-toggle-switch">
-                            <input type="checkbox">
-                            <span class="eael-toggle-slider"></span>
+                        <?php if ( 'default' === $settings['eael_toggle_effects_style'] ) { ?>
+                            <label class="eael-toggle-switch">
+                                <input type="checkbox">
+                                <span class="eael-toggle-slider"></span>
+                            </label>
+                        <?php } elseif ( 'glossy' === $settings['eael_toggle_effects_style'] ) {
+                            ?>
+                        <label class="eael-glossy-switcher__option eael-toggle-switch" data-option="1">
+                            <input class="eael-glossy-switcher__input" type="radio" c-option="1" name="theme-<?php echo esc_attr( $this->get_id() ); ?>" checked=""/>
+                            <span class="switcher__icon">
+                                <?php
+                                if ( 'yes' === $settings['eael_glossy_toggle_primary_icon_show'] ) {
+                                    if ( empty($settings['eael_glossy_toggle_primary_icon']['value'] ) ) {
+                                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                                        echo Utils::file_get_contents(EAEL_PRO_PLUGIN_PATH . 'assets/front-end/img/light.svg');
+                                    } else {
+                                        Icons_Manager::render_icon($settings['eael_glossy_toggle_primary_icon'], ['aria-hidden' => 'true']);
+                                    }
+                                }
+                                ?>
+                            </span>
                         </label>
+
+                        <label class="eael-glossy-switcher__option eael-toggle-switch" data-option="2">
+                            <input class="eael-glossy-switcher__input" type="radio" c-option="2" name="theme-<?php echo esc_attr( $this->get_id() ); ?>" />
+                            <span class="switcher__icon">
+                                <?php
+                                if ( 'yes' === $settings['eael_glossy_toggle_secondary_icon_show'] ) {
+                                    if (empty($settings['eael_glossy_toggle_secondary_icon']['value'])) {
+                                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                                        echo Utils::file_get_contents(EAEL_PRO_PLUGIN_PATH . 'assets/front-end/img/dark.svg');
+                                    } else {
+                                        Icons_Manager::render_icon($settings['eael_glossy_toggle_secondary_icon'], ['aria-hidden' => 'true']);
+                                    }
+                                }
+                                ?>
+                            </span>
+                        </label>
+
+                        <div class="switcher__filter">
+                            <svg style="display: none">
+                                <filter id="switcher" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox">
+                                    <feTurbulence type="fractalNoise" baseFrequency="0.003 0.007" numOctaves="1" result="turbulence" />
+                                    <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="200" xChannelSelector="R" yChannelSelector="G" />
+                                </filter>
+                            </svg>
+                        </div>
+                            <?php
+                        } elseif ( 'grasshopper' === $settings['eael_toggle_effects_style'] ) {
+                            ?>
+                            <div class="eael-toggle-flip-switch eael-toggle-flip-switch-<?php echo esc_attr( $this->get_id() ); ?>">
+                                <input type="radio" class="eael-flip-switcher__input" c-option="1" id="switch-opt-1-<?php echo esc_attr( $this->get_id() ); ?>" name="flip-switch-<?php echo esc_attr( $this->get_id() ); ?>" checked="" />
+                                <input type="radio" class="eael-flip-switcher__input" c-option="2" id="switch-opt-2-<?php echo esc_attr( $this->get_id() ); ?>" name="flip-switch-<?php echo esc_attr( $this->get_id() ); ?>" />
+
+                                <label for="switch-opt-1-<?php echo esc_attr( $this->get_id() ); ?>" class="eael-switch-button" data-option="1">
+                                    <?php
+                                    if ( 'yes' === $settings['eael_grasshopper_toggle_primary_icon_show'] ) {
+                                        if ( empty( $settings['eael_grasshopper_toggle_primary_icon']['value'] ) ) {
+                                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                                            echo Utils::file_get_contents(EAEL_PRO_PLUGIN_PATH . 'assets/front-end/img/light.svg');
+                                        } else {
+                                            Icons_Manager::render_icon($settings['eael_grasshopper_toggle_primary_icon'], ['aria-hidden' => 'true']);
+                                        }
+                                    }
+                                    ?>
+                                    <div class="eael-primary-toggle-label">
+                                        <?php echo esc_attr( $settings['primary_label'] ); ?>
+                                    </div>
+                                </label>
+
+                                <label for="switch-opt-2-<?php echo esc_attr( $this->get_id() ); ?>" class="eael-switch-button" data-option="2">
+                                    <?php
+                                    if ( 'yes' === $settings['eael_grasshopper_toggle_secondary_icon_show'] ) {
+                                        if ( empty( $settings['eael_grasshopper_toggle_secondary_icon']['value'] ) ) {
+                                            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                                            echo Utils::file_get_contents(EAEL_PRO_PLUGIN_PATH . 'assets/front-end/img/dark.svg');
+                                        } else {
+                                            Icons_Manager::render_icon($settings['eael_grasshopper_toggle_secondary_icon'], ['aria-hidden' => 'true']);
+                                        }
+                                    }
+                                    ?>
+                                    <div class="eael-secondary-toggle-label">
+                                        <?php echo esc_attr( $settings['secondary_label'] ); ?>
+                                    </div>
+                                </label>
+
+                                <div class="eael-toggle-switch-card">
+                                    <div class="eael-card-face card-front"></div>
+                                    <div class="eael-card-face eael-card-back"></div>
+                                </div>
+                                
+                                <div class="switcher__filter">
+                                    <svg style="display: none">
+                                        <filter id="switcher" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox">
+                                            <feTurbulence type="fractalNoise" baseFrequency="0.003 0.007" numOctaves="1" result="turbulence" />
+                                            <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="200" xChannelSelector="R" yChannelSelector="G" />
+                                        </filter>
+                                    </svg>
+                                </div>
+                            </div>
+                            <?php
+                        } ?>
                     </div>
 
-                    <div class="eael-secondary-toggle-label">
-                        <?php echo esc_attr( $settings['secondary_label'] ); ?>
-                    </div>
+                    <?php if ( 'grasshopper' !== $settings['eael_toggle_effects_style'] ) { ?>
+                        <div class="eael-secondary-toggle-label">
+                            <?php echo esc_attr( $settings['secondary_label'] ); ?>
+                        </div>
+                    <?php } ?>
 
                 </div>
             </div>
@@ -780,8 +1739,7 @@ class Toggle extends Widget_Base {
                 <div class="eael-toggle-primary-wrap">
                     <?php
                     if ( $settings['primary_content_type'] == 'content' ) {
-                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                        echo $this->parse_text_editor( $settings['primary_content'] );
+                        echo $this->parse_text_editor( wp_kses( $settings['primary_content'], Helper::eael_allowed_tags() ) );
                     } elseif ( $settings['primary_content_type'] == 'image' ) {
                         $this->add_render_attribute( 'primary-image', 'src', esc_url( $settings['primary_image']['url'] ) );
                         $this->add_render_attribute( 'primary-image', 'alt', Control_Media::get_image_alt( $settings['primary_image'] ) );
@@ -805,8 +1763,7 @@ class Toggle extends Widget_Base {
                 <div class="eael-toggle-secondary-wrap">
                     <?php
                     if ( $settings['secondary_content_type'] == 'content' ) {
-                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                        echo $this->parse_text_editor( $settings['secondary_content'] );
+                        echo $this->parse_text_editor( wp_kses( $settings['secondary_content'], Helper::eael_allowed_tags() ) );
                     } elseif ( $settings['secondary_content_type'] == 'image' ) {
                         $this->add_render_attribute( 'secondary-image', 'src', esc_url( $settings['secondary_image']['url'] ) );
                         $this->add_render_attribute( 'secondary-image', 'alt', Control_Media::get_image_alt( $settings['secondary_image'] ) );

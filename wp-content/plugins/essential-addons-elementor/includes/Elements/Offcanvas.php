@@ -98,7 +98,13 @@ class Offcanvas extends Widget_Base
             return false;
         }
 
-		$content_type       = $this->get_settings('content_type');
+        $settings = $this->get_data( 'settings' );
+
+        if ( empty( $settings ) || ! is_array( $settings ) ) {
+            return false;
+        }
+
+		$content_type       = sanitize_text_field( $settings['content_type'] ?? '' );
 		$is_dynamic_content = 'template' === $content_type || 'widget' === $content_type;
 
         return $is_dynamic_content;
@@ -142,7 +148,7 @@ class Offcanvas extends Widget_Base
                 'default' => '',
                 'separator' => 'before',
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -230,7 +236,7 @@ class Offcanvas extends Widget_Base
                 ],
                 'default' => __('Title', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -294,7 +300,7 @@ class Offcanvas extends Widget_Base
                 ],
                 'default' => __('Click Here', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -1526,22 +1532,25 @@ class Offcanvas extends Widget_Base
 			                $settings['saved_section'] = apply_filters( 'wpml_object_id', $settings['saved_section'], 'wp_template', true );
 		                }
 
-		                \Essential_Addons_Elementor\Classes\Helper::eael_onpage_edit_template_markup( get_the_ID(), $settings['saved_section'] );
-		                echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $settings['saved_section'] );
+		                Helper::eael_onpage_edit_template_markup( get_the_ID(), $settings['saved_section'] );
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		                echo Plugin::$instance->frontend->get_builder_content_for_display( $settings['saved_section'] );
 	                } elseif ( 'template' == $settings['content_type'] && ! empty( $settings['templates'] ) ) {
 		                // WPML Compatibility
 		                if ( ! is_array( $settings['templates'] ) ) {
 			                $settings['templates'] = apply_filters( 'wpml_object_id', $settings['templates'], 'wp_template', true );
 		                }
 
-		                \Essential_Addons_Elementor\Classes\Helper::eael_onpage_edit_template_markup( get_the_ID(), $settings['templates'] );
-		                echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $settings['templates'] );
+		                Helper::eael_onpage_edit_template_markup( get_the_ID(), $settings['templates'] );
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		                echo Plugin::$instance->frontend->get_builder_content_for_display( $settings['templates'] );
 	                } elseif ( 'widget' == $settings['content_type'] && ! empty( $settings['saved_widget'] ) ) {
 		                // WPML Compatibility
 		                if ( ! is_array( $settings['saved_widget'] ) ) {
 			                $settings['saved_widget'] = apply_filters( 'wpml_object_id', $settings['saved_widget'], 'wp_template', true );
 		                }
-		                echo \Elementor\Plugin::$instance->frontend->get_builder_content_for_display( $settings['saved_widget'] );
+                        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		                echo Plugin::$instance->frontend->get_builder_content_for_display( $settings['saved_widget'] );
 	                }
 	                ?>
                 </div><!-- /.eael-offcanvas-body -->

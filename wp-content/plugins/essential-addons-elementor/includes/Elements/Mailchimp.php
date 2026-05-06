@@ -134,7 +134,7 @@ class Mailchimp extends Widget_Base
                 'label_block' => false,
                 'default' => 'Email',
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -149,7 +149,7 @@ class Mailchimp extends Widget_Base
                 'label_block' => false,
                 'default' => 'Email',
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -176,7 +176,7 @@ class Mailchimp extends Widget_Base
                     'eael_mailchimp_fname_show' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -194,7 +194,7 @@ class Mailchimp extends Widget_Base
                     'eael_mailchimp_fname_show' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -221,7 +221,7 @@ class Mailchimp extends Widget_Base
                     'eael_mailchimp_lname_show' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -239,7 +239,7 @@ class Mailchimp extends Widget_Base
                     'eael_mailchimp_lname_show' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -266,7 +266,7 @@ class Mailchimp extends Widget_Base
                     'eael_mailchimp_tags_show' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -285,7 +285,7 @@ class Mailchimp extends Widget_Base
                     'eael_mailchimp_tags_show' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -312,7 +312,7 @@ class Mailchimp extends Widget_Base
                 'label_block' => false,
                 'default' => esc_html__('Subscribe', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -327,7 +327,7 @@ class Mailchimp extends Widget_Base
                 'label_block' => false,
                 'default' => esc_html__('Submitting...', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -353,7 +353,7 @@ class Mailchimp extends Widget_Base
                 'label_block' => true,
                 'default' => esc_html__('You have subscribed successfully!', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -368,7 +368,7 @@ class Mailchimp extends Widget_Base
                 'label_block' => true,
                 'default' => esc_html__('Please check your email and confirm subscription!', 'essential-addons-elementor'),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -1029,7 +1029,9 @@ class Mailchimp extends Widget_Base
 			</div>
 		<?php else : ?>
 			<p class="eael-mailchimp-error alert-warning">
-                <?php echo __('Whoops! It seems like you didn\'t set Mailchimp API key. You can set from <strong>WordPress Dashboard > Essential Addons > Elements > Form Styler Elements > Mailchimp (Settings)</strong>', 'essential-addons-elementor'); ?> <!-- Static String -->
+                <?php 
+                // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                echo __('Whoops! It seems like you didn\'t set Mailchimp API key. You can set from <strong>WordPress Dashboard > Essential Addons > Elements > Form Styler Elements > Mailchimp (Settings)</strong>', 'essential-addons-elementor'); ?> <!-- Static String -->
             </p>
 		<?php endif; ?>
 

@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
     exit;
 } // Exit if accessed directly
 
-use \Essential_Addons_Elementor\Pro\Classes\License\LicenseManager;
+use \Essential_Addons_Elementor\Pro\Classes\License\Manager as LicenseManager;
 
 trait Core
 {
@@ -121,7 +121,8 @@ trait Core
 				'item_id'        => EAEL_SL_ITEM_ID,
 				'item_name'      => EAEL_SL_ITEM_NAME,
 				'item_slug'      => EAEL_SL_ITEM_SLUG,
-				'storeURL'       => EAEL_STORE_URL,
+                // 'item_icon'      => esc_url( EAEL_PLUGIN_URL . 'assets/admin/images/icon-ea-new-logo.svg' ),
+				// 'storeURL'       => EAEL_STORE_URL,
 				'textdomain'     => 'essential-addons-elementor',
 				'db_prefix'      => EAEL_SL_ITEM_SLUG,
 				'page_slug'      => 'eael-settings',
@@ -131,7 +132,11 @@ trait Core
 				'ajax'           => [
 					'textdomain'    => 'essential-addons-elementor',
 					'action_prefix' => 'essential-addons-elementor'
-				]
+				],
+                'migrate_from' => [
+                    'license' => 'essential-addons-elementor-license-key',
+                    'status' => 'essential-addons-elementor-license-status'
+                ]
 			] );
 		}
 	}

@@ -571,6 +571,52 @@
     .eael-testimonial-slider-main.swiper-container-cube .swiper-slide-active {
         background: #ffffff;
     }
+
+    /**
+	*	Slider Simple Layout
+	*/
+    .simple-layout .eael-testimonial-item-inner{
+        display: flex;
+        align-items: center;
+        background: #fefde9;
+        border-radius: 10px;
+        padding: 30px;
+        gap: 30px;
+        position: relative;
+        font-family: 'Segoe UI', sans-serif;
+
+        .eael-testimonial-image img {
+            width: 180px;
+            height: auto;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .eael-testimonial-content {
+            position: relative;
+            flex: 1;
+        }
+
+        .eael-testimonial-user {
+            display: block;
+            font-size: 1.5rem;
+            margin: 0 0 5px;
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .eael-testimonial-user-company {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .eael-testimonial-text {
+            color: #4b5563;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+    }
+
     // slider arrow make display flex
     .swiper-container-wrap .swiper-button-next,
     .swiper-container-wrap .swiper-button-prev {

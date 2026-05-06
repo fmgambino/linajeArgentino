@@ -97,6 +97,10 @@
   border-radius: 50%;
 }
 
+.eael-hotspot-icon-wrap svg, .eael-hotspot-icon-wrap .hotspot-svg-icon {
+  z-index: 1;
+}
+
 .eael-single-tooltip p {
   margin: 0;
 }

@@ -293,12 +293,6 @@
     border-right: 1px solid #eaeffd;
   }
 }
-.eael-multicolumn-pricing-table-wrapper.modern-layout .eael-mcpt-title-cell {
-  gap: 5px;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-}
 .eael-multicolumn-pricing-table-wrapper.modern-layout .eael-mcpt-title-cell.eael-mcpt-title-icon-top, .eael-multicolumn-pricing-table-wrapper.modern-layout .eael-mcpt-title-cell.eael-mcpt-title-icon-bottom {
   display: grid;
 }
@@ -306,6 +300,12 @@
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+}
+.eael-multicolumn-pricing-table-wrapper.modern-layout .eael-mcpt-title-cell {
+  gap: 5px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
 .eael-multicolumn-pricing-table-wrapper.modern-layout .eael-mcpt-title-cell svg.eael-mcpt-feature-title-icon {
   height: 16px;

@@ -114,13 +114,14 @@
   width: 100%;
 }
 .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content p {
-  color: #0E0808;
+  color: #0e0808;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.5;
+  position: relative;
 }
 .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content p strong {
-  color: #0E0808;
+  color: #0e0808;
   font-weight: 500;
 }
 .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content p a {
@@ -389,7 +390,7 @@
   margin: 0;
 }
 .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-customer-details address p:before {
-  line-height: 1;
+  line-height: 2;
 }
 .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-Address-title {
   display: -webkit-box;
@@ -525,11 +526,6 @@
   right: 14px;
   position: absolute;
 }
-.eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-address-fields .form-row .password-input .show-password-input::after,
-.eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-EditAccountForm .woocommerce-form-row .password-input .show-password-input::after {
-  font-family: "eaicon";
-  content: "\e979";
-}
 .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-address-fields .form-row span,
 .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-address-fields .form-row span em,
 .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-EditAccountForm .woocommerce-form-row span,
@@ -624,7 +620,9 @@
   -webkit-transition: all 0.2s ease-in-out;
   transition: all 0.2s ease-in-out;
 }
-.eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child th, .eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child td, .eael-account-dashboard-wrapper.preset-2 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child th, .eael-account-dashboard-wrapper.preset-2 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child td {
+.eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child th,
+.eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child td, .eael-account-dashboard-wrapper.preset-2 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child th,
+.eael-account-dashboard-wrapper.preset-2 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child td {
   color: #fff;
   border-radius: 0;
 }
@@ -656,7 +654,7 @@
 .eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-orders-table__row--status-completed .woocommerce-orders-table__cell-order-status::before, .eael-account-dashboard-wrapper.preset-3 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-orders-table__row--status-completed .woocommerce-orders-table__cell-order-status::before {
   font-family: "eaicon";
   content: "\e975";
-  color: #00B05C;
+  color: #00b05c;
   -webkit-transition: all 0.3s ease-in-out;
   transition: all 0.3s ease-in-out;
 }
@@ -795,12 +793,12 @@
   background: #fff7f4;
 }
 .eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-navbar .woocommerce-MyAccount-navigation ul li.is-active a {
-  color: #BE451A;
+  color: #be451a;
 }
 .eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-navbar .woocommerce-MyAccount-navigation ul li a:before, .eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-navbar .woocommerce-MyAccount-navigation ul li a i {
   font-family: "eaicon";
   line-height: 1;
-  color: #BE451A;
+  color: #be451a;
 }
 .eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-navbar .woocommerce-MyAccount-navigation ul li a svg {
   fill: #f88258;
@@ -940,7 +938,7 @@
   font-family: Inter;
 }
 .eael-account-dashboard-wrapper.preset-1 .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-table--order-details tfoot tr:last-child {
-  background: #F88258;
+  background: #f88258;
 }
 @media only screen and (max-width: 768px) {
   .eael-account-dashboard-wrapper.preset-2 .eael-account-dashboard-navbar {
@@ -1233,7 +1231,9 @@ body .eael-account-dashboard-wrapper .woocommerce-MyAccount-navigation-link a {
 body .eael-account-dashboard-wrapper a:focus {
   outline: 0;
 }
-body .eael-account-dashboard-wrapper table, body .eael-account-dashboard-wrapper td, body .eael-account-dashboard-wrapper th {
+body .eael-account-dashboard-wrapper table,
+body .eael-account-dashboard-wrapper td,
+body .eael-account-dashboard-wrapper th {
   border: unset;
 }
 body .eael-account-dashboard-wrapper .woocommerce-Address h3 {
@@ -1245,7 +1245,8 @@ body.woocommerce-js table.shop_table thead, body.woocommerce-page table.shop_tab
 body.woocommerce-account .woocommerce-MyAccount-content fieldset legend {
   border-bottom: unset;
 }
-body .woocommerce-error::before, body .woocommerce-info::before {
+body .woocommerce-error::before,
+body .woocommerce-info::before {
   position: unset;
 }
 body table tbody tr:hover > td,
@@ -1286,5 +1287,27 @@ body.theme-oceanwp .eael-account-dashboard-wrapper.preset-2 .woocommerce-MyAccou
   outline: none !important;
 }
 body.theme-oceanwp .eael-account-dashboard-wrapper.preset-2 .woocommerce-MyAccount-navigation ul li:not(.is-active) a:before {
+  display: none;
+}
+body.theme-astra:not(.cartflows-canvas):not(.cartflows-default) .woocommerce form .form-row label:not(.checkbox):not(.radio):not(.woocommerce-form__label-for-checkbox) {
+  position: relative;
+  font-size: initial;
+  opacity: 1;
+  padding: initial;
+}
+body.theme-astra:not(.cartflows-canvas):not(.cartflows-default) .woocommerce form .form-row.ast-animate-input input[type=text] {
+  padding: initial;
+  margin-bottom: 5px;
+}
+body.theme-astra .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content p#billing_address_2_field .screen-reader-text {
+  opacity: 0;
+}
+body.theme-astra .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-address-fields .form-row .password-input .show-password-input, body.theme-astra .eael-account-dashboard-wrapper .eael-account-dashboard-content .woocommerce-MyAccount-content .woocommerce-EditAccountForm .woocommerce-form-row .password-input .show-password-input {
+  -webkit-transform: translateY(0%);
+      -ms-transform: translateY(0%);
+          transform: translateY(0%);
+}
+.theme-kadence .eael-account-dashboard-content .kadence-account-avatar,
+.theme-kadence .eael-account-dashboard-navbar .kadence-account-avatar {
   display: none;
 }

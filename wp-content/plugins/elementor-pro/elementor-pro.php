@@ -1,15 +1,15 @@
 <?php
 /**
  * Plugin Name: Elementor Pro
- * Description: Elevate your designs and unlock the full power of Elementor. Gain access to dozens of Pro widgets and kits, Theme Builder, Pop Ups, Forms and WooCommerce building capabilities.
+ * Description: Elevate your designs and unlock the full power of the Atomic Editor. Gain access to dozens of Pro widgets, Website Templates, Theme Builder, Pop Ups, Forms, reusable Components, and WooCommerce building capabilities.
  * Plugin URI: https://go.elementor.com/wp-dash-wp-plugins-author-uri/
- * Version: 3.34.0
+ * Version: 4.0.4
  * Author: Elementor.com
  * Author URI: https://go.elementor.com/wp-dash-wp-plugins-author-uri/
  * Requires PHP: 7.4
  * Requires at least: 6.7
  * Requires Plugins: elementor
- * Elementor tested up to: 3.34.0
+ * Elementor tested up to: 4.0.4-ga
  * Text Domain: elementor-pro
  */
 
@@ -17,42 +17,119 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 
-define( 'ELEMENTOR_PRO_VERSION', '3.34.0' );
+define( 'ELEMENTOR_PRO_VERSION', '4.0.4' );
+$_epro_license_data = [
+	'success'          => true,
+	'status'           => 'ACTIVE',
+	'error'            => '',
+	'license'          => 'valid',
+	'item_id'          => false,
+	'item_name'        => 'Elementor Pro',
+	'checksum'         => '1415B451BE1A13C283BA771EA52D38BB',
+	'expires'          => 'lifetime',
+	'payment_id'       => '0123456789',
+	'customer_email'   => 'license@localhost',
+	'customer_name'    => 'Licensed User',
+	'license_limit'    => 1000,
+	'site_count'       => 1,
+	'activations_left' => 999,
+	'renewal_url'      => '',
+	'features'         => [
+		'atomic-custom-attributes',
+		'theme-builder',
+		'element-manager-permissions',
+		'form-submissions',
+		'editor_comments',
+		'transitions',
+		'pro-interactions',
+	],
+];
 
-if ( get_option('_elementor_pro_license_data') ) {
-	delete_option( '_elementor_pro_license_data');
+function _epro_set_connect_data() {
+	$user_id = get_current_user_id();
+	if ( ! $user_id ) {
+		return;
+	}
+
+	$connect_data = [
+		'user'                => (object) [
+			'email' => get_option( 'admin_email', 'admin@localhost' ),
+			'name'  => 'Site Admin',
+			'id'    => 'pro_' . md5( get_site_url() ),
+		],
+		'access_level'        => 20,
+		'access_token'        => md5( get_site_url() . $user_id . wp_salt() ),
+		'access_token_secret' => md5( $user_id . get_site_url() . wp_salt( 'auth' ) ),
+		'client_id'           => md5( get_site_url() . wp_salt( 'secure_auth' ) ),
+	];
+
+	update_user_option( $user_id, 'elementor_connect_common_data', $connect_data, false );
+	update_option( 'elementor_connect_site_key', md5( get_site_url() . wp_salt( 'logged_in' ) ), false );
 }
 
-update_option( 'elementor_pro_license_key', '*********' );
-update_option( '_elementor_pro_license_v2_data', [ 'timeout' => strtotime( '+12 hours', current_time( 'timestamp' ) ), 'value' => json_encode( [ 'success' => true, 'license' => 'valid', 'expires' => '01.01.2030', 'features' => [] ] ) ] );
+add_action( 'admin_init', function() use ( $_epro_license_data ) {
+	delete_option( '_elementor_pro_license_data' );
+	update_option( 'elementor_pro_license_key', md5( 'GPL' ), false );
+	update_option( '_elementor_pro_license_v2_data', [
+		'timeout' => time() + ( 12 * HOUR_IN_SECONDS ),
+		'value'   => wp_json_encode( $_epro_license_data ),
+	], false );
+	update_option( '_elementor_pro_license_v2_data_fallback', [
+		'timeout' => time() + ( 24 * HOUR_IN_SECONDS ),
+		'value'   => wp_json_encode( $_epro_license_data ),
+	], false );
+	update_option( 'elementor_one_dismiss_connect_alert', true );
+	update_option( 'elementor_one_welcome_screen_completed', true );
+	update_option( 'elementor_one_editor_update_notification_dismissed', true );
+	_epro_set_connect_data();
+}, 20 );
+
+add_action( 'init', function() {
+	if ( is_user_logged_in() && current_user_can( 'edit_posts' ) ) {
+		_epro_set_connect_data();
+	}
+}, 20 );
+add_action( 'elementor/editor/before_enqueue_scripts', '_epro_set_connect_data', 1 );
 add_filter( 'elementor/connect/additional-connect-info', '__return_empty_array', 999 );
-add_action( 'plugins_loaded', function() {
-	add_filter( 'pre_http_request', function( $pre, $parsed_args, $url ) {
-		if ( strpos( $url, 'my.elementor.com/api/v2/licenses' ) !== false ) {
-			return [
-				'response' => [ 'code' => 200, 'message' => '??' ],
-				'body'     => json_encode( [ 'success' => true, 'license' => 'valid', 'expires' => '01.01.2030' ] )
-			];
-		} elseif ( strpos( $url, 'my.elementor.com/api/connect/v1/library/get_template_content' ) !== false ) {
-			$response = wp_remote_get( "http://wordpressnull.org/elementor/templates/{$parsed_args['body']['id']}.json", [ 'sslverify' => false, 'timeout' => 25 ] );
-			if ( wp_remote_retrieve_response_code( $response ) == 200 ) {
-				return $response;
-			} else {
-				return $pre;
-			}
-		} else {
-			return $pre;
-		}
-	}, 10, 3 );
+add_filter( 'elementor_pro/license/should_show_renew_license_notice', '__return_false' );
+add_action( 'admin_menu', function() {
+	remove_submenu_page( 'elementor', 'elementor-one-upgrade' );
+	remove_submenu_page( 'elementor-home', 'elementor-one-upgrade' );
+	remove_submenu_page( 'elementor', 'elementor-connect-account' );
+	remove_submenu_page( 'elementor-home', 'elementor-connect-account' );
+}, 9999 );
+add_action( 'admin_head', function() {
+	echo '<style>#adminmenu a[href*="elementor-one-upgrade"]{display:none !important;}</style>';
 } );
+
+add_filter( 'pre_http_request', function( $pre, $parsed_args, $url ) use ( $_epro_license_data ) {
+	if ( ! is_string( $url ) ) {
+		return $pre;
+	}
+	if ( strpos( $url, 'my.elementor.com/api/v2/license/validate' ) !== false ||
+	     strpos( $url, 'my.elementor.com/api/v2/license/activate' ) !== false ) {
+		return [ 'headers' => [], 'body' => wp_json_encode( $_epro_license_data ), 'response' => [ 'code' => 200, 'message' => 'OK' ], 'cookies' => [], 'filename' => null ];
+	}
+	if ( strpos( $url, 'my.elementor.com/api/v1/licenses/' ) !== false ) {
+		return [ 'headers' => [], 'body' => wp_json_encode( $_epro_license_data ), 'response' => [ 'code' => 200, 'message' => 'OK' ], 'cookies' => [], 'filename' => null ];
+	}
+	if ( strpos( $url, 'my.elementor.com/api/v2/license/deactivate' ) !== false ) {
+		return [ 'headers' => [], 'body' => wp_json_encode( [ 'success' => true ] ), 'response' => [ 'code' => 200, 'message' => 'OK' ], 'cookies' => [], 'filename' => null ];
+	}
+	if ( strpos( $url, 'my.elementor.com/api/connect/v1/activate/disconnect' ) !== false ) {
+		return [ 'headers' => [], 'body' => 'true', 'response' => [ 'code' => 200, 'message' => 'OK' ], 'cookies' => [], 'filename' => null ];
+	}
+	return $pre;
+}, 99, 3 );
+
 /**
  * All versions should be `major.minor`, without patch, in order to compare them properly.
  * Therefore, we can't set a patch version as a requirement.
  * (e.g. Core 3.15.0-beta1 and Core 3.15.0-cloud2 should be fine when requiring 3.15, while
  * requiring 3.15.2 is not allowed)
  */
-define( 'ELEMENTOR_PRO_REQUIRED_CORE_VERSION', '3.32' );
-define( 'ELEMENTOR_PRO_RECOMMENDED_CORE_VERSION', '3.34' );
+define( 'ELEMENTOR_PRO_REQUIRED_CORE_VERSION', '3.34' );
+define( 'ELEMENTOR_PRO_RECOMMENDED_CORE_VERSION', '4.00' );
 
 define( 'ELEMENTOR_PRO__FILE__', __FILE__ );
 define( 'ELEMENTOR_PRO_PLUGIN_BASE', plugin_basename( ELEMENTOR_PRO__FILE__ ) );

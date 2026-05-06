@@ -1,25 +1,3 @@
-.elementor-widget-eael-testimonial-slider {
-  /*--- Default styles ---*/
-  /*--- Default Style ---*/
-  /*--- Left align ---*/
-  /*--- Center align ---*/
-  /*--- Right align ---*/
-  /**
-  *  Thumbnail Aliginment
-  */
-  /**
-  * General Style For Floating Thumbnail, meta name and rating
-  */
-  /**
-  * Layout: Content Top Icon Title inline
-  */
-  /**
-  * Layout: Content Bottom Icon Title inline
-  */
-  /**
-  *	Slider Button For all layout
-  */
-}
 .elementor-widget-eael-testimonial-slider .swiper-button-next:after, .elementor-widget-eael-testimonial-slider .swiper-rtl .swiper-button-prev:after,
 .elementor-widget-eael-testimonial-slider .swiper-button-prev:after, .elementor-widget-eael-testimonial-slider .swiper-rtl .swiper-button-next:after {
   content: "";
@@ -87,6 +65,9 @@
 .elementor-widget-eael-testimonial-slider .eael-testimonial-text-excerpt .eael-testimonial-read-more-btn:hover {
   color: #333dcc;
 }
+.elementor-widget-eael-testimonial-slider {
+  /*--- Default styles ---*/
+}
 .elementor-widget-eael-testimonial-slider .eael-testimonial-image img {
   max-width: 100%;
 }
@@ -120,6 +101,9 @@
 }
 .elementor-widget-eael-testimonial-slider .eael-testimonial-item .justify-text {
   text-align: justify;
+}
+.elementor-widget-eael-testimonial-slider {
+  /*--- Default Style ---*/
 }
 .elementor-widget-eael-testimonial-slider .eael-testimonial-content .eael-testimonial-text {
   font-size: 100%;
@@ -200,6 +184,9 @@
 .elementor-widget-eael-testimonial-slider .eael-testimonial-slider.icon-img-right-content .eael-testimonial-text > p {
   margin: 0px;
 }
+.elementor-widget-eael-testimonial-slider {
+  /*--- Left align ---*/
+}
 .elementor-widget-eael-testimonial-slider .icon-img-left-content .eael-testimonial-image {
   float: left;
   width: 30%;
@@ -227,6 +214,9 @@
 }
 .elementor-widget-eael-testimonial-slider .icon-img-left-content .eael-testimonial-text {
   margin-top: 0;
+}
+.elementor-widget-eael-testimonial-slider {
+  /*--- Center align ---*/
 }
 .elementor-widget-eael-testimonial-slider .eael-testimonial-align-center .eael-testimonial-user,
 .elementor-widget-eael-testimonial-slider .eael-testimonial-align-center .eael-testimonial-user-company {
@@ -257,6 +247,9 @@
 .elementor-widget-eael-testimonial-slider .eael-testimonial-align-left .eael-testimonial-image,
 .elementor-widget-eael-testimonial-slider .eael-testimonial-align-left .testimonial-inline-style {
   margin: 0 auto 0 0;
+}
+.elementor-widget-eael-testimonial-slider {
+  /*--- Right align ---*/
 }
 .elementor-widget-eael-testimonial-slider .icon-img-right-content .eael-testimonial-image {
   float: right;
@@ -323,6 +316,11 @@
   right: 10px;
   top: 10px;
 }
+.elementor-widget-eael-testimonial-slider {
+  /**
+  *  Thumbnail Aliginment
+  */
+}
 .elementor-widget-eael-testimonial-slider .eael-testimonial-item.left .eael-testimonial-image {
   text-align: left;
 }
@@ -331,6 +329,11 @@
 }
 .elementor-widget-eael-testimonial-slider .eael-testimonial-item.right .eael-testimonial-image {
   text-align: right;
+}
+.elementor-widget-eael-testimonial-slider {
+  /**
+  * General Style For Floating Thumbnail, meta name and rating
+  */
 }
 .elementor-widget-eael-testimonial-slider .eael-testimonial-inline-bio .eael-testimonial-image {
   float: left;
@@ -362,6 +365,11 @@
   text-align: left;
   width: 40%;
 }
+.elementor-widget-eael-testimonial-slider {
+  /**
+  * Layout: Content Top Icon Title inline
+  */
+}
 .elementor-widget-eael-testimonial-slider .content-top-icon-title-inline .eael-testimonial-text,
 .elementor-widget-eael-testimonial-slider .content-top-icon-title-inline .eael-testimonial-align-left .eael-testimonial-text {
   text-align: left;
@@ -372,6 +380,11 @@
 .elementor-widget-eael-testimonial-slider .content-top-icon-title-inline .eael-testimonial-align-right .eael-testimonial-text {
   text-align: right;
 }
+.elementor-widget-eael-testimonial-slider {
+  /**
+  * Layout: Content Bottom Icon Title inline
+  */
+}
 .elementor-widget-eael-testimonial-slider .content-bottom-icon-title-inline .eael-testimonial-align-left .eael-testimonial-text {
   text-align: left;
 }
@@ -381,6 +394,11 @@
 .elementor-widget-eael-testimonial-slider .content-bottom-icon-title-inline .eael-testimonial-align-right .eael-testimonial-text {
   text-align: right;
 }
+.elementor-widget-eael-testimonial-slider {
+  /**
+  *	Slider Button For all layout
+  */
+}
 .elementor-widget-eael-testimonial-slider .eael-testimonial-slider-main.swiper-container .swiper-button-next,
 .elementor-widget-eael-testimonial-slider .eael-testimonial-slider-main.swiper-container .swiper-button-prev {
   background-image: none;
@@ -388,6 +406,54 @@
 }
 .elementor-widget-eael-testimonial-slider .eael-testimonial-slider-main.swiper-container-cube .swiper-slide-active {
   background: #ffffff;
+}
+.elementor-widget-eael-testimonial-slider {
+  /**
+  *	Slider Simple Layout
+  */
+}
+.elementor-widget-eael-testimonial-slider .simple-layout .eael-testimonial-item-inner {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  background: #fefde9;
+  border-radius: 10px;
+  padding: 30px;
+  gap: 30px;
+  position: relative;
+  font-family: "Segoe UI", sans-serif;
+}
+.elementor-widget-eael-testimonial-slider .simple-layout .eael-testimonial-item-inner .eael-testimonial-image img {
+  width: 180px;
+  height: auto;
+  border-radius: 8px;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.elementor-widget-eael-testimonial-slider .simple-layout .eael-testimonial-item-inner .eael-testimonial-content {
+  position: relative;
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+}
+.elementor-widget-eael-testimonial-slider .simple-layout .eael-testimonial-item-inner .eael-testimonial-user {
+  display: block;
+  font-size: 1.5rem;
+  margin: 0 0 5px;
+  font-weight: bold;
+  color: #111827;
+}
+.elementor-widget-eael-testimonial-slider .simple-layout .eael-testimonial-item-inner .eael-testimonial-user-company {
+  color: #555;
+  margin-bottom: 20px;
+}
+.elementor-widget-eael-testimonial-slider .simple-layout .eael-testimonial-item-inner .eael-testimonial-text {
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 .elementor-widget-eael-testimonial-slider .swiper-container-wrap .swiper-button-next,
 .elementor-widget-eael-testimonial-slider .swiper-container-wrap .swiper-button-prev {

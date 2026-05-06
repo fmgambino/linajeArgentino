@@ -23,6 +23,9 @@ echo wp_kses( $content['image'], Helper::eael_allowed_icon_tags() );
 echo '</div>';
 
 $eael_ct_content = '<div class="eael-content-timeline-content">';
+$eael_ct_content .= '<span class="eael-date">';
+$eael_ct_content .= $content['date'];
+$eael_ct_content .= '</span>';
 if ( 'yes' === $settings['eael_show_title'] ) {
 	$title_tag = Helper::eael_validate_html_tag( $settings['title_tag'] );
 	$has_link  = ! empty( $content['permalink'] );
@@ -45,14 +48,10 @@ if ( ! empty( $content['image_linkable'] ) && $content['image_linkable'] === 'ye
 }
 
 if ( 'yes' == $settings['eael_show_excerpt'] ) {
-	$eael_ct_content .= $content['excerpt'];
+	$eael_ct_content .= '<div class="eael-timeline-excerpt">' . $content['excerpt'] . '</div>';
 }
 
 $eael_ct_content .= $content['read_more_btn'];
-
-$eael_ct_content .= '<span class="eael-date">';
-$eael_ct_content .= $content['date'];
-$eael_ct_content .= '</span>';
 $eael_ct_content .= '</div></div>';
 
 echo wp_kses( $eael_ct_content, Helper::eael_allowed_tags() );

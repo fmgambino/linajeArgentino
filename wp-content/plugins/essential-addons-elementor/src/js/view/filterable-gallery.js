@@ -1542,6 +1542,31 @@ var filterableGallery = function ($scope, $) {
       eael_harmonic_gallery.eaelHarmonicGallery = new Harmonic_Gallery(
          eael_harmonic_gallery
       );
+
+      // Update navigation items based on filter
+      $scope.on("click", ".control", function () {
+         var buttonFilter = $(this).attr("data-filter");
+         if ($scope.find(".eael-hg-mini-wrapper").length > 0) {
+            if (buttonFilter === "*") {
+               $scope.find(".eael-hg-mini-wrapper .eael-hg-grid__cell").show();
+               $scope.find(".eael-hg-content .eael-hg-content__item").show();
+            } else {
+               $scope.find(".eael-hg-mini-wrapper .eael-hg-grid__cell").hide();
+               $scope
+                  .find(
+                     ".eael-hg-mini-wrapper .eael-hg-grid__cell" + buttonFilter
+                  )
+                  .show();
+
+               $scope.find(".eael-hg-content .eael-hg-content__item").hide();
+               $scope
+                  .find(
+                     ".eael-hg-content .eael-hg-content__item" + buttonFilter
+                  )
+                  .show();
+            }
+         }
+      });
    }
 
    // Preload images then remove loader (loading class) from body

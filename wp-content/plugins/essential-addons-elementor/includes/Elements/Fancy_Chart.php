@@ -4,6 +4,7 @@ namespace Essential_Addons_Elementor\Pro\Elements;
 
 use \Elementor\Controls_Manager;
 use \Elementor\Group_Control_Typography;
+use Elementor\Repeater;
 use \Elementor\Widget_Base;
 use \Elementor\Plugin;
 
@@ -80,7 +81,7 @@ class Fancy_Chart extends Widget_Base {
 				'placeholder' => esc_html__( 'Type your chart title', 'essential-addons-elementor' ),
 				'default'     => esc_html__( 'Sample Chart Title', 'essential-addons-elementor' ),
 				'dynamic'     => [ 'active' => true ],
-				'ai'          => [ 'active' => false, ],
+				'ai'          => [ 'active' => true, ],
 			]
 		);
 
@@ -346,7 +347,7 @@ class Fancy_Chart extends Widget_Base {
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => esc_html__( '$', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -358,7 +359,7 @@ class Fancy_Chart extends Widget_Base {
 				'type'        => Controls_Manager::TEXT,
 				'placeholder' => esc_html__( 'thousands', 'essential-addons-elementor' ),
 				'ai' => [
-					'active' => false,
+					'active' => true,
 				],
 			]
 		);
@@ -455,7 +456,7 @@ class Fancy_Chart extends Widget_Base {
 		$this->add_control(
 			'eael_fancy_chart_demo_json',
 			[
-				'type'            => Controls_Manager  :: RAW_HTML,
+				'type'            => Controls_Manager::RAW_HTML,
 				'raw'             => '<strong>Dataset Format: </strong> <br>
                 {<br>
                     "category": ["Category 1", "Category 2"], <br>
@@ -631,7 +632,7 @@ Dataset 4, 45, 26, 12, 60
 				'condition'   => [
 					'eael_fancy_chart_data_option_type' => 'google_sheet',
 				],
-				'ai'          => [ 'active' => false, ],
+				'ai'          => [ 'active' => true, ],
 			]
 		);
 
@@ -644,7 +645,7 @@ Dataset 4, 45, 26, 12, 60
 				'condition'   => [
 					'eael_fancy_chart_data_option_type' => 'google_sheet',
 				],
-				'ai'          => [ 'active' => false, ],
+				'ai'          => [ 'active' => true, ],
 			]
 		);
 
@@ -658,7 +659,7 @@ Dataset 4, 45, 26, 12, 60
 				'condition'   => [
 					'eael_fancy_chart_data_option_type' => 'google_sheet',
 				],
-				'ai'          => [ 'active' => false, ],
+				'ai'          => [ 'active' => true, ],
 			]
 		);
 
@@ -676,7 +677,7 @@ Dataset 4, 45, 26, 12, 60
 			]
 		);
 
-		$repeater = new \Elementor\Repeater();
+		$repeater = new Repeater();
 
 		$repeater->add_control(
 			'eael_fancy_chart_category',
@@ -686,7 +687,7 @@ Dataset 4, 45, 26, 12, 60
 				'placeholder' => esc_html__( 'Category Title', 'essential-addons-elementor' ),
 				'label_block' => true,
 				'dynamic'     => [ 'active' => true ],
-				'ai'          => [ 'active' => false, ],
+				'ai'          => [ 'active' => true, ],
 			]
 		);
 
@@ -724,7 +725,7 @@ Dataset 4, 45, 26, 12, 60
 		/**
 		 * Data List
 		 */
-		$data_repeater = new \Elementor\Repeater();
+		$data_repeater = new Repeater();
 
 		$data_repeater->add_control(
 			'eael_data_chart_list',
@@ -734,7 +735,7 @@ Dataset 4, 45, 26, 12, 60
 				'placeholder' => esc_html__( 'Value', 'essential-addons-elementor' ),
 				'label_block' => true,
 				'dynamic'     => [ 'active' => true ],
-				'ai'          => [ 'active' => false, ],
+				'ai'          => [ 'active' => true, ],
 			]
 		);
 
@@ -794,7 +795,7 @@ Dataset 4, 45, 26, 12, 60
 		/**
 		 * Group Data List
 		 */
-		$group_data_repeater = new \Elementor\Repeater();
+		$group_data_repeater = new Repeater();
 
 		$group_data_repeater->add_control(
 			'eael_group_data_chart_title',
@@ -804,7 +805,7 @@ Dataset 4, 45, 26, 12, 60
 				'placeholder' => esc_html__( 'Data Label', 'essential-addons-elementor' ),
 				'label_block' => true,
 				'dynamic'     => [ 'active' => true ],
-				'ai'          => [ 'active' => false, ],
+				'ai'          => [ 'active' => true, ],
 			]
 		);
 
@@ -816,7 +817,7 @@ Dataset 4, 45, 26, 12, 60
 				'placeholder' => esc_html__( 'Value', 'essential-addons-elementor' ),
 				'label_block' => true,
 				'dynamic'     => [ 'active' => true ],
-				'ai'          => [ 'active' => false, ],
+				'ai'          => [ 'active' => true, ],
 			]
 		);
 
@@ -1188,6 +1189,18 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 			]
 		);
 
+//		$this->add_control(
+//			'eael_fancy_chart_data_label_font_family',
+//			[
+//				'label' => esc_html__( 'Font Family', 'essential-addons-elementor' ),
+//				'type'  => Controls_Manager::FONT,
+//				'selectors' => [
+//					'{{WRAPPER}} .eael_fancy_chart' => 'font-family: {{VALUE}}',
+//				],
+//			]
+//		);
+
+
 		$this->end_controls_section();
 
 
@@ -1540,6 +1553,51 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 			]
 		);
 
+		$this->add_control(
+			'eael_fancy_chart_x_label_wrap',
+			[
+				'label'        => esc_html__( 'Enable Text Wrap', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => esc_html__( 'Yes', 'essential-addons-elementor' ),
+				'label_off'    => esc_html__( 'No', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => '',
+				'description'  => esc_html__( 'Enable multiline text for long category labels', 'essential-addons-elementor' ),
+			]
+		);
+
+		$this->add_control(
+			'eael_fancy_chart_x_label_max_chars',
+			[
+				'label'       => esc_html__( 'Max Characters Per Line', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::NUMBER,
+				'min'         => 5,
+				'max'         => 100,
+				'step'        => 1,
+				'default'     => 15,
+				'description' => esc_html__( 'Maximum number of characters per line before wrapping', 'essential-addons-elementor' ),
+				'condition'   => [
+					'eael_fancy_chart_x_label_wrap' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+			'eael_fancy_chart_x_label_rotate',
+			[
+				'label'       => esc_html__( 'Disable Label Rotation', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::SWITCHER,
+				'label_on'    => esc_html__( 'Yes', 'essential-addons-elementor' ),
+				'label_off'   => esc_html__( 'No', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'     => '',
+				'description' => esc_html__( 'Disable automatic rotation of labels (recommended when text wrap is enabled)', 'essential-addons-elementor' ),
+				'condition'   => [
+					'eael_fancy_chart_x_label_wrap' => 'yes',
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
 		//Y-Axis
@@ -1817,6 +1875,101 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 		return $default;
 	}
 
+	/**
+	 * Wrap category labels for multiline text
+	 *
+	 * @param array $categories Array of category labels
+	 * @param bool $enable_wrap Whether to enable text wrapping
+	 * @param int $max_chars Maximum characters per line
+	 * @return array Modified categories array
+	 */
+	protected function eael_wrap_category_labels( $categories, $enable_wrap, $max_chars = 15 ) {
+		if ( ! $enable_wrap || empty( $categories ) ) {
+			return $categories;
+		}
+
+		$wrapped_categories = [];
+		foreach ( $categories as $category ) {
+			// Skip if already an array
+			if ( is_array( $category ) ) {
+				$wrapped_categories[] = $category;
+				continue;
+			}
+
+			$category = (string) $category;
+			// If category is shorter than max chars, keep as is
+			if ( strlen( $category ) <= $max_chars ) {
+				$wrapped_categories[] = $category;
+				continue;
+			}
+
+			// Split long labels into multiple lines
+			$words = explode( ' ', $category );
+			$lines = [];
+			$current_line = '';
+
+			foreach ( $words as $word ) {
+				$test_line = empty( $current_line ) ? $word : $current_line . ' ' . $word;
+
+				if ( strlen( $test_line ) <= $max_chars ) {
+					$current_line = $test_line;
+				} else {
+					if ( ! empty( $current_line ) ) {
+						$lines[] = $current_line;
+						$current_line = $word;
+					} else {
+						// Single word longer than max_chars, split it
+						$lines[] = substr( $word, 0, $max_chars );
+						$current_line = substr( $word, $max_chars );
+					}
+				}
+			}
+
+			if ( ! empty( $current_line ) ) {
+				$lines[] = $current_line;
+			}
+
+			// If we have multiple lines, use array format, otherwise keep as string
+			$wrapped_categories[] = count( $lines ) > 1 ? $lines : $category;
+		}
+
+		return $wrapped_categories;
+	}
+
+	/**
+	 * Get processed xaxis configuration with text wrapping support
+	 *
+	 * @param array $settings Widget settings
+	 * @param array $categories Original categories array
+	 * @param array $fancy_chart_settings Processed chart settings
+	 * @return array xaxis configuration array
+	 */
+	protected function eael_get_xaxis_config( $settings, $categories, $fancy_chart_settings ) {
+		// Apply text wrapping to categories if enabled
+		$enable_wrap = isset( $settings['eael_fancy_chart_x_label_wrap'] ) && $settings['eael_fancy_chart_x_label_wrap'] === 'yes';
+		$max_chars = isset( $settings['eael_fancy_chart_x_label_max_chars'] ) ? intval( $settings['eael_fancy_chart_x_label_max_chars'] ) : 15;
+		$processed_categories = $this->eael_wrap_category_labels( $categories, $enable_wrap, $max_chars );
+
+		// Build xaxis labels configuration
+		$xaxis_labels = [
+			'show'  => $fancy_chart_settings['eael_fancy_chart_data_x_label'],
+			'style' => [
+				'cssClass' => 'eael_fancy_cahrt_xaxis',
+				'colors'   => $settings['eael_chart_front_color_x_axis'],
+			],
+		];
+
+		// Disable rotation if text wrap is enabled and rotation disable is checked
+		if ( $enable_wrap && isset( $settings['eael_fancy_chart_x_label_rotate'] ) && $settings['eael_fancy_chart_x_label_rotate'] === 'yes' ) {
+			$xaxis_labels['rotate'] = 0;
+		}
+
+		return [
+			'categories' => $processed_categories,
+			'labels'     => $xaxis_labels
+		];
+	}
+
 	//Legend settings method
 	protected function get_chart_legend_options( $settings ) {
 		$fancy_chart_settings = $this->get_fancy_chart_settings( $settings );
@@ -1876,7 +2029,7 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 		if ( isset( $settings['eael_fancy_chart_chart_type_mobile'], $settings['eael_fancy_chart_bar_width_mobile'] ) ) {
 			$responsive_array_set[] = $this->eael_get_breackpoint_options( $get_responsive_values, $settings, 'Mobile Portrait', 'mobile' );
 		}
-		
+
 		if ( isset( $settings['eael_fancy_chart_bar_width_mobile_extra'], $settings['eael_fancy_chart_bar_width_mobile_extra'] ) ) {
 			$responsive_array_set[] = $this->eael_get_breackpoint_options( $get_responsive_values, $settings, 'Mobile Landscape', 'mobile_extra' );
 		}
@@ -1888,6 +2041,9 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 		if ( isset( $settings['eael_fancy_chart_bar_width_tablet_extra'], $settings['eael_fancy_chart_bar_width_tablet_extra'] ) ) {
 			$responsive_array_set[] = $this->eael_get_breackpoint_options( $get_responsive_values, $settings, 'Tablet Landscape', 'tablet_extra' );
 		}
+
+		// Get xaxis configuration with text wrapping support
+		$xaxis_config = $this->eael_get_xaxis_config( $settings, $eael_dafault_data_attrs['eael_chart_data_cat_set'], $fancy_chart_settings );
 
 		$data_options = [
 			'chart'       => [
@@ -1911,17 +2067,12 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 				'stacked'    => $stacked
 			],
 			'series'      => $eael_dafault_data_attrs['eael_chart_data_set'],
-			'xaxis'       => [
-				'categories' => $eael_dafault_data_attrs['eael_chart_data_cat_set'],
-				'position'   => $fancy_chart_settings['eael_fancy_chart_data_x_position'],
-				'labels'     => [
-					'show'  => $fancy_chart_settings['eael_fancy_chart_data_x_label'],
-					'style' => [
-						'cssClass' => 'eael_fancy_cahrt_xaxis',
-						'colors'   => $settings['eael_chart_front_color_x_axis'],
-					],
+			'xaxis'       => array_merge(
+				$xaxis_config,
+				[
+					'position' => $fancy_chart_settings['eael_fancy_chart_data_x_position']
 				]
-			],
+			),
 			'yaxis'       => [
 				'show'     => true,
 				'opposite' => ( $fancy_chart_settings['eael_fancy_chart_data_y_position'] == 0 ) ? '' : $fancy_chart_settings['eael_fancy_chart_data_y_position'],
@@ -2011,6 +2162,9 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 		$fancy_chart_settings = $this->get_fancy_chart_settings( $settings );
 		$stacked              = $settings['eael_fancy_chart_stacked'] === 'yes';
 
+		// Get xaxis configuration with text wrapping support
+		$xaxis_config = $this->eael_get_xaxis_config( $settings, $eael_dafault_data_attrs['eael_chart_data_cat_set'], $fancy_chart_settings );
+
 		$data_options = [
 			'chart'      => [
 				'toolbar'    => [
@@ -2033,17 +2187,12 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 				'stacked'    => $stacked
 			],
 			'series'     => $eael_dafault_data_attrs['eael_chart_data_set'],
-			'xaxis'      => [
-				'categories' => $eael_dafault_data_attrs['eael_chart_data_cat_set'],
-				'position'   => $fancy_chart_settings['eael_fancy_chart_data_x_position'],
-				'labels'     => [
-					'show'  => $fancy_chart_settings['eael_fancy_chart_data_x_label'],
-					'style' => [
-						'cssClass' => 'eael_fancy_cahrt_xaxis',
-						'colors'   => $settings['eael_chart_front_color_x_axis'],
-					],
+			'xaxis'      => array_merge(
+				$xaxis_config,
+				[
+					'position' => $fancy_chart_settings['eael_fancy_chart_data_x_position']
 				]
-			],
+			),
 			'yaxis'      => [
 				'show'     => true,
 				'opposite' => ( $fancy_chart_settings['eael_fancy_chart_data_y_position'] == 0 ) ? '' : $fancy_chart_settings['eael_fancy_chart_data_y_position'],
@@ -2121,6 +2270,10 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 	//Method for line data options
 	protected function get_chart_style_line_options( $settings, $eael_dafault_data_attrs ) {
 		$fancy_chart_settings = $this->get_fancy_chart_settings( $settings );
+
+		// Get xaxis configuration with text wrapping support
+		$xaxis_config = $this->eael_get_xaxis_config( $settings, $eael_dafault_data_attrs['eael_chart_data_cat_set'], $fancy_chart_settings );
+
 		$data_options         = [
 			'chart'      => [
 				'toolbar'    => [
@@ -2142,17 +2295,12 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 				'offsetY'    => $settings['eael_fancy_chart_offsety']['size'],
 			],
 			'series'     => $eael_dafault_data_attrs['eael_chart_data_set'],
-			'xaxis'      => [
-				'categories' => $eael_dafault_data_attrs['eael_chart_data_cat_set'],
-				'position'   => $fancy_chart_settings['eael_fancy_chart_data_x_position'],
-				'labels'     => [
-					'show'  => $fancy_chart_settings['eael_fancy_chart_data_x_label'],
-					'style' => [
-						'cssClass' => 'eael_fancy_cahrt_xaxis',
-						'colors'   => $settings['eael_chart_front_color_x_axis'],
-					],
+			'xaxis'      => array_merge(
+				$xaxis_config,
+				[
+					'position' => $fancy_chart_settings['eael_fancy_chart_data_x_position']
 				]
-			],
+			),
 			'yaxis'      => [
 				'show'     => true,
 				'opposite' => ( $fancy_chart_settings['eael_fancy_chart_data_y_position'] == 0 ) ? '' : $fancy_chart_settings['eael_fancy_chart_data_y_position'],
@@ -2223,6 +2371,10 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 	//Method for rader options
 	protected function get_chart_style_radar_options( $settings, $eael_dafault_data_attrs ) {
 		$fancy_chart_settings = $this->get_fancy_chart_settings( $settings );
+
+		// Get xaxis configuration with text wrapping support
+		$xaxis_config = $this->eael_get_xaxis_config( $settings, $eael_dafault_data_attrs['eael_chart_data_cat_set'], $fancy_chart_settings );
+
 		$data_options         = [
 			'chart'       => [
 				'toolbar'    => [
@@ -2245,12 +2397,7 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 			],
 			'series'      => $eael_dafault_data_attrs['eael_chart_data_set'],
 			'legend'      => $this->get_chart_legend_options( $settings ),
-			'xaxis'       => [
-				'categories' => $eael_dafault_data_attrs['eael_chart_data_cat_set'],
-				'labels'     => [
-					'show' => $fancy_chart_settings['eael_fancy_chart_data_x_label'],
-				]
-			],
+			'xaxis'       => $xaxis_config,
 			'tooltip'     => [
 				'enabled' => $fancy_chart_settings['eael_chart_style_tooltip_enabel'],
 				'y' => array(
@@ -2931,16 +3078,15 @@ Example: 14, 25, 35, 9, 55', 'essential-addons-elementor' ),
 		?>
 		<div <?php $this->print_render_attribute_string( 'eael-fancy-chart' ); ?>>
 			<div class="eael_fancy_chart_header">
-				<?php if ( ! empty( $settings['eael_fancy_chart_title'] ) ) { ?>
-				<<?php echo Helper::eael_validate_html_tag( $settings['eael_fancy_chart_title_tag'] ); ?> class="eael_fancy_chart_title">
-				<?php echo Helper::eael_wp_kses( $settings['eael_fancy_chart_title'] ); ?>
-			</<?php echo Helper::eael_validate_html_tag( $settings['eael_fancy_chart_title_tag'] ); ?>>
-			<?php
-			}
+				<?php 
+				if ( ! empty( $settings['eael_fancy_chart_title'] ) ) { 
+					$title_tag = Helper::eael_validate_html_tag( $settings['eael_fancy_chart_title_tag'] );
+					printf( '<%1$s class="eael_fancy_chart_title">%2$s</%1$s>', esc_attr( $title_tag ), wp_kses( $settings['eael_fancy_chart_title'], Helper::eael_allowed_tags() ) );
+				}
 
 			if ( ! empty( $settings['eael_fancy_chart_des'] ) ) { ?>
 				<p>
-					<?php echo Helper::eael_wp_kses( $settings['eael_fancy_chart_des'] ); ?>
+					<?php echo wp_kses( $settings['eael_fancy_chart_des'], Helper::eael_allowed_tags() ); ?>
 				</p>
 			<?php } ?>
 		</div>

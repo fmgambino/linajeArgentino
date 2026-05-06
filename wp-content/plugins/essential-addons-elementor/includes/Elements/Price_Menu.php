@@ -87,7 +87,7 @@ class Price_Menu extends Widget_Base {
                 'placeholder'   => __( 'Title', 'essential-addons-elementor' ),
                 'default'       => __( 'Title', 'essential-addons-elementor' ),
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -118,7 +118,7 @@ class Price_Menu extends Widget_Base {
                 ],
                 'default'       => '$49',
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
@@ -150,10 +150,90 @@ class Price_Menu extends Widget_Base {
                     'discount' => 'yes',
                 ],
                 'ai' => [
-					'active' => false,
+					'active' => true,
 				],
             ]
         );
+
+        $repeater->add_control(
+			'variation_price',
+			[
+				'label'        => __( 'Variation Price', 'essential-addons-elementor' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'label_on'     => __( 'On', 'essential-addons-elementor' ),
+				'label_off'    => __( 'Off', 'essential-addons-elementor' ),
+				'return_value' => 'yes',
+				'default'      => '',
+			]
+		);
+
+        $variation_repeater = new Repeater();
+
+		$variation_repeater->add_control(
+			'variation_label',
+			[
+				'label'       => __( 'Label', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::TEXT,
+				'placeholder' => __( 'Small', 'essential-addons-elementor' ),
+				'ai' => [
+					'active' => false,
+				],
+			]
+		);
+
+		$variation_repeater->add_control(
+			'variation_original_price',
+			[
+				'label' => __( 'Original Price', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::TEXT,
+				'placeholder' => '$15',
+				'ai' => [
+					'active' => false,
+				],
+			]
+		);
+
+		$variation_repeater->add_control(
+			'variation_price',
+			[
+				'label' => __( 'Price', 'essential-addons-elementor' ),
+				'type'  => Controls_Manager::TEXT,
+				'placeholder' => '$10',
+				'ai' => [
+					'active' => false,
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'variation_price_list',
+			[
+				'label'       => __( 'Price Variations', 'essential-addons-elementor' ),
+				'type'        => Controls_Manager::REPEATER,
+				'fields'      => $variation_repeater->get_controls(),
+				'title_field' => '{{{ variation_label }}} {{{ variation_price }}}',
+				'condition'   => [
+					'variation_price' => 'yes',
+				],
+				'default'     => [
+					[
+						'variation_label' => 'Small',
+						'variation_price' => '$10',
+					],
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'variation_price_list_note',
+			[
+				'type'      => Controls_Manager::RAW_HTML,
+				'raw'       => '<style>.elementor-control-variation_price_list .elementor-repeater-add { display: none !important; }</style>',
+				'condition' => [
+					'variation_price' => 'yes',
+				],
+			]
+		);
 
         $repeater->add_control(
             'image_switch',
@@ -741,6 +821,82 @@ class Price_Menu extends Widget_Base {
             ]
         );
 
+        $this->add_control(
+			'variation_price_heading',
+			[
+				'label'     => __( 'Price Variation', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::HEADING,
+				'separator' => 'before',
+			]
+		);
+
+        $this->add_control(
+            'variation_price_original_price_strike',
+            [
+                'label'                 => __( 'Strikethrough', 'essential-addons-elementor' ),
+                'type'                  => Controls_Manager::SWITCHER,
+                'default'               => 'yes',
+                'label_on'              => __( 'On', 'essential-addons-elementor' ),
+                'label_off'             => __( 'Off', 'essential-addons-elementor' ),
+                'return_value'          => 'yes',
+                'selectors'             => [
+                    '{{WRAPPER}} .eael-restaurant-menu .eael-price-variation-original' => 'text-decoration: line-through;',
+                ],
+            ]
+        );
+
+		$this->add_control(
+			'variation_label_color',
+			[
+				'label'     => __( 'Label Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eael-restaurant-menu .eael-price-variation-label' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'variation_label_typography',
+				'label'    => __( 'Label Typography', 'essential-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .eael-restaurant-menu .eael-price-variation-label',
+			]
+		);
+
+		$this->add_control(
+			'variation_price_color_style',
+			[
+				'label'     => __( 'Price Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .eael-restaurant-menu .eael-price-variation-amount' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
+			'variation_original_price_color_style',
+			[
+				'label'     => __( 'Original Price Color', 'essential-addons-elementor' ),
+				'type'      => Controls_Manager::COLOR,
+                'default'   => '#A3A3A3',
+				'selectors' => [
+					'{{WRAPPER}} .eael-restaurant-menu .eael-price-variation-original' => 'color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Typography::get_type(),
+			[
+				'name'     => 'variation_original_price_typography',
+				'label'    => __( 'Original Price Typography', 'essential-addons-elementor' ),
+				'selector' => '{{WRAPPER}} .eael-restaurant-menu .eael-price-variation-original',
+			]
+		);
+
         $this->end_controls_section();
 
         $this->start_controls_section(
@@ -1125,49 +1281,85 @@ class Price_Menu extends Widget_Base {
                                     <?php } ?>
                                     
                                     <?php if ( $settings['menu_style'] == 'style-1' ) { ?>
-                                        <?php if ( ! empty( $item['menu_price'] ) ) { ?>
-                                            <span class="eael-restaurant-menu-price">
-                                                <?php if ( $item['discount'] == 'yes' ) { ?>
-                                                    <span <?php $this->print_render_attribute_string( $original_price_key ); ?>>
-                                                        <?php echo esc_attr( $item['original_price'] ); ?>
-                                                    </span>
-                                                <?php } ?>
-                                                <span <?php $this->print_render_attribute_string( $discount_price_key ); ?>>
-                                                    <?php echo wp_kses( $item['menu_price'], Helper::eael_allowed_tags() ); ?>
-                                                </span>
-                                            </span>
-                                        <?php } ?>
-                                    <?php } ?>
-                                </div>
-                                
-                                <?php if ( $settings['title_separator'] == 'yes' ) { ?>
-                                    <div class="eael-price-menu-divider-wrap">
-                                        <div class="eael-price-menu-divider"></div>
-                                    </div>
-                                <?php } ?>
+                                         <span class="eael-restaurant-menu-price">
+                                             <?php if ( ! empty( $item['menu_price'] ) && 'yes' !== $item['variation_price'] ) { ?>
+                                                 <?php if ( $item['discount'] == 'yes' ) { ?>
+                                                     <span <?php $this->print_render_attribute_string( $original_price_key ); ?>>
+                                                         <?php echo esc_attr( $item['original_price'] ); ?>
+                                                     </span>
+                                                 <?php } ?>
+                                                 <span <?php $this->print_render_attribute_string( $discount_price_key ); ?>>
+                                                     <?php echo wp_kses( $item['menu_price'], Helper::eael_allowed_tags() ); ?>
+                                                 </span>
+                                             <?php } ?>
 
-                                <?php
-                                    if ( ! empty( $item['menu_description'] ) ) {
-                                        echo '<div '; $this->print_render_attribute_string( $description_key ) ; echo '>';
-                                        echo wp_kses( $item['menu_description'], Helper::eael_allowed_tags() );
-                                        echo '</div>';
-                                    }
-                                ?>
+                                             <?php if ( 'yes' === $item['variation_price'] && ! empty( $item['variation_price_list'] ) ) : ?>
+                                                 <div class="eael-price-variations">
+                                                     <?php foreach ( $item['variation_price_list'] as $variation ) : ?>
+                                                         <span class="eael-price-variation-item">
+                                                             <?php if ( ! empty( $variation['variation_label'] ) ) : ?>
+                                                                 <span class="eael-price-variation-label"><?php echo esc_html( $variation['variation_label'] ); ?></span>
+                                                             <?php endif; ?>
+                                                             <?php if ( ! empty( $variation['variation_original_price'] ) ) : ?>
+                                                                 <span class="eael-price-variation-original"><?php echo esc_html( $variation['variation_original_price'] ); ?></span>
+                                                             <?php endif; ?>
+                                                             <?php if ( ! empty( $variation['variation_price'] ) ) : ?>
+                                                                 <span class="eael-price-variation-amount"><?php echo esc_html( $variation['variation_price'] ); ?></span>
+                                                             <?php endif; ?>
+                                                         </span>
+                                                     <?php endforeach; ?>
+                                                 </div>
+                                             <?php endif; ?>
+                                         </span>
+                                     <?php } ?>
+                                 </div>
+                                 
+                                 <?php if ( $settings['title_separator'] == 'yes' ) { ?>
+                                     <div class="eael-price-menu-divider-wrap">
+                                         <div class="eael-price-menu-divider"></div>
+                                     </div>
+                                 <?php } ?>
 
-                                <?php if ( $settings['menu_style'] != 'style-1' ) { ?>
-                                    <?php if ( ! empty( $item['menu_price'] ) ) { ?>
-                                        <span class="eael-restaurant-menu-price">
-                                            <?php if ( $item['discount'] == 'yes' ) { ?>
-                                                <span <?php $this->print_render_attribute_string( $original_price_key ); ?>>
-                                                    <?php echo esc_attr( $item['original_price'] ); ?>
-                                                </span>
-                                            <?php } ?>
-                                            <span <?php $this->print_render_attribute_string( $discount_price_key ); ?>>
-                                                <?php echo wp_kses( $item['menu_price'], Helper::eael_allowed_tags() ); ?>
-                                            </span>
-                                        </span>
-                                    <?php } ?>
-                                <?php } ?>
+                                 <?php
+                                     if ( ! empty( $item['menu_description'] ) ) {
+                                         echo '<div '; $this->print_render_attribute_string( $description_key ) ; echo '>';
+                                         echo wp_kses( $item['menu_description'], Helper::eael_allowed_tags() );
+                                         echo '</div>';
+                                     }
+                                 ?>
+
+                                 <?php if ( $settings['menu_style'] != 'style-1' ) { ?>
+                                     <span class="eael-restaurant-menu-price">
+                                         <?php if ( ! empty( $item['menu_price'] ) && 'yes' !== $item['variation_price'] ) { ?>
+                                             <?php if ( $item['discount'] == 'yes' ) { ?>
+                                                 <span <?php $this->print_render_attribute_string( $original_price_key ); ?>>
+                                                     <?php echo esc_attr( $item['original_price'] ); ?>
+                                                 </span>
+                                             <?php } ?>
+                                             <span <?php $this->print_render_attribute_string( $discount_price_key ); ?>>
+                                                 <?php echo wp_kses( $item['menu_price'], Helper::eael_allowed_tags() ); ?>
+                                             </span>
+                                         <?php } ?>
+
+                                         <?php if ( 'yes' === $item['variation_price'] && ! empty( $item['variation_price_list'] ) ) : ?>
+                                             <div class="eael-price-variations">
+                                                 <?php foreach ( $item['variation_price_list'] as $variation ) : ?>
+                                                     <span class="eael-price-variation-item">
+                                                         <?php if ( ! empty( $variation['variation_label'] ) ) : ?>
+                                                             <span class="eael-price-variation-label"><?php echo esc_html( $variation['variation_label'] ); ?></span>
+                                                         <?php endif; ?>
+                                                         <?php if ( ! empty( $variation['variation_original_price'] ) ) : ?>
+                                                             <span class="eael-price-variation-original"><?php echo esc_html( $variation['variation_original_price'] ); ?></span>
+                                                         <?php endif; ?>
+                                                         <?php if ( ! empty( $variation['variation_price'] ) ) : ?>
+                                                             <span class="eael-price-variation-amount"><?php echo esc_html( $variation['variation_price'] ); ?></span>
+                                                         <?php endif; ?>
+                                                     </span>
+                                                 <?php endforeach; ?>
+                                             </div>
+                                         <?php endif; ?>
+                                     </span>
+                                 <?php } ?>
                             </div>
                         </div>
                         <?php if( $has_link && 'full_item' === $settings['link_apply_on'] ){ echo '</a>'; } ?>

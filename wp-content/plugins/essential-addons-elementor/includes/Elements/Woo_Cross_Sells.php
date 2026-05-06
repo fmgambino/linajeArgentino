@@ -280,7 +280,7 @@ class Woo_Cross_Sells extends Widget_Base {
 					'active' => true,
 				],
 				'ai'          => [
-					'active' => false,
+					'active' => true,
 				]
 			]
 		);
@@ -314,7 +314,7 @@ class Woo_Cross_Sells extends Widget_Base {
 				'label_block' => false,
 				'default'     => __( 'You may be interested in…', 'essential-addons-elementor' ),
 				'ai'          => [
-					'active' => false,
+					'active' => true,
 				],
 				'dynamic'     => [
 					'active' => true,
@@ -396,7 +396,7 @@ class Woo_Cross_Sells extends Widget_Base {
 				'label_block' => false,
 				'default'     => __( 'View Product', 'essential-addons-elementor' ),
 				'ai'          => [
-					'active' => false,
+					'active' => true,
 				],
 				'dynamic'     => [
 					'active' => true,
@@ -412,7 +412,7 @@ class Woo_Cross_Sells extends Widget_Base {
 				'label_block' => false,
 				'default'     => __( 'Add to Cart', 'essential-addons-elementor' ),
 				'ai'          => [
-					'active' => false,
+					'active' => true,
 				],
 				'dynamic'     => [
 					'active' => true,
@@ -1127,7 +1127,8 @@ class Woo_Cross_Sells extends Widget_Base {
 
 		if ( empty( $cross_sells ) ) {
 			if ( Plugin::instance()->editor->is_edit_mode() ) {
-				printf( '<center>%s</center>', __( 'To view the <strong>Woo Cross Sells</strong>, you must add products to the cart that has cross-selling items with it.', 'essential-addons-elementor' ) ); //This is a static value no.
+				//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo '<center>' . __( 'To view the <strong>Woo Cross Sells</strong>, you must add products to the cart that has cross-selling items with it.', 'essential-addons-elementor' ) . '</center>';
 			}
 
 			return;

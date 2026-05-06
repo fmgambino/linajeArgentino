@@ -1,0 +1,468 @@
+﻿Type,SKU,Name,Published,Is featured?,Visibility in catalog,Short description,Description,Regular price,Categories,Tags,Images,Parent,Attribute 1 name,Attribute 1 value(s),Attribute 1 visible,Attribute 1 global,Attribute 2 name,Attribute 2 value(s),Attribute 2 visible,Attribute 2 global,Manage stock?,Stock,In stock?,Meta: pagina_catalogo
+variable,LIN-01-sweater-liso,Sweater Liso,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 1.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL | 3XL,1,0,Color,negro | gris topo | gris | marino | cámel | beige,1,0,0,,1,1
+variation,LIN-01-SWEATER-LISO-NEGRO-S,Sweater Liso - Negro - S,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,S,,0,Color,negro,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-NEGRO-M,Sweater Liso - Negro - M,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,M,,0,Color,negro,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-NEGRO-L,Sweater Liso - Negro - L,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,L,,0,Color,negro,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-NEGRO-XL,Sweater Liso - Negro - XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,XL,,0,Color,negro,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-NEGRO-2XL,Sweater Liso - Negro - 2XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,2XL,,0,Color,negro,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-NEGRO-3XL,Sweater Liso - Negro - 3XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,3XL,,0,Color,negro,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-TOPO-S,Sweater Liso - Gris Topo - S,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,S,,0,Color,gris topo,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-TOPO-M,Sweater Liso - Gris Topo - M,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,M,,0,Color,gris topo,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-TOPO-L,Sweater Liso - Gris Topo - L,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,L,,0,Color,gris topo,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-TOPO-XL,Sweater Liso - Gris Topo - XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,XL,,0,Color,gris topo,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-TOPO-2XL,Sweater Liso - Gris Topo - 2XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,2XL,,0,Color,gris topo,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-TOPO-3XL,Sweater Liso - Gris Topo - 3XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,3XL,,0,Color,gris topo,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-S,Sweater Liso - Gris - S,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,S,,0,Color,gris,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-M,Sweater Liso - Gris - M,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,M,,0,Color,gris,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-L,Sweater Liso - Gris - L,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,L,,0,Color,gris,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-XL,Sweater Liso - Gris - XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,XL,,0,Color,gris,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-2XL,Sweater Liso - Gris - 2XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,2XL,,0,Color,gris,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-GRIS-3XL,Sweater Liso - Gris - 3XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,3XL,,0,Color,gris,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-MARINO-S,Sweater Liso - Marino - S,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,S,,0,Color,marino,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-MARINO-M,Sweater Liso - Marino - M,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,M,,0,Color,marino,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-MARINO-L,Sweater Liso - Marino - L,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,L,,0,Color,marino,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-MARINO-XL,Sweater Liso - Marino - XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,XL,,0,Color,marino,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-MARINO-2XL,Sweater Liso - Marino - 2XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,2XL,,0,Color,marino,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-MARINO-3XL,Sweater Liso - Marino - 3XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,3XL,,0,Color,marino,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-CAMEL-S,Sweater Liso - Cámel - S,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,S,,0,Color,cámel,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-CAMEL-M,Sweater Liso - Cámel - M,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,M,,0,Color,cámel,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-CAMEL-L,Sweater Liso - Cámel - L,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,L,,0,Color,cámel,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-CAMEL-XL,Sweater Liso - Cámel - XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,XL,,0,Color,cámel,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-CAMEL-2XL,Sweater Liso - Cámel - 2XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,2XL,,0,Color,cámel,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-CAMEL-3XL,Sweater Liso - Cámel - 3XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,3XL,,0,Color,cámel,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-BEIGE-S,Sweater Liso - Beige - S,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,S,,0,Color,beige,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-BEIGE-M,Sweater Liso - Beige - M,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,M,,0,Color,beige,,0,1,1,1,1
+variation,LIN-01-SWEATER-LISO-BEIGE-L,Sweater Liso - Beige - L,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,L,,0,Color,beige,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-BEIGE-XL,Sweater Liso - Beige - XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,XL,,0,Color,beige,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-BEIGE-2XL,Sweater Liso - Beige - 2XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,2XL,,0,Color,beige,,0,1,2,1,1
+variation,LIN-01-SWEATER-LISO-BEIGE-3XL,Sweater Liso - Beige - 3XL,1,0,visible,,,,,,,LIN-01-sweater-liso,Talle,3XL,,0,Color,beige,,0,1,1,1,1
+variable,LIN-02-sweater-liso-con-pitucon,Sweater Liso Con Pitucon,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 2.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris topo | gris | marino | cámel | beige,1,0,0,,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-NEGRO-S,Sweater Liso Con Pitucon - Negro - S,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,S,,0,Color,negro,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-NEGRO-M,Sweater Liso Con Pitucon - Negro - M,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,M,,0,Color,negro,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-NEGRO-L,Sweater Liso Con Pitucon - Negro - L,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,L,,0,Color,negro,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-NEGRO-XL,Sweater Liso Con Pitucon - Negro - XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,XL,,0,Color,negro,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-NEGRO-2XL,Sweater Liso Con Pitucon - Negro - 2XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,2XL,,0,Color,negro,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-TOPO-S,Sweater Liso Con Pitucon - Gris Topo - S,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,S,,0,Color,gris topo,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-TOPO-M,Sweater Liso Con Pitucon - Gris Topo - M,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,M,,0,Color,gris topo,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-TOPO-L,Sweater Liso Con Pitucon - Gris Topo - L,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,L,,0,Color,gris topo,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-TOPO-XL,Sweater Liso Con Pitucon - Gris Topo - XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,XL,,0,Color,gris topo,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-TOPO-2XL,Sweater Liso Con Pitucon - Gris Topo - 2XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,2XL,,0,Color,gris topo,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-S,Sweater Liso Con Pitucon - Gris - S,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,S,,0,Color,gris,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-M,Sweater Liso Con Pitucon - Gris - M,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,M,,0,Color,gris,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-L,Sweater Liso Con Pitucon - Gris - L,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,L,,0,Color,gris,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-XL,Sweater Liso Con Pitucon - Gris - XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,XL,,0,Color,gris,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-GRIS-2XL,Sweater Liso Con Pitucon - Gris - 2XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,2XL,,0,Color,gris,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-MARINO-S,Sweater Liso Con Pitucon - Marino - S,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,S,,0,Color,marino,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-MARINO-M,Sweater Liso Con Pitucon - Marino - M,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,M,,0,Color,marino,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-MARINO-L,Sweater Liso Con Pitucon - Marino - L,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,L,,0,Color,marino,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-MARINO-XL,Sweater Liso Con Pitucon - Marino - XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,XL,,0,Color,marino,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-MARINO-2XL,Sweater Liso Con Pitucon - Marino - 2XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,2XL,,0,Color,marino,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-CAMEL-S,Sweater Liso Con Pitucon - Cámel - S,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,S,,0,Color,cámel,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-CAMEL-M,Sweater Liso Con Pitucon - Cámel - M,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,M,,0,Color,cámel,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-CAMEL-L,Sweater Liso Con Pitucon - Cámel - L,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,L,,0,Color,cámel,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-CAMEL-XL,Sweater Liso Con Pitucon - Cámel - XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,XL,,0,Color,cámel,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-CAMEL-2XL,Sweater Liso Con Pitucon - Cámel - 2XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,2XL,,0,Color,cámel,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-BEIGE-S,Sweater Liso Con Pitucon - Beige - S,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,S,,0,Color,beige,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-BEIGE-M,Sweater Liso Con Pitucon - Beige - M,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,M,,0,Color,beige,,0,1,1,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-BEIGE-L,Sweater Liso Con Pitucon - Beige - L,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,L,,0,Color,beige,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-BEIGE-XL,Sweater Liso Con Pitucon - Beige - XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,XL,,0,Color,beige,,0,1,2,1,2
+variation,LIN-02-SWEATER-LISO-CON-PITUCON-BEIGE-2XL,Sweater Liso Con Pitucon - Beige - 2XL,1,0,visible,,,,,,,LIN-02-sweater-liso-con-pitucon,Talle,2XL,,0,Color,beige,,0,1,2,1,2
+variable,LIN-03-sweater-tramado,Sweater Tramado,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 3.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris claro | marino | cámel | beige,1,0,0,,1,3
+variation,LIN-03-SWEATER-TRAMADO-NEGRO-S,Sweater Tramado - Negro - S,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,S,,0,Color,negro,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-NEGRO-M,Sweater Tramado - Negro - M,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,M,,0,Color,negro,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-NEGRO-L,Sweater Tramado - Negro - L,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,L,,0,Color,negro,,0,1,4,1,3
+variation,LIN-03-SWEATER-TRAMADO-NEGRO-XL,Sweater Tramado - Negro - XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,XL,,0,Color,negro,,0,1,4,1,3
+variation,LIN-03-SWEATER-TRAMADO-NEGRO-2XL,Sweater Tramado - Negro - 2XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,2XL,,0,Color,negro,,0,1,4,1,3
+variation,LIN-03-SWEATER-TRAMADO-GRIS-CLARO-S,Sweater Tramado - Gris Claro - S,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,S,,0,Color,gris claro,,0,1,1,1,3
+variation,LIN-03-SWEATER-TRAMADO-GRIS-CLARO-M,Sweater Tramado - Gris Claro - M,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,M,,0,Color,gris claro,,0,1,1,1,3
+variation,LIN-03-SWEATER-TRAMADO-GRIS-CLARO-L,Sweater Tramado - Gris Claro - L,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,L,,0,Color,gris claro,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-GRIS-CLARO-XL,Sweater Tramado - Gris Claro - XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,XL,,0,Color,gris claro,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-GRIS-CLARO-2XL,Sweater Tramado - Gris Claro - 2XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,2XL,,0,Color,gris claro,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-MARINO-S,Sweater Tramado - Marino - S,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,S,,0,Color,marino,,0,1,1,1,3
+variation,LIN-03-SWEATER-TRAMADO-MARINO-M,Sweater Tramado - Marino - M,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,M,,0,Color,marino,,0,1,1,1,3
+variation,LIN-03-SWEATER-TRAMADO-MARINO-L,Sweater Tramado - Marino - L,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,L,,0,Color,marino,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-MARINO-XL,Sweater Tramado - Marino - XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,XL,,0,Color,marino,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-MARINO-2XL,Sweater Tramado - Marino - 2XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,2XL,,0,Color,marino,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-CAMEL-S,Sweater Tramado - Cámel - S,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,S,,0,Color,cámel,,0,1,1,1,3
+variation,LIN-03-SWEATER-TRAMADO-CAMEL-M,Sweater Tramado - Cámel - M,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,M,,0,Color,cámel,,0,1,1,1,3
+variation,LIN-03-SWEATER-TRAMADO-CAMEL-L,Sweater Tramado - Cámel - L,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,L,,0,Color,cámel,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-CAMEL-XL,Sweater Tramado - Cámel - XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,XL,,0,Color,cámel,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-CAMEL-2XL,Sweater Tramado - Cámel - 2XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,2XL,,0,Color,cámel,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-BEIGE-S,Sweater Tramado - Beige - S,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,S,,0,Color,beige,,0,1,1,1,3
+variation,LIN-03-SWEATER-TRAMADO-BEIGE-M,Sweater Tramado - Beige - M,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,M,,0,Color,beige,,0,1,1,1,3
+variation,LIN-03-SWEATER-TRAMADO-BEIGE-L,Sweater Tramado - Beige - L,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,L,,0,Color,beige,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-BEIGE-XL,Sweater Tramado - Beige - XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,XL,,0,Color,beige,,0,1,2,1,3
+variation,LIN-03-SWEATER-TRAMADO-BEIGE-2XL,Sweater Tramado - Beige - 2XL,1,0,visible,,,,,,,LIN-03-sweater-tramado,Talle,2XL,,0,Color,beige,,0,1,2,1,3
+variable,LIN-04-sweater-tramado-2,Sweater Tramado 2,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 4.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | marino | cámel | beige,1,0,0,,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-NEGRO-S,Sweater Tramado 2 - Negro - S,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,S,,0,Color,negro,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-NEGRO-M,Sweater Tramado 2 - Negro - M,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,M,,0,Color,negro,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-NEGRO-L,Sweater Tramado 2 - Negro - L,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,L,,0,Color,negro,,0,1,3,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-NEGRO-XL,Sweater Tramado 2 - Negro - XL,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,XL,,0,Color,negro,,0,1,3,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-NEGRO-2XL,Sweater Tramado 2 - Negro - 2XL,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,2XL,,0,Color,negro,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-MARINO-S,Sweater Tramado 2 - Marino - S,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,S,,0,Color,marino,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-MARINO-M,Sweater Tramado 2 - Marino - M,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,M,,0,Color,marino,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-MARINO-L,Sweater Tramado 2 - Marino - L,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,L,,0,Color,marino,,0,1,3,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-MARINO-XL,Sweater Tramado 2 - Marino - XL,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,XL,,0,Color,marino,,0,1,3,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-MARINO-2XL,Sweater Tramado 2 - Marino - 2XL,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,2XL,,0,Color,marino,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-CAMEL-S,Sweater Tramado 2 - Cámel - S,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,S,,0,Color,cámel,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-CAMEL-M,Sweater Tramado 2 - Cámel - M,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,M,,0,Color,cámel,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-CAMEL-L,Sweater Tramado 2 - Cámel - L,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,L,,0,Color,cámel,,0,1,3,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-CAMEL-XL,Sweater Tramado 2 - Cámel - XL,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,XL,,0,Color,cámel,,0,1,3,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-CAMEL-2XL,Sweater Tramado 2 - Cámel - 2XL,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,2XL,,0,Color,cámel,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-BEIGE-S,Sweater Tramado 2 - Beige - S,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,S,,0,Color,beige,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-BEIGE-M,Sweater Tramado 2 - Beige - M,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,M,,0,Color,beige,,0,1,2,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-BEIGE-L,Sweater Tramado 2 - Beige - L,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,L,,0,Color,beige,,0,1,3,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-BEIGE-XL,Sweater Tramado 2 - Beige - XL,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,XL,,0,Color,beige,,0,1,3,1,4
+variation,LIN-04-SWEATER-TRAMADO-2-BEIGE-2XL,Sweater Tramado 2 - Beige - 2XL,1,0,visible,,,,,,,LIN-04-sweater-tramado-2,Talle,2XL,,0,Color,beige,,0,1,2,1,4
+variable,LIN-05-sweater-grueso-tramado,Sweater Grueso Tramado,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 5.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris melange | gris claro melange | marino melange | marrón melange | beige melange,1,0,0,,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-NEGRO-S,Sweater Grueso Tramado - Negro - S,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,S,,0,Color,negro,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-NEGRO-M,Sweater Grueso Tramado - Negro - M,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,M,,0,Color,negro,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-NEGRO-L,Sweater Grueso Tramado - Negro - L,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,L,,0,Color,negro,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-NEGRO-XL,Sweater Grueso Tramado - Negro - XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,XL,,0,Color,negro,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-NEGRO-2XL,Sweater Grueso Tramado - Negro - 2XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,2XL,,0,Color,negro,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-MELANGE-S,Sweater Grueso Tramado - Gris Melange - S,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,S,,0,Color,gris melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-MELANGE-M,Sweater Grueso Tramado - Gris Melange - M,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,M,,0,Color,gris melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-MELANGE-L,Sweater Grueso Tramado - Gris Melange - L,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,L,,0,Color,gris melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-MELANGE-XL,Sweater Grueso Tramado - Gris Melange - XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,XL,,0,Color,gris melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-MELANGE-2XL,Sweater Grueso Tramado - Gris Melange - 2XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,2XL,,0,Color,gris melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-CLARO-MELANGE-S,Sweater Grueso Tramado - Gris Claro Melange - S,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,S,,0,Color,gris claro melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-CLARO-MELANGE-M,Sweater Grueso Tramado - Gris Claro Melange - M,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,M,,0,Color,gris claro melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-CLARO-MELANGE-L,Sweater Grueso Tramado - Gris Claro Melange - L,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,L,,0,Color,gris claro melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-CLARO-MELANGE-XL,Sweater Grueso Tramado - Gris Claro Melange - XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,XL,,0,Color,gris claro melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-GRIS-CLARO-MELANGE-2XL,Sweater Grueso Tramado - Gris Claro Melange - 2XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,2XL,,0,Color,gris claro melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARINO-MELANGE-S,Sweater Grueso Tramado - Marino Melange - S,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,S,,0,Color,marino melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARINO-MELANGE-M,Sweater Grueso Tramado - Marino Melange - M,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,M,,0,Color,marino melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARINO-MELANGE-L,Sweater Grueso Tramado - Marino Melange - L,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,L,,0,Color,marino melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARINO-MELANGE-XL,Sweater Grueso Tramado - Marino Melange - XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,XL,,0,Color,marino melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARINO-MELANGE-2XL,Sweater Grueso Tramado - Marino Melange - 2XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,2XL,,0,Color,marino melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARRON-MELANGE-S,Sweater Grueso Tramado - Marrón Melange - S,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,S,,0,Color,marrón melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARRON-MELANGE-M,Sweater Grueso Tramado - Marrón Melange - M,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,M,,0,Color,marrón melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARRON-MELANGE-L,Sweater Grueso Tramado - Marrón Melange - L,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,L,,0,Color,marrón melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARRON-MELANGE-XL,Sweater Grueso Tramado - Marrón Melange - XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,XL,,0,Color,marrón melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-MARRON-MELANGE-2XL,Sweater Grueso Tramado - Marrón Melange - 2XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,2XL,,0,Color,marrón melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-BEIGE-MELANGE-S,Sweater Grueso Tramado - Beige Melange - S,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,S,,0,Color,beige melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-BEIGE-MELANGE-M,Sweater Grueso Tramado - Beige Melange - M,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,M,,0,Color,beige melange,,0,1,1,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-BEIGE-MELANGE-L,Sweater Grueso Tramado - Beige Melange - L,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,L,,0,Color,beige melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-BEIGE-MELANGE-XL,Sweater Grueso Tramado - Beige Melange - XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,XL,,0,Color,beige melange,,0,1,2,1,5
+variation,LIN-05-SWEATER-GRUESO-TRAMADO-BEIGE-MELANGE-2XL,Sweater Grueso Tramado - Beige Melange - 2XL,1,0,visible,,,,,,,LIN-05-sweater-grueso-tramado,Talle,2XL,,0,Color,beige melange,,0,1,2,1,5
+variable,LIN-06-sweater-rayado,Sweater Rayado,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 6.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro / azul / gris | gris topo / marino / gris | marino / cámel / blanco | marrón / beige / cámel,1,0,0,,1,6
+variation,LIN-06-SWEATER-RAYADO-NEGRO-AZUL-GRIS-S,Sweater Rayado - Negro / Azul / Gris - S,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,S,,0,Color,negro / azul / gris,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-NEGRO-AZUL-GRIS-M,Sweater Rayado - Negro / Azul / Gris - M,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,M,,0,Color,negro / azul / gris,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-NEGRO-AZUL-GRIS-L,Sweater Rayado - Negro / Azul / Gris - L,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,L,,0,Color,negro / azul / gris,,0,1,3,1,6
+variation,LIN-06-SWEATER-RAYADO-NEGRO-AZUL-GRIS-XL,Sweater Rayado - Negro / Azul / Gris - XL,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,XL,,0,Color,negro / azul / gris,,0,1,3,1,6
+variation,LIN-06-SWEATER-RAYADO-NEGRO-AZUL-GRIS-2XL,Sweater Rayado - Negro / Azul / Gris - 2XL,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,2XL,,0,Color,negro / azul / gris,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-GRIS-TOPO-MARINO-GRIS-S,Sweater Rayado - Gris Topo / Marino / Gris - S,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,S,,0,Color,gris topo / marino / gris,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-GRIS-TOPO-MARINO-GRIS-M,Sweater Rayado - Gris Topo / Marino / Gris - M,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,M,,0,Color,gris topo / marino / gris,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-GRIS-TOPO-MARINO-GRIS-L,Sweater Rayado - Gris Topo / Marino / Gris - L,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,L,,0,Color,gris topo / marino / gris,,0,1,3,1,6
+variation,LIN-06-SWEATER-RAYADO-GRIS-TOPO-MARINO-GRIS-XL,Sweater Rayado - Gris Topo / Marino / Gris - XL,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,XL,,0,Color,gris topo / marino / gris,,0,1,3,1,6
+variation,LIN-06-SWEATER-RAYADO-GRIS-TOPO-MARINO-GRIS-2XL,Sweater Rayado - Gris Topo / Marino / Gris - 2XL,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,2XL,,0,Color,gris topo / marino / gris,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-MARINO-CAMEL-BLANCO-S,Sweater Rayado - Marino / Cámel / Blanco - S,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,S,,0,Color,marino / cámel / blanco,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-MARINO-CAMEL-BLANCO-M,Sweater Rayado - Marino / Cámel / Blanco - M,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,M,,0,Color,marino / cámel / blanco,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-MARINO-CAMEL-BLANCO-L,Sweater Rayado - Marino / Cámel / Blanco - L,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,L,,0,Color,marino / cámel / blanco,,0,1,3,1,6
+variation,LIN-06-SWEATER-RAYADO-MARINO-CAMEL-BLANCO-XL,Sweater Rayado - Marino / Cámel / Blanco - XL,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,XL,,0,Color,marino / cámel / blanco,,0,1,3,1,6
+variation,LIN-06-SWEATER-RAYADO-MARINO-CAMEL-BLANCO-2XL,Sweater Rayado - Marino / Cámel / Blanco - 2XL,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,2XL,,0,Color,marino / cámel / blanco,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-MARRON-BEIGE-CAMEL-S,Sweater Rayado - Marrón / Beige / Cámel - S,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,S,,0,Color,marrón / beige / cámel,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-MARRON-BEIGE-CAMEL-M,Sweater Rayado - Marrón / Beige / Cámel - M,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,M,,0,Color,marrón / beige / cámel,,0,1,2,1,6
+variation,LIN-06-SWEATER-RAYADO-MARRON-BEIGE-CAMEL-L,Sweater Rayado - Marrón / Beige / Cámel - L,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,L,,0,Color,marrón / beige / cámel,,0,1,3,1,6
+variation,LIN-06-SWEATER-RAYADO-MARRON-BEIGE-CAMEL-XL,Sweater Rayado - Marrón / Beige / Cámel - XL,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,XL,,0,Color,marrón / beige / cámel,,0,1,3,1,6
+variation,LIN-06-SWEATER-RAYADO-MARRON-BEIGE-CAMEL-2XL,Sweater Rayado - Marrón / Beige / Cámel - 2XL,1,0,visible,,,,,,,LIN-06-sweater-rayado,Talle,2XL,,0,Color,marrón / beige / cámel,,0,1,2,1,6
+variable,LIN-07-sweater-liso-v,Sweater Liso V,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 7.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL | 3XL,1,0,Color,negro | gris topo | gris | marino | cámel | beige,1,0,0,,1,7
+variation,LIN-07-SWEATER-LISO-V-NEGRO-S,Sweater Liso V - Negro - S,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,S,,0,Color,negro,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-NEGRO-M,Sweater Liso V - Negro - M,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,M,,0,Color,negro,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-NEGRO-L,Sweater Liso V - Negro - L,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,L,,0,Color,negro,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-NEGRO-XL,Sweater Liso V - Negro - XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,XL,,0,Color,negro,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-NEGRO-2XL,Sweater Liso V - Negro - 2XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,2XL,,0,Color,negro,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-NEGRO-3XL,Sweater Liso V - Negro - 3XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,3XL,,0,Color,negro,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-TOPO-S,Sweater Liso V - Gris Topo - S,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,S,,0,Color,gris topo,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-TOPO-M,Sweater Liso V - Gris Topo - M,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,M,,0,Color,gris topo,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-TOPO-L,Sweater Liso V - Gris Topo - L,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,L,,0,Color,gris topo,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-TOPO-XL,Sweater Liso V - Gris Topo - XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,XL,,0,Color,gris topo,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-TOPO-2XL,Sweater Liso V - Gris Topo - 2XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,2XL,,0,Color,gris topo,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-TOPO-3XL,Sweater Liso V - Gris Topo - 3XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,3XL,,0,Color,gris topo,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-S,Sweater Liso V - Gris - S,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,S,,0,Color,gris,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-M,Sweater Liso V - Gris - M,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,M,,0,Color,gris,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-L,Sweater Liso V - Gris - L,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,L,,0,Color,gris,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-XL,Sweater Liso V - Gris - XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,XL,,0,Color,gris,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-2XL,Sweater Liso V - Gris - 2XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,2XL,,0,Color,gris,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-GRIS-3XL,Sweater Liso V - Gris - 3XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,3XL,,0,Color,gris,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-MARINO-S,Sweater Liso V - Marino - S,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,S,,0,Color,marino,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-MARINO-M,Sweater Liso V - Marino - M,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,M,,0,Color,marino,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-MARINO-L,Sweater Liso V - Marino - L,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,L,,0,Color,marino,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-MARINO-XL,Sweater Liso V - Marino - XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,XL,,0,Color,marino,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-MARINO-2XL,Sweater Liso V - Marino - 2XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,2XL,,0,Color,marino,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-MARINO-3XL,Sweater Liso V - Marino - 3XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,3XL,,0,Color,marino,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-CAMEL-S,Sweater Liso V - Cámel - S,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,S,,0,Color,cámel,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-CAMEL-M,Sweater Liso V - Cámel - M,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,M,,0,Color,cámel,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-CAMEL-L,Sweater Liso V - Cámel - L,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,L,,0,Color,cámel,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-CAMEL-XL,Sweater Liso V - Cámel - XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,XL,,0,Color,cámel,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-CAMEL-2XL,Sweater Liso V - Cámel - 2XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,2XL,,0,Color,cámel,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-CAMEL-3XL,Sweater Liso V - Cámel - 3XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,3XL,,0,Color,cámel,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-BEIGE-S,Sweater Liso V - Beige - S,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,S,,0,Color,beige,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-BEIGE-M,Sweater Liso V - Beige - M,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,M,,0,Color,beige,,0,1,1,1,7
+variation,LIN-07-SWEATER-LISO-V-BEIGE-L,Sweater Liso V - Beige - L,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,L,,0,Color,beige,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-BEIGE-XL,Sweater Liso V - Beige - XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,XL,,0,Color,beige,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-BEIGE-2XL,Sweater Liso V - Beige - 2XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,2XL,,0,Color,beige,,0,1,2,1,7
+variation,LIN-07-SWEATER-LISO-V-BEIGE-3XL,Sweater Liso V - Beige - 3XL,1,0,visible,,,,,,,LIN-07-sweater-liso-v,Talle,3XL,,0,Color,beige,,0,1,1,1,7
+variable,LIN-08-media-polera,Media Polera,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 8.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris claro | marino | marrón | cámel,1,0,0,,1,8
+variation,LIN-08-MEDIA-POLERA-NEGRO-S,Media Polera - Negro - S,1,0,visible,,,,,,,LIN-08-media-polera,Talle,S,,0,Color,negro,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-NEGRO-M,Media Polera - Negro - M,1,0,visible,,,,,,,LIN-08-media-polera,Talle,M,,0,Color,negro,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-NEGRO-L,Media Polera - Negro - L,1,0,visible,,,,,,,LIN-08-media-polera,Talle,L,,0,Color,negro,,0,1,4,1,8
+variation,LIN-08-MEDIA-POLERA-NEGRO-XL,Media Polera - Negro - XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,XL,,0,Color,negro,,0,1,4,1,8
+variation,LIN-08-MEDIA-POLERA-NEGRO-2XL,Media Polera - Negro - 2XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,2XL,,0,Color,negro,,0,1,4,1,8
+variation,LIN-08-MEDIA-POLERA-GRIS-CLARO-S,Media Polera - Gris Claro - S,1,0,visible,,,,,,,LIN-08-media-polera,Talle,S,,0,Color,gris claro,,0,1,1,1,8
+variation,LIN-08-MEDIA-POLERA-GRIS-CLARO-M,Media Polera - Gris Claro - M,1,0,visible,,,,,,,LIN-08-media-polera,Talle,M,,0,Color,gris claro,,0,1,1,1,8
+variation,LIN-08-MEDIA-POLERA-GRIS-CLARO-L,Media Polera - Gris Claro - L,1,0,visible,,,,,,,LIN-08-media-polera,Talle,L,,0,Color,gris claro,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-GRIS-CLARO-XL,Media Polera - Gris Claro - XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,XL,,0,Color,gris claro,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-GRIS-CLARO-2XL,Media Polera - Gris Claro - 2XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,2XL,,0,Color,gris claro,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-MARINO-S,Media Polera - Marino - S,1,0,visible,,,,,,,LIN-08-media-polera,Talle,S,,0,Color,marino,,0,1,1,1,8
+variation,LIN-08-MEDIA-POLERA-MARINO-M,Media Polera - Marino - M,1,0,visible,,,,,,,LIN-08-media-polera,Talle,M,,0,Color,marino,,0,1,1,1,8
+variation,LIN-08-MEDIA-POLERA-MARINO-L,Media Polera - Marino - L,1,0,visible,,,,,,,LIN-08-media-polera,Talle,L,,0,Color,marino,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-MARINO-XL,Media Polera - Marino - XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,XL,,0,Color,marino,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-MARINO-2XL,Media Polera - Marino - 2XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,2XL,,0,Color,marino,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-MARRON-S,Media Polera - Marrón - S,1,0,visible,,,,,,,LIN-08-media-polera,Talle,S,,0,Color,marrón,,0,1,1,1,8
+variation,LIN-08-MEDIA-POLERA-MARRON-M,Media Polera - Marrón - M,1,0,visible,,,,,,,LIN-08-media-polera,Talle,M,,0,Color,marrón,,0,1,1,1,8
+variation,LIN-08-MEDIA-POLERA-MARRON-L,Media Polera - Marrón - L,1,0,visible,,,,,,,LIN-08-media-polera,Talle,L,,0,Color,marrón,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-MARRON-XL,Media Polera - Marrón - XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,XL,,0,Color,marrón,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-MARRON-2XL,Media Polera - Marrón - 2XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,2XL,,0,Color,marrón,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-CAMEL-S,Media Polera - Cámel - S,1,0,visible,,,,,,,LIN-08-media-polera,Talle,S,,0,Color,cámel,,0,1,1,1,8
+variation,LIN-08-MEDIA-POLERA-CAMEL-M,Media Polera - Cámel - M,1,0,visible,,,,,,,LIN-08-media-polera,Talle,M,,0,Color,cámel,,0,1,1,1,8
+variation,LIN-08-MEDIA-POLERA-CAMEL-L,Media Polera - Cámel - L,1,0,visible,,,,,,,LIN-08-media-polera,Talle,L,,0,Color,cámel,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-CAMEL-XL,Media Polera - Cámel - XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,XL,,0,Color,cámel,,0,1,2,1,8
+variation,LIN-08-MEDIA-POLERA-CAMEL-2XL,Media Polera - Cámel - 2XL,1,0,visible,,,,,,,LIN-08-media-polera,Talle,2XL,,0,Color,cámel,,0,1,2,1,8
+variable,LIN-09-sweater-medio-cierre-melange,Sweater Medio Cierre Melange,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 9.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,gris topo melange | gris melange | marino melange | marrón melange | beige melange,1,0,0,,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-TOPO-MELANGE-S,Sweater Medio Cierre Melange - Gris Topo Melange - S,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,S,,0,Color,gris topo melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-TOPO-MELANGE-M,Sweater Medio Cierre Melange - Gris Topo Melange - M,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,M,,0,Color,gris topo melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-TOPO-MELANGE-L,Sweater Medio Cierre Melange - Gris Topo Melange - L,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,L,,0,Color,gris topo melange,,0,1,4,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-TOPO-MELANGE-XL,Sweater Medio Cierre Melange - Gris Topo Melange - XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,XL,,0,Color,gris topo melange,,0,1,4,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-TOPO-MELANGE-2XL,Sweater Medio Cierre Melange - Gris Topo Melange - 2XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,2XL,,0,Color,gris topo melange,,0,1,4,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-MELANGE-S,Sweater Medio Cierre Melange - Gris Melange - S,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,S,,0,Color,gris melange,,0,1,1,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-MELANGE-M,Sweater Medio Cierre Melange - Gris Melange - M,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,M,,0,Color,gris melange,,0,1,1,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-MELANGE-L,Sweater Medio Cierre Melange - Gris Melange - L,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,L,,0,Color,gris melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-MELANGE-XL,Sweater Medio Cierre Melange - Gris Melange - XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,XL,,0,Color,gris melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-GRIS-MELANGE-2XL,Sweater Medio Cierre Melange - Gris Melange - 2XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,2XL,,0,Color,gris melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARINO-MELANGE-S,Sweater Medio Cierre Melange - Marino Melange - S,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,S,,0,Color,marino melange,,0,1,1,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARINO-MELANGE-M,Sweater Medio Cierre Melange - Marino Melange - M,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,M,,0,Color,marino melange,,0,1,1,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARINO-MELANGE-L,Sweater Medio Cierre Melange - Marino Melange - L,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,L,,0,Color,marino melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARINO-MELANGE-XL,Sweater Medio Cierre Melange - Marino Melange - XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,XL,,0,Color,marino melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARINO-MELANGE-2XL,Sweater Medio Cierre Melange - Marino Melange - 2XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,2XL,,0,Color,marino melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARRON-MELANGE-S,Sweater Medio Cierre Melange - Marrón Melange - S,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,S,,0,Color,marrón melange,,0,1,1,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARRON-MELANGE-M,Sweater Medio Cierre Melange - Marrón Melange - M,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,M,,0,Color,marrón melange,,0,1,1,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARRON-MELANGE-L,Sweater Medio Cierre Melange - Marrón Melange - L,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,L,,0,Color,marrón melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARRON-MELANGE-XL,Sweater Medio Cierre Melange - Marrón Melange - XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,XL,,0,Color,marrón melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-MARRON-MELANGE-2XL,Sweater Medio Cierre Melange - Marrón Melange - 2XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,2XL,,0,Color,marrón melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-BEIGE-MELANGE-S,Sweater Medio Cierre Melange - Beige Melange - S,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,S,,0,Color,beige melange,,0,1,1,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-BEIGE-MELANGE-M,Sweater Medio Cierre Melange - Beige Melange - M,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,M,,0,Color,beige melange,,0,1,1,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-BEIGE-MELANGE-L,Sweater Medio Cierre Melange - Beige Melange - L,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,L,,0,Color,beige melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-BEIGE-MELANGE-XL,Sweater Medio Cierre Melange - Beige Melange - XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,XL,,0,Color,beige melange,,0,1,2,1,9
+variation,LIN-09-SWEATER-MEDIO-CIERRE-MELANGE-BEIGE-MELANGE-2XL,Sweater Medio Cierre Melange - Beige Melange - 2XL,1,0,visible,,,,,,,LIN-09-sweater-medio-cierre-melange,Talle,2XL,,0,Color,beige melange,,0,1,2,1,9
+variable,LIN-10-sweater-medio-cierre-tramado,Sweater Medio Cierre Tramado,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 10.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris topo | marrón | cámel | beige melange,1,0,0,,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-NEGRO-S,Sweater Medio Cierre Tramado - Negro - S,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,S,,0,Color,negro,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-NEGRO-M,Sweater Medio Cierre Tramado - Negro - M,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,M,,0,Color,negro,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-NEGRO-L,Sweater Medio Cierre Tramado - Negro - L,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,L,,0,Color,negro,,0,1,4,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-NEGRO-XL,Sweater Medio Cierre Tramado - Negro - XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,XL,,0,Color,negro,,0,1,4,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-NEGRO-2XL,Sweater Medio Cierre Tramado - Negro - 2XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,2XL,,0,Color,negro,,0,1,4,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-GRIS-TOPO-S,Sweater Medio Cierre Tramado - Gris Topo - S,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,S,,0,Color,gris topo,,0,1,1,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-GRIS-TOPO-M,Sweater Medio Cierre Tramado - Gris Topo - M,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,M,,0,Color,gris topo,,0,1,1,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-GRIS-TOPO-L,Sweater Medio Cierre Tramado - Gris Topo - L,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,L,,0,Color,gris topo,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-GRIS-TOPO-XL,Sweater Medio Cierre Tramado - Gris Topo - XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,XL,,0,Color,gris topo,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-GRIS-TOPO-2XL,Sweater Medio Cierre Tramado - Gris Topo - 2XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,2XL,,0,Color,gris topo,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-MARRON-S,Sweater Medio Cierre Tramado - Marrón - S,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,S,,0,Color,marrón,,0,1,1,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-MARRON-M,Sweater Medio Cierre Tramado - Marrón - M,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,M,,0,Color,marrón,,0,1,1,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-MARRON-L,Sweater Medio Cierre Tramado - Marrón - L,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,L,,0,Color,marrón,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-MARRON-XL,Sweater Medio Cierre Tramado - Marrón - XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,XL,,0,Color,marrón,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-MARRON-2XL,Sweater Medio Cierre Tramado - Marrón - 2XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,2XL,,0,Color,marrón,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-CAMEL-S,Sweater Medio Cierre Tramado - Cámel - S,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,S,,0,Color,cámel,,0,1,1,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-CAMEL-M,Sweater Medio Cierre Tramado - Cámel - M,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,M,,0,Color,cámel,,0,1,1,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-CAMEL-L,Sweater Medio Cierre Tramado - Cámel - L,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,L,,0,Color,cámel,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-CAMEL-XL,Sweater Medio Cierre Tramado - Cámel - XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,XL,,0,Color,cámel,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-CAMEL-2XL,Sweater Medio Cierre Tramado - Cámel - 2XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,2XL,,0,Color,cámel,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-BEIGE-MELANGE-S,Sweater Medio Cierre Tramado - Beige Melange - S,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,S,,0,Color,beige melange,,0,1,1,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-BEIGE-MELANGE-M,Sweater Medio Cierre Tramado - Beige Melange - M,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,M,,0,Color,beige melange,,0,1,1,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-BEIGE-MELANGE-L,Sweater Medio Cierre Tramado - Beige Melange - L,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,L,,0,Color,beige melange,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-BEIGE-MELANGE-XL,Sweater Medio Cierre Tramado - Beige Melange - XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,XL,,0,Color,beige melange,,0,1,2,1,10
+variation,LIN-10-SWEATER-MEDIO-CIERRE-TRAMADO-BEIGE-MELANGE-2XL,Sweater Medio Cierre Tramado - Beige Melange - 2XL,1,0,visible,,,,,,,LIN-10-sweater-medio-cierre-tramado,Talle,2XL,,0,Color,beige melange,,0,1,2,1,10
+variable,LIN-11-sweater-medio-cierre,Sweater Medio Cierre,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 11.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris | marino | cámel | beige,1,0,0,,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-NEGRO-S,Sweater Medio Cierre - Negro - S,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,S,,0,Color,negro,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-NEGRO-M,Sweater Medio Cierre - Negro - M,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,M,,0,Color,negro,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-NEGRO-L,Sweater Medio Cierre - Negro - L,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,L,,0,Color,negro,,0,1,4,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-NEGRO-XL,Sweater Medio Cierre - Negro - XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,XL,,0,Color,negro,,0,1,4,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-NEGRO-2XL,Sweater Medio Cierre - Negro - 2XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,2XL,,0,Color,negro,,0,1,4,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-GRIS-S,Sweater Medio Cierre - Gris - S,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,S,,0,Color,gris,,0,1,1,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-GRIS-M,Sweater Medio Cierre - Gris - M,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,M,,0,Color,gris,,0,1,1,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-GRIS-L,Sweater Medio Cierre - Gris - L,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,L,,0,Color,gris,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-GRIS-XL,Sweater Medio Cierre - Gris - XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,XL,,0,Color,gris,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-GRIS-2XL,Sweater Medio Cierre - Gris - 2XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,2XL,,0,Color,gris,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-MARINO-S,Sweater Medio Cierre - Marino - S,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,S,,0,Color,marino,,0,1,1,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-MARINO-M,Sweater Medio Cierre - Marino - M,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,M,,0,Color,marino,,0,1,1,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-MARINO-L,Sweater Medio Cierre - Marino - L,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,L,,0,Color,marino,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-MARINO-XL,Sweater Medio Cierre - Marino - XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,XL,,0,Color,marino,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-MARINO-2XL,Sweater Medio Cierre - Marino - 2XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,2XL,,0,Color,marino,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-CAMEL-S,Sweater Medio Cierre - Cámel - S,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,S,,0,Color,cámel,,0,1,1,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-CAMEL-M,Sweater Medio Cierre - Cámel - M,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,M,,0,Color,cámel,,0,1,1,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-CAMEL-L,Sweater Medio Cierre - Cámel - L,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,L,,0,Color,cámel,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-CAMEL-XL,Sweater Medio Cierre - Cámel - XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,XL,,0,Color,cámel,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-CAMEL-2XL,Sweater Medio Cierre - Cámel - 2XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,2XL,,0,Color,cámel,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-BEIGE-S,Sweater Medio Cierre - Beige - S,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,S,,0,Color,beige,,0,1,1,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-BEIGE-M,Sweater Medio Cierre - Beige - M,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,M,,0,Color,beige,,0,1,1,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-BEIGE-L,Sweater Medio Cierre - Beige - L,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,L,,0,Color,beige,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-BEIGE-XL,Sweater Medio Cierre - Beige - XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,XL,,0,Color,beige,,0,1,2,1,11
+variation,LIN-11-SWEATER-MEDIO-CIERRE-BEIGE-2XL,Sweater Medio Cierre - Beige - 2XL,1,0,visible,,,,,,,LIN-11-sweater-medio-cierre,Talle,2XL,,0,Color,beige,,0,1,2,1,11
+variable,LIN-12-sweater-grueso-frizado-con-cierre,Sweater Grueso Frizado Con Cierre,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 12.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris topo melange | marino melange,1,0,0,,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-NEGRO-S,Sweater Grueso Frizado Con Cierre - Negro - S,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,S,,0,Color,negro,,0,1,4,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-NEGRO-M,Sweater Grueso Frizado Con Cierre - Negro - M,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,M,,0,Color,negro,,0,1,4,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-NEGRO-L,Sweater Grueso Frizado Con Cierre - Negro - L,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,L,,0,Color,negro,,0,1,6,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-NEGRO-XL,Sweater Grueso Frizado Con Cierre - Negro - XL,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,XL,,0,Color,negro,,0,1,6,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-NEGRO-2XL,Sweater Grueso Frizado Con Cierre - Negro - 2XL,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,2XL,,0,Color,negro,,0,1,4,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-GRIS-TOPO-MELANGE-S,Sweater Grueso Frizado Con Cierre - Gris Topo Melange - S,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,S,,0,Color,gris topo melange,,0,1,2,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-GRIS-TOPO-MELANGE-M,Sweater Grueso Frizado Con Cierre - Gris Topo Melange - M,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,M,,0,Color,gris topo melange,,0,1,2,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-GRIS-TOPO-MELANGE-L,Sweater Grueso Frizado Con Cierre - Gris Topo Melange - L,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,L,,0,Color,gris topo melange,,0,1,3,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-GRIS-TOPO-MELANGE-XL,Sweater Grueso Frizado Con Cierre - Gris Topo Melange - XL,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,XL,,0,Color,gris topo melange,,0,1,3,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-GRIS-TOPO-MELANGE-2XL,Sweater Grueso Frizado Con Cierre - Gris Topo Melange - 2XL,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,2XL,,0,Color,gris topo melange,,0,1,2,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-MARINO-MELANGE-S,Sweater Grueso Frizado Con Cierre - Marino Melange - S,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,S,,0,Color,marino melange,,0,1,2,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-MARINO-MELANGE-M,Sweater Grueso Frizado Con Cierre - Marino Melange - M,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,M,,0,Color,marino melange,,0,1,2,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-MARINO-MELANGE-L,Sweater Grueso Frizado Con Cierre - Marino Melange - L,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,L,,0,Color,marino melange,,0,1,3,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-MARINO-MELANGE-XL,Sweater Grueso Frizado Con Cierre - Marino Melange - XL,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,XL,,0,Color,marino melange,,0,1,3,1,12
+variation,LIN-12-SWEATER-GRUESO-FRIZADO-CON-CIERRE-MARINO-MELANGE-2XL,Sweater Grueso Frizado Con Cierre - Marino Melange - 2XL,1,0,visible,,,,,,,LIN-12-sweater-grueso-frizado-con-cierre,Talle,2XL,,0,Color,marino melange,,0,1,2,1,12
+variable,LIN-13-sweater-liso-premium,Sweater Liso Premium,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 13.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris topo | gris | marino | marrón | cámel | beige,1,0,0,,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-NEGRO-S,Sweater Liso Premium - Negro - S,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,S,,0,Color,negro,,0,1,3,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-NEGRO-M,Sweater Liso Premium - Negro - M,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,M,,0,Color,negro,,0,1,6,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-NEGRO-L,Sweater Liso Premium - Negro - L,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,L,,0,Color,negro,,0,1,6,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-NEGRO-XL,Sweater Liso Premium - Negro - XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,XL,,0,Color,negro,,0,1,6,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-NEGRO-2XL,Sweater Liso Premium - Negro - 2XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,2XL,,0,Color,negro,,0,1,3,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-TOPO-S,Sweater Liso Premium - Gris Topo - S,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,S,,0,Color,gris topo,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-TOPO-M,Sweater Liso Premium - Gris Topo - M,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,M,,0,Color,gris topo,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-TOPO-L,Sweater Liso Premium - Gris Topo - L,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,L,,0,Color,gris topo,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-TOPO-XL,Sweater Liso Premium - Gris Topo - XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,XL,,0,Color,gris topo,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-TOPO-2XL,Sweater Liso Premium - Gris Topo - 2XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,2XL,,0,Color,gris topo,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-S,Sweater Liso Premium - Gris - S,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,S,,0,Color,gris,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-M,Sweater Liso Premium - Gris - M,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,M,,0,Color,gris,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-L,Sweater Liso Premium - Gris - L,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,L,,0,Color,gris,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-XL,Sweater Liso Premium - Gris - XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,XL,,0,Color,gris,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-GRIS-2XL,Sweater Liso Premium - Gris - 2XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,2XL,,0,Color,gris,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARINO-S,Sweater Liso Premium - Marino - S,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,S,,0,Color,marino,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARINO-M,Sweater Liso Premium - Marino - M,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,M,,0,Color,marino,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARINO-L,Sweater Liso Premium - Marino - L,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,L,,0,Color,marino,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARINO-XL,Sweater Liso Premium - Marino - XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,XL,,0,Color,marino,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARINO-2XL,Sweater Liso Premium - Marino - 2XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,2XL,,0,Color,marino,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARRON-S,Sweater Liso Premium - Marrón - S,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,S,,0,Color,marrón,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARRON-M,Sweater Liso Premium - Marrón - M,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,M,,0,Color,marrón,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARRON-L,Sweater Liso Premium - Marrón - L,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,L,,0,Color,marrón,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARRON-XL,Sweater Liso Premium - Marrón - XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,XL,,0,Color,marrón,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-MARRON-2XL,Sweater Liso Premium - Marrón - 2XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,2XL,,0,Color,marrón,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-CAMEL-S,Sweater Liso Premium - Cámel - S,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,S,,0,Color,cámel,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-CAMEL-M,Sweater Liso Premium - Cámel - M,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,M,,0,Color,cámel,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-CAMEL-L,Sweater Liso Premium - Cámel - L,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,L,,0,Color,cámel,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-CAMEL-XL,Sweater Liso Premium - Cámel - XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,XL,,0,Color,cámel,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-CAMEL-2XL,Sweater Liso Premium - Cámel - 2XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,2XL,,0,Color,cámel,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-BEIGE-S,Sweater Liso Premium - Beige - S,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,S,,0,Color,beige,,0,1,1,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-BEIGE-M,Sweater Liso Premium - Beige - M,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,M,,0,Color,beige,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-BEIGE-L,Sweater Liso Premium - Beige - L,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,L,,0,Color,beige,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-BEIGE-XL,Sweater Liso Premium - Beige - XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,XL,,0,Color,beige,,0,1,2,1,13
+variation,LIN-13-SWEATER-LISO-PREMIUM-BEIGE-2XL,Sweater Liso Premium - Beige - 2XL,1,0,visible,,,,,,,LIN-13-sweater-liso-premium,Talle,2XL,,0,Color,beige,,0,1,1,1,13
+variable,LIN-14-sweater-tramado-grueso,Sweater Tramado Grueso,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 14.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris topo | marino | beige,1,0,0,,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-NEGRO-S,Sweater Tramado Grueso - Negro - S,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,S,,0,Color,negro,,0,1,3,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-NEGRO-M,Sweater Tramado Grueso - Negro - M,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,M,,0,Color,negro,,0,1,3,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-NEGRO-L,Sweater Tramado Grueso - Negro - L,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,L,,0,Color,negro,,0,1,6,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-NEGRO-XL,Sweater Tramado Grueso - Negro - XL,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,XL,,0,Color,negro,,0,1,6,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-NEGRO-2XL,Sweater Tramado Grueso - Negro - 2XL,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,2XL,,0,Color,negro,,0,1,6,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-GRIS-TOPO-S,Sweater Tramado Grueso - Gris Topo - S,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,S,,0,Color,gris topo,,0,1,1,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-GRIS-TOPO-M,Sweater Tramado Grueso - Gris Topo - M,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,M,,0,Color,gris topo,,0,1,1,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-GRIS-TOPO-L,Sweater Tramado Grueso - Gris Topo - L,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,L,,0,Color,gris topo,,0,1,2,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-GRIS-TOPO-XL,Sweater Tramado Grueso - Gris Topo - XL,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,XL,,0,Color,gris topo,,0,1,2,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-GRIS-TOPO-2XL,Sweater Tramado Grueso - Gris Topo - 2XL,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,2XL,,0,Color,gris topo,,0,1,2,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-MARINO-S,Sweater Tramado Grueso - Marino - S,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,S,,0,Color,marino,,0,1,1,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-MARINO-M,Sweater Tramado Grueso - Marino - M,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,M,,0,Color,marino,,0,1,1,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-MARINO-L,Sweater Tramado Grueso - Marino - L,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,L,,0,Color,marino,,0,1,2,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-MARINO-XL,Sweater Tramado Grueso - Marino - XL,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,XL,,0,Color,marino,,0,1,2,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-MARINO-2XL,Sweater Tramado Grueso - Marino - 2XL,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,2XL,,0,Color,marino,,0,1,2,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-BEIGE-S,Sweater Tramado Grueso - Beige - S,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,S,,0,Color,beige,,0,1,1,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-BEIGE-M,Sweater Tramado Grueso - Beige - M,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,M,,0,Color,beige,,0,1,1,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-BEIGE-L,Sweater Tramado Grueso - Beige - L,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,L,,0,Color,beige,,0,1,2,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-BEIGE-XL,Sweater Tramado Grueso - Beige - XL,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,XL,,0,Color,beige,,0,1,2,1,14
+variation,LIN-14-SWEATER-TRAMADO-GRUESO-BEIGE-2XL,Sweater Tramado Grueso - Beige - 2XL,1,0,visible,,,,,,,LIN-14-sweater-tramado-grueso,Talle,2XL,,0,Color,beige,,0,1,2,1,14
+variable,LIN-15-sweater-tramado-grueso-2,Sweater Tramado Grueso 2,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 15.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | 2XL,1,0,Color,negro | gris | marrón | natural,1,0,0,,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NEGRO-S,Sweater Tramado Grueso 2 - Negro - S,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,S,,0,Color,negro,,0,1,3,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NEGRO-M,Sweater Tramado Grueso 2 - Negro - M,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,M,,0,Color,negro,,0,1,3,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NEGRO-L,Sweater Tramado Grueso 2 - Negro - L,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,L,,0,Color,negro,,0,1,6,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NEGRO-XL,Sweater Tramado Grueso 2 - Negro - XL,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,XL,,0,Color,negro,,0,1,6,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NEGRO-2XL,Sweater Tramado Grueso 2 - Negro - 2XL,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,2XL,,0,Color,negro,,0,1,6,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-GRIS-S,Sweater Tramado Grueso 2 - Gris - S,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,S,,0,Color,gris,,0,1,1,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-GRIS-M,Sweater Tramado Grueso 2 - Gris - M,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,M,,0,Color,gris,,0,1,1,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-GRIS-L,Sweater Tramado Grueso 2 - Gris - L,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,L,,0,Color,gris,,0,1,2,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-GRIS-XL,Sweater Tramado Grueso 2 - Gris - XL,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,XL,,0,Color,gris,,0,1,2,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-GRIS-2XL,Sweater Tramado Grueso 2 - Gris - 2XL,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,2XL,,0,Color,gris,,0,1,2,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-MARRON-S,Sweater Tramado Grueso 2 - Marrón - S,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,S,,0,Color,marrón,,0,1,1,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-MARRON-M,Sweater Tramado Grueso 2 - Marrón - M,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,M,,0,Color,marrón,,0,1,1,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-MARRON-L,Sweater Tramado Grueso 2 - Marrón - L,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,L,,0,Color,marrón,,0,1,2,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-MARRON-XL,Sweater Tramado Grueso 2 - Marrón - XL,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,XL,,0,Color,marrón,,0,1,2,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-MARRON-2XL,Sweater Tramado Grueso 2 - Marrón - 2XL,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,2XL,,0,Color,marrón,,0,1,2,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NATURAL-S,Sweater Tramado Grueso 2 - Natural - S,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,S,,0,Color,natural,,0,1,1,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NATURAL-M,Sweater Tramado Grueso 2 - Natural - M,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,M,,0,Color,natural,,0,1,1,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NATURAL-L,Sweater Tramado Grueso 2 - Natural - L,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,L,,0,Color,natural,,0,1,2,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NATURAL-XL,Sweater Tramado Grueso 2 - Natural - XL,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,XL,,0,Color,natural,,0,1,2,1,15
+variation,LIN-15-SWEATER-TRAMADO-GRUESO-2-NATURAL-2XL,Sweater Tramado Grueso 2 - Natural - 2XL,1,0,visible,,,,,,,LIN-15-sweater-tramado-grueso-2,Talle,2XL,,0,Color,natural,,0,1,2,1,15
+variable,LIN-16-sweater-chaleco,Sweater Chaleco,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 16.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | XXL,1,0,Color,negro | marino | gris melange | celeste melange | beige melange,1,0,0,,1,16
+variation,LIN-16-SWEATER-CHALECO-NEGRO-S,Sweater Chaleco - Negro - S,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,S,,0,Color,negro,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-NEGRO-M,Sweater Chaleco - Negro - M,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,M,,0,Color,negro,,0,1,4,1,16
+variation,LIN-16-SWEATER-CHALECO-NEGRO-L,Sweater Chaleco - Negro - L,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,L,,0,Color,negro,,0,1,4,1,16
+variation,LIN-16-SWEATER-CHALECO-NEGRO-XL,Sweater Chaleco - Negro - XL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XL,,0,Color,negro,,0,1,4,1,16
+variation,LIN-16-SWEATER-CHALECO-NEGRO-XXL,Sweater Chaleco - Negro - XXL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XXL,,0,Color,negro,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-MARINO-S,Sweater Chaleco - Marino - S,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,S,,0,Color,marino,,0,1,1,1,16
+variation,LIN-16-SWEATER-CHALECO-MARINO-M,Sweater Chaleco - Marino - M,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,M,,0,Color,marino,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-MARINO-L,Sweater Chaleco - Marino - L,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,L,,0,Color,marino,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-MARINO-XL,Sweater Chaleco - Marino - XL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XL,,0,Color,marino,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-MARINO-XXL,Sweater Chaleco - Marino - XXL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XXL,,0,Color,marino,,0,1,1,1,16
+variation,LIN-16-SWEATER-CHALECO-GRIS-MELANGE-S,Sweater Chaleco - Gris Melange - S,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,S,,0,Color,gris melange,,0,1,1,1,16
+variation,LIN-16-SWEATER-CHALECO-GRIS-MELANGE-M,Sweater Chaleco - Gris Melange - M,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,M,,0,Color,gris melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-GRIS-MELANGE-L,Sweater Chaleco - Gris Melange - L,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,L,,0,Color,gris melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-GRIS-MELANGE-XL,Sweater Chaleco - Gris Melange - XL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XL,,0,Color,gris melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-GRIS-MELANGE-XXL,Sweater Chaleco - Gris Melange - XXL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XXL,,0,Color,gris melange,,0,1,1,1,16
+variation,LIN-16-SWEATER-CHALECO-CELESTE-MELANGE-S,Sweater Chaleco - Celeste Melange - S,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,S,,0,Color,celeste melange,,0,1,1,1,16
+variation,LIN-16-SWEATER-CHALECO-CELESTE-MELANGE-M,Sweater Chaleco - Celeste Melange - M,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,M,,0,Color,celeste melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-CELESTE-MELANGE-L,Sweater Chaleco - Celeste Melange - L,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,L,,0,Color,celeste melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-CELESTE-MELANGE-XL,Sweater Chaleco - Celeste Melange - XL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XL,,0,Color,celeste melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-CELESTE-MELANGE-XXL,Sweater Chaleco - Celeste Melange - XXL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XXL,,0,Color,celeste melange,,0,1,1,1,16
+variation,LIN-16-SWEATER-CHALECO-BEIGE-MELANGE-S,Sweater Chaleco - Beige Melange - S,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,S,,0,Color,beige melange,,0,1,1,1,16
+variation,LIN-16-SWEATER-CHALECO-BEIGE-MELANGE-M,Sweater Chaleco - Beige Melange - M,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,M,,0,Color,beige melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-BEIGE-MELANGE-L,Sweater Chaleco - Beige Melange - L,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,L,,0,Color,beige melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-BEIGE-MELANGE-XL,Sweater Chaleco - Beige Melange - XL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XL,,0,Color,beige melange,,0,1,2,1,16
+variation,LIN-16-SWEATER-CHALECO-BEIGE-MELANGE-XXL,Sweater Chaleco - Beige Melange - XXL,1,0,visible,,,,,,,LIN-16-sweater-chaleco,Talle,XXL,,0,Color,beige melange,,0,1,1,1,16
+variable,LIN-17-sweater-cardigan,Sweater Cardigan,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 17.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,S | M | L | XL | XXL,1,0,Color,negro | marino | gris melange | celeste melange | beige melange,1,0,0,,1,17
+variation,LIN-17-SWEATER-CARDIGAN-NEGRO-S,Sweater Cardigan - Negro - S,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,S,,0,Color,negro,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-NEGRO-M,Sweater Cardigan - Negro - M,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,M,,0,Color,negro,,0,1,4,1,17
+variation,LIN-17-SWEATER-CARDIGAN-NEGRO-L,Sweater Cardigan - Negro - L,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,L,,0,Color,negro,,0,1,4,1,17
+variation,LIN-17-SWEATER-CARDIGAN-NEGRO-XL,Sweater Cardigan - Negro - XL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XL,,0,Color,negro,,0,1,4,1,17
+variation,LIN-17-SWEATER-CARDIGAN-NEGRO-XXL,Sweater Cardigan - Negro - XXL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XXL,,0,Color,negro,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-MARINO-S,Sweater Cardigan - Marino - S,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,S,,0,Color,marino,,0,1,1,1,17
+variation,LIN-17-SWEATER-CARDIGAN-MARINO-M,Sweater Cardigan - Marino - M,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,M,,0,Color,marino,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-MARINO-L,Sweater Cardigan - Marino - L,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,L,,0,Color,marino,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-MARINO-XL,Sweater Cardigan - Marino - XL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XL,,0,Color,marino,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-MARINO-XXL,Sweater Cardigan - Marino - XXL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XXL,,0,Color,marino,,0,1,1,1,17
+variation,LIN-17-SWEATER-CARDIGAN-GRIS-MELANGE-S,Sweater Cardigan - Gris Melange - S,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,S,,0,Color,gris melange,,0,1,1,1,17
+variation,LIN-17-SWEATER-CARDIGAN-GRIS-MELANGE-M,Sweater Cardigan - Gris Melange - M,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,M,,0,Color,gris melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-GRIS-MELANGE-L,Sweater Cardigan - Gris Melange - L,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,L,,0,Color,gris melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-GRIS-MELANGE-XL,Sweater Cardigan - Gris Melange - XL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XL,,0,Color,gris melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-GRIS-MELANGE-XXL,Sweater Cardigan - Gris Melange - XXL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XXL,,0,Color,gris melange,,0,1,1,1,17
+variation,LIN-17-SWEATER-CARDIGAN-CELESTE-MELANGE-S,Sweater Cardigan - Celeste Melange - S,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,S,,0,Color,celeste melange,,0,1,1,1,17
+variation,LIN-17-SWEATER-CARDIGAN-CELESTE-MELANGE-M,Sweater Cardigan - Celeste Melange - M,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,M,,0,Color,celeste melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-CELESTE-MELANGE-L,Sweater Cardigan - Celeste Melange - L,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,L,,0,Color,celeste melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-CELESTE-MELANGE-XL,Sweater Cardigan - Celeste Melange - XL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XL,,0,Color,celeste melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-CELESTE-MELANGE-XXL,Sweater Cardigan - Celeste Melange - XXL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XXL,,0,Color,celeste melange,,0,1,1,1,17
+variation,LIN-17-SWEATER-CARDIGAN-BEIGE-MELANGE-S,Sweater Cardigan - Beige Melange - S,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,S,,0,Color,beige melange,,0,1,1,1,17
+variation,LIN-17-SWEATER-CARDIGAN-BEIGE-MELANGE-M,Sweater Cardigan - Beige Melange - M,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,M,,0,Color,beige melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-BEIGE-MELANGE-L,Sweater Cardigan - Beige Melange - L,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,L,,0,Color,beige melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-BEIGE-MELANGE-XL,Sweater Cardigan - Beige Melange - XL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XL,,0,Color,beige melange,,0,1,2,1,17
+variation,LIN-17-SWEATER-CARDIGAN-BEIGE-MELANGE-XXL,Sweater Cardigan - Beige Melange - XXL,1,0,visible,,,,,,,LIN-17-sweater-cardigan,Talle,XXL,,0,Color,beige melange,,0,1,1,1,17
+variable,LIN-18-campera,Campera,1,0,visible,,"Artículo variable generado desde catálogo Linaje Argentino, página 18.",,Prendas > Invierno,"Linaje Argentino, invierno",,,Talle,M | L | XL | XXL,1,0,Color,negro | marino | marrón,1,0,0,,1,18
+variation,LIN-18-CAMPERA-NEGRO-M,Campera - Negro - M,1,0,visible,,,,,,,LIN-18-campera,Talle,M,,0,Color,negro,,0,1,2,1,18
+variation,LIN-18-CAMPERA-NEGRO-L,Campera - Negro - L,1,0,visible,,,,,,,LIN-18-campera,Talle,L,,0,Color,negro,,0,1,4,1,18
+variation,LIN-18-CAMPERA-NEGRO-XL,Campera - Negro - XL,1,0,visible,,,,,,,LIN-18-campera,Talle,XL,,0,Color,negro,,0,1,4,1,18
+variation,LIN-18-CAMPERA-NEGRO-XXL,Campera - Negro - XXL,1,0,visible,,,,,,,LIN-18-campera,Talle,XXL,,0,Color,negro,,0,1,2,1,18
+variation,LIN-18-CAMPERA-MARINO-M,Campera - Marino - M,1,0,visible,,,,,,,LIN-18-campera,Talle,M,,0,Color,marino,,0,1,1,1,18
+variation,LIN-18-CAMPERA-MARINO-L,Campera - Marino - L,1,0,visible,,,,,,,LIN-18-campera,Talle,L,,0,Color,marino,,0,1,2,1,18
+variation,LIN-18-CAMPERA-MARINO-XL,Campera - Marino - XL,1,0,visible,,,,,,,LIN-18-campera,Talle,XL,,0,Color,marino,,0,1,2,1,18
+variation,LIN-18-CAMPERA-MARINO-XXL,Campera - Marino - XXL,1,0,visible,,,,,,,LIN-18-campera,Talle,XXL,,0,Color,marino,,0,1,1,1,18
+variation,LIN-18-CAMPERA-MARRON-M,Campera - Marrón - M,1,0,visible,,,,,,,LIN-18-campera,Talle,M,,0,Color,marrón,,0,1,1,1,18
+variation,LIN-18-CAMPERA-MARRON-L,Campera - Marrón - L,1,0,visible,,,,,,,LIN-18-campera,Talle,L,,0,Color,marrón,,0,1,2,1,18
+variation,LIN-18-CAMPERA-MARRON-XL,Campera - Marrón - XL,1,0,visible,,,,,,,LIN-18-campera,Talle,XL,,0,Color,marrón,,0,1,2,1,18
+variation,LIN-18-CAMPERA-MARRON-XXL,Campera - Marrón - XXL,1,0,visible,,,,,,,LIN-18-campera,Talle,XXL,,0,Color,marrón,,0,1,1,1,18

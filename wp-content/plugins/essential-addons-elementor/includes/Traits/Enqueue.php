@@ -19,6 +19,10 @@ trait Enqueue
 
 	    if ( in_array( 'login-register', $widgets ) ) {
 		    wp_enqueue_script( 'eael-google-api', 'https://accounts.google.com/gsi/client', array( 'jquery' ), $version, true );
+
+		    // Register and enqueue GSAP for animated character
+		    wp_register_script( 'eael-gsap', EAEL_PRO_PLUGIN_URL . 'assets/front-end/js/lib-view/gsap/gsap.min.js', array( 'jquery' ), $version, true );
+		    wp_enqueue_script( 'eael-gsap' );
 	    }
     }
 
